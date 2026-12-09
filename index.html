@@ -1017,6 +1017,7 @@
                 font-size: 13px;
             }
 
+            /* Tabel menjadi kartu bertumpuk di HP */
             table.tabel-data thead {
                 display: none;
             }
@@ -1073,6 +1074,7 @@
                 flex: 1;
             }
 
+            /* Modal penuh di HP */
             .latar-modal {
                 padding: 0;
             }
@@ -1094,6 +1096,7 @@
                 flex: 1;
             }
 
+            /* Tab Bar Bawah HP */
             .tab-bar-hp {
                 display: grid;
                 grid-template-columns: repeat(5, 1fr);
@@ -1362,7 +1365,7 @@
             </div>
             <div class="bilah-hp-kanan">
                 <button type="button" class="tombol tombol-sekunder tombol-kecil"
-                    onclick="bukaModalGantiPassword()">Sandi</button>
+                    onclick="bukaModalGantiPassword()">Sandii</button>
                 <button type="button" class="tombol tombol-bahaya tombol-kecil"
                     onclick="keluarKeLogin()">Keluar</button>
             </div>
@@ -2224,6 +2227,7 @@
 
     <!-- ===== BLOK: SCRIPT_CORE ===== -->
     <script>
+        // GANTI URL DI BAWAH INI DENGAN URL WEB APP APPS SCRIPT (/exec) ANDA
         const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby5UJvkYe2NHOjyGmP-MNWVxM__V3xFakLEtIurRMT2wR0YsiAAOWJ_PAR4iNLX-7Bt/exec';
         const KUNCI_TOKEN = 'SIREKAP_SESSION_TOKEN';
         let token = '';
@@ -2396,32 +2400,252 @@
             $('bottom-sheet-hp').classList.remove('tampil');
         }
 
-        function aturHakAksesMenu(role) {
+        function terapkanHakAksesRole() {
+            const r = sesiUser ? sesiUser.role : '';
             const akses = {
-                'Admin Utama': ['dashboard', 'pegawai', 'bidang', 'kegiatan', 'periode', 'penugasan', 'input-kehadiran', 'riwayat-rekap', 'penilaian', 'laporan', 'pengguna'],
-                'Admin Bidang': ['dashboard', 'pegawai', 'kegiatan', 'penugasan', 'input-kehadiran', 'riwayat-rekap', 'penilaian', 'laporan'],
-                'Admin PSDM': ['dashboard', 'pegawai', 'kegiatan', 'periode', 'penugasan', 'riwayat-rekap', 'laporan']
+                dashboard: ['Admin Utama', 'Admin Bidang', 'Admin PSDM'],
+                pegawai: ['Admin Utama', 'Admin Bidang', 'Admin PSDM'],
+                bidang: ['Admin Utama'],
+                kegiatan: ['Admin Utama', 'Admin Bidang', 'Admin PSDM'],
+                periode: ['Admin Utama', 'Admin PSDM'],
+                penugasan: ['Admin Utama', 'Admin Bidang', 'Admin PSDM'],
+                'input-kehadiran': ['Admin Utama', 'Admin Bidang'],
+                'riwayat-rekap': ['Admin Utama', 'Admin Bidang', 'Admin PSDM'],
+                penilaian: ['Admin Utama', 'Admin Bidang'],
+                laporan: ['Admin Utama', 'Admin Bidang', 'Admin PSDM'],
+                pengguna: ['Admin Utama']
             };
-            const boleh = akses[role] || ['dashboard'];
-            document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
-                const m = btn.getAttribute('data-menu');
-                btn.classList.toggle('disembunyikan', boleh.indexOf(m) === -1);
+
+            Object.keys(akses).forEach(m => {
+                const nav = $('nav-' + m);
+                const boleh = akses[m].indexOf(r) !== -1;
+                if (nav) nav.classList.toggle('disembunyikan', !boleh);
             });
-            const isAdminUtama = role === 'Admin Utama';
-            const isAdminBidang = role === 'Admin Bidang';
-            const bisaKelolaMaster = isAdminUtama || isAdminBidang;
-            if ($('btn-tambah-pegawai')) $('btn-tambah-pegawai').classList.toggle('disembunyikan', !isAdminUtama);
-            if ($('btn-tambah-bidang')) $('btn-tambah-bidang').classList.toggle('disembunyikan', !isAdminUtama);
-            if ($('btn-tambah-kegiatan')) $('btn-tambah-kegiatan').classList.toggle('disembunyikan', !bisaKelolaMaster);
-            if ($('btn-tambah-periode')) $('btn-tambah-periode').classList.toggle('disembunyikan', !isAdminUtama);
-            if ($('btn-tambah-penugasan')) $('btn-tambah-penugasan').classList.toggle('disembunyikan', !bisaKelolaMaster);
-            if ($('btn-simpan-rekap')) $('btn-simpan-rekap').classList.toggle('disembunyikan', !bisaKelolaMaster);
-            if ($('hp-tab-rekap')) $('hp-tab-rekap').classList.toggle('disembunyikan', !bisaKelolaMaster);
-            if ($('tab-lap-email')) $('tab-lap-email').classList.toggle('disembunyikan', !isAdminUtama && role !== 'Admin PSDM');
-            if ($('kartu-grafik-kegiatan-bidang')) $('kartu-grafik-kegiatan-bidang').classList.toggle('disembunyikan', !isAdminUtama);
+
+            const bisaKelolaPegawai = r === 'Admin Utama';
+            if ($('btn-tambah-pegawai')) $('btn-tambah-pegawai').classList.toggle('disembunyikan', !bisaKelolaPegawai);
+
+            const bisaKelolaBidang = r === 'Admin Utama';
+            if ($('btn-tambah-bidang')) $('btn-tambah-bidang').classList.toggle('disembunyikan', !bisaKelolaBidang);
+
+            const bisaKelolaKegiatan = r === 'Admin Utama' || r === 'Admin Bidang';
+            if ($('btn-tambah-kegiatan')) $('btn-tambah-kegiatan').classList.toggle('disembunyikan', !bisaKelolaKegiatan);
+
+            const bisaKelolaPeriode = r === 'Admin Utama';
+            if ($('btn-tambah-periode')) $('btn-tambah-periode').classList.toggle('disembunyikan', !bisaKelolaPeriode);
+
+            const bisaKelolaPenugasan = r === 'Admin Utama' || r === 'Admin Bidang';
+            if ($('btn-tambah-penugasan')) $('btn-tambah-penugasan').classList.toggle('disembunyikan', !bisaKelolaPenugasan);
+
+            const bisaUbahRekap = r === 'Admin Utama' || r === 'Admin Bidang';
+            if ($('btn-simpan-rekap')) $('btn-simpan-rekap').classList.toggle('disembunyikan', !bisaUbahRekap);
+            if ($('btn-massal-wajib')) $('btn-massal-wajib').classList.toggle('disembunyikan', !bisaUbahRekap);
+            if ($('btn-massal-hadir')) $('btn-massal-hadir').classList.toggle('disembunyikan', !bisaUbahRekap);
+            if ($('massal-wajib')) $('massal-wajib').classList.toggle('disembunyikan', !bisaUbahRekap);
+            if ($('massal-hadir')) $('massal-hadir').classList.toggle('disembunyikan', !bisaUbahRekap);
+
+            const bisaEmail = r === 'Admin Utama' || r === 'Admin PSDM';
+            if ($('tab-lap-email')) $('tab-lap-email').classList.toggle('disembunyikan', !bisaEmail);
+
+            const lihatGrafikKegAdmin = r === 'Admin Utama' || r === 'Admin PSDM';
+            if ($('kartu-grafik-kegiatan-bidang')) $('kartu-grafik-kegiatan-bidang').classList.toggle('disembunyikan', !lihatGrafikKegAdmin);
+
+            const hpTabRekap = $('hp-tab-rekap');
+            if (hpTabRekap) {
+                const targetRekap = r === 'Admin PSDM' ? 'riwayat-rekap' : 'input-kehadiran';
+                hpTabRekap.setAttribute('data-hp-menu', targetRekap);
+                hpTabRekap.setAttribute('onclick', "bukaMenu('" + targetRekap + "')");
+                const spanHp = hpTabRekap.querySelector('span');
+                if (spanHp) spanHp.textContent = r === 'Admin PSDM' ? 'Riwayat' : 'Input';
+            }
+
+            if ($('sidebar-role-label')) $('sidebar-role-label').textContent = r + (sesiUser.nama_bidang ? ' • ' + sesiUser.nama_bidang : '');
+            if ($('sidebar-nama-user')) $('sidebar-nama-user').textContent = sesiUser.nama || sesiUser.username;
+            if ($('hp-info-user')) $('hp-info-user').textContent = (sesiUser.nama || sesiUser.username) + ' (' + r + ')';
         }
 
-        function kosongkanDataLokal() {
+        function isiSemuaDropdownMaster() {
+            const opsiBidang = master.bidang.map(b => '<option value="' + esc(b.ID) + '">' + esc(b.nama_bidang) + '</option>').join('');
+            const opsiKegiatan = master.kegiatan.map(k => '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan) + ' (' + esc(k.nama_bidang) + ')</option>').join('');
+            const opsiPeriode = master.periode.map(p => '<option value="' + esc(p.ID) + '">' + namaBulan(p.bulan) + ' ' + esc(p.tahun) + ' (' + esc(p.status) + ')</option>').join('');
+            const opsiPegawai = master.pegawai.map(p => '<option value="' + esc(p.ID) + '">' + esc(p.nama_pegawai) + ' (' + esc(p.nama_bidang_induk) + ')</option>').join('');
+
+            if ($('filter-bidang-pegawai')) $('filter-bidang-pegawai').innerHTML = '<option value="">Semua Bidang Induk</option>' + opsiBidang;
+            if ($('filter-bidang-kegiatan')) $('filter-bidang-kegiatan').innerHTML = '<option value="">Semua Bidang Penyelenggara</option>' + opsiBidang;
+            if ($('filter-bidang-penugasan')) $('filter-bidang-penugasan').innerHTML = '<option value="">Semua Bidang</option>' + opsiBidang;
+            if ($('filter-kegiatan-penugasan')) $('filter-kegiatan-penugasan').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
+
+            if ($('rekap-pilih-periode')) $('rekap-pilih-periode').innerHTML = opsiPeriode || '<option value="">Belum ada periode</option>';
+            if ($('rekap-pilih-kegiatan')) $('rekap-pilih-kegiatan').innerHTML = opsiKegiatan || '<option value="">Belum ada kegiatan</option>';
+            if ($('filter-periode-riwayat')) $('filter-periode-riwayat').innerHTML = '<option value="">Semua Periode</option>' + opsiPeriode;
+            if ($('filter-kegiatan-riwayat')) $('filter-kegiatan-riwayat').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
+
+            if ($('penilaian-pilih-periode')) $('penilaian-pilih-periode').innerHTML = opsiPeriode || '<option value="">Belum ada periode</option>';
+
+            if ($('lap-filter-periode')) $('lap-filter-periode').innerHTML = '<option value="">Semua Periode</option>' + opsiPeriode;
+            if ($('lap-filter-bidang')) $('lap-filter-bidang').innerHTML = '<option value="">Semua Bidang</option>' + opsiBidang;
+            if ($('lap-filter-kegiatan')) $('lap-filter-kegiatan').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
+
+            if ($('email-pilih-pegawai')) $('email-pilih-pegawai').innerHTML = opsiPegawai || '<option value="">Belum ada pegawai</option>';
+            if ($('email-pilih-periode')) $('email-pilih-periode').innerHTML = opsiPeriode || '<option value="">Belum ada periode</option>';
+            if ($('dash-filter-bidang-kegiatan')) $('dash-filter-bidang-kegiatan').innerHTML = '<option value="">Semua Bidang</option>' + opsiBidang;
+
+            if (periodeAktifServer) {
+                if ($('rekap-pilih-periode')) $('rekap-pilih-periode').value = periodeAktifServer.ID;
+                if ($('penilaian-pilih-periode')) $('penilaian-pilih-periode').value = periodeAktifServer.ID;
+                if ($('email-pilih-periode')) $('email-pilih-periode').value = periodeAktifServer.ID;
+            }
+        }
+
+        async function bukaMenu(namaMenu) {
+            menuAktif = namaMenu;
+            document.querySelectorAll('.bagian-menu').forEach(el => el.classList.add('disembunyikan'));
+            const target = $('menu-' + namaMenu);
+            if (target) target.classList.remove('disembunyikan');
+
+            document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
+                btn.classList.toggle('aktif', btn.getAttribute('data-menu') === namaMenu);
+            });
+            document.querySelectorAll('.tab-bar-hp .tab-item-hp').forEach(btn => {
+                btn.classList.toggle('aktif', btn.getAttribute('data-hp-menu') === namaMenu);
+            });
+
+            if (!sudahDimuat[namaMenu] && janjiPreload) {
+                const placeholder = {
+                    pegawai: ['tbody-pegawai', 8],
+                    bidang: ['tbody-bidang', 5],
+                    kegiatan: ['tbody-kegiatan', 5],
+                    periode: ['tbody-periode', 5],
+                    penugasan: ['tbody-penugasan', 9],
+                    'riwayat-rekap': ['tbody-riwayat-rekap', 14],
+                    penilaian: ['tbody-penilaian', 10],
+                    pengguna: ['tbody-pengguna', 7]
+                };
+                const ph = placeholder[namaMenu];
+                if (ph && $(ph[0]) && !$(ph[0]).innerHTML.trim()) {
+                    $(ph[0]).innerHTML = '<tr><td colspan="' + ph[1] + '" class="tabel-kosong">Memuat data...</td></tr>';
+                }
+                try { await janjiPreload; } catch (e) { }
+            }
+
+            if (!sudahDimuat[namaMenu]) {
+                if (namaMenu === 'dashboard') await muatUlangDashboard(null, true);
+                else if (namaMenu === 'pegawai') await muatDataPegawai();
+                else if (namaMenu === 'bidang') await muatDataBidang();
+                else if (namaMenu === 'kegiatan') await muatDataKegiatan();
+                else if (namaMenu === 'periode') await muatDataPeriode();
+                else if (namaMenu === 'penugasan') await muatDataPenugasan(1, true);
+                else if (namaMenu === 'input-kehadiran') await muatDaftarInputRekap();
+                else if (namaMenu === 'riwayat-rekap') await muatRiwayatRekap(1, true);
+                else if (namaMenu === 'penilaian') await muatDaftarPenilaian();
+                else if (namaMenu === 'laporan') await muatDataLaporan();
+                else if (namaMenu === 'pengguna') await muatDataPengguna();
+                sudahDimuat[namaMenu] = true;
+            }
+        }
+
+        function preloadSemuaMenu() {
+            const tokenSesi = token;
+            if (!tokenSesi || !sesiUser) return null;
+            const opsi = {
+                id_periode: $('rekap-pilih-periode') ? $('rekap-pilih-periode').value : ($('penilaian-pilih-periode') ? $('penilaian-pilih-periode').value : ''),
+                id_kegiatan: $('rekap-pilih-kegiatan') ? $('rekap-pilih-kegiatan').value : ''
+            };
+
+            const proses = panggilGas('muatDataSemuaMenu', [tokenSesi, opsi])
+                .then(res => {
+                        if (!token || token !== tokenSesi || !sesiUser) return;
+                        if (res && res.sesiHabis) {
+                            keluarKeLogin(res.pesan);
+                            return;
+                        }
+                        if (!res || !res.ok || !res.data) return;
+                        const d = res.data;
+
+                        if (Array.isArray(d.pegawai) && !sudahDimuat.pegawai) {
+                            dataPegawai = d.pegawai;
+                            filterTabelPegawai();
+                            sudahDimuat.pegawai = true;
+                        }
+                        if (Array.isArray(d.bidang) && !sudahDimuat.bidang) {
+                            dataBidang = d.bidang;
+                            filterTabelBidang();
+                            sudahDimuat.bidang = true;
+                        }
+                        if (Array.isArray(d.kegiatan) && !sudahDimuat.kegiatan) {
+                            dataKegiatan = d.kegiatan;
+                            filterTabelKegiatan();
+                            sudahDimuat.kegiatan = true;
+                        }
+                        if (Array.isArray(d.periode) && !sudahDimuat.periode) {
+                            dataPeriode = d.periode;
+                            renderTabelPeriode();
+                            sudahDimuat.periode = true;
+                        }
+                        if (d.penugasan && !sudahDimuat.penugasan) {
+                            terapkanHasilPenugasan(d.penugasan, '||||');
+                            sudahDimuat.penugasan = true;
+                        }
+                        if (d.formRekap && !sudahDimuat['input-kehadiran']) {
+                            bisaEditRekap = !!d.formRekap.bisaEdit;
+                            dataFormRekap = d.formRekap.daftar || [];
+                            renderTabelInputRekap();
+                            sudahDimuat['input-kehadiran'] = true;
+                        }
+                        if (d.riwayatRekap && !sudahDimuat['riwayat-rekap']) {
+                            terapkanHasilRiwayatRekap(d.riwayatRekap, '||');
+                            sudahDimuat['riwayat-rekap'] = true;
+                        }
+                        if (d.penilaian && !sudahDimuat.penilaian) {
+                            bisaNilaiPeriode = !!d.penilaian.bisaNilai;
+                            dataPenilaian = d.penilaian.daftar || [];
+                            renderDaftarPenilaian();
+                            sudahDimuat.penilaian = true;
+                        }
+                        if (d.laporan && !sudahDimuat.laporan) {
+                            dataLaporan = d.laporan;
+                            renderSubLaporan();
+                            sudahDimuat.laporan = true;
+                        }
+                        if (Array.isArray(d.pengguna) && !sudahDimuat.pengguna) {
+                            dataPengguna = d.pengguna;
+                            renderTabelPengguna();
+                            sudahDimuat.pengguna = true;
+                        }
+                    })
+                .catch(() => {})
+                .finally(() => {
+                if (janjiPreload === proses) janjiPreload = null;
+            });
+
+            janjiPreload = proses;
+            return proses;
+        }
+
+        async function prosesMasukSesi(dataAwal) {
+            hariIniServer = dataAwal.hariIni || '';
+            sesiUser = dataAwal.user;
+            periodeAktifServer = dataAwal.periodeAktif;
+            master = dataAwal.master || { bidang: [], pegawai: [], kegiatan: [], periode: [] };
+
+            Object.keys(sudahDimuat).forEach(k => { sudahDimuat[k] = false; });
+
+            terapkanHakAksesRole();
+            isiSemuaDropdownMaster();
+            sudahDimuat.dashboard = true;
+
+            $('halaman-login').classList.add('disembunyikan');
+            $('halaman-utama').classList.remove('disembunyikan');
+            $('tab-bar-hp').classList.remove('disembunyikan');
+            await bukaMenu('dashboard');
+            renderDashboard(dataAwal.dashboard);
+            preloadSemuaMenu();
+        }
+
+        function keluarKeLogin(pesan) {
+            const tLama = token;
+            token = '';
+            janjiPreload = null;
             sesiUser = null;
             hariIniServer = '';
             periodeAktifServer = null;
@@ -2435,477 +2659,451 @@
             totalPenugasan = 0;
             totalHalamanPenugasan = 1;
             cacheHalamanPenugasan = {};
+            if (timerCariPenugasan) { clearTimeout(timerCariPenugasan); timerCariPenugasan = null; }
             dataFormRekap = [];
-            bisaEditRekap = false;
             dataRiwayatRekap = [];
             halamanRiwayatRekap = 1;
             totalRiwayatRekap = 0;
             totalHalamanRiwayatRekap = 1;
             cacheHalamanRiwayatRekap = {};
+            if (timerCariRiwayatRekap) { clearTimeout(timerCariRiwayatRekap); timerCariRiwayatRekap = null; }
             dataPenilaian = [];
-            bisaNilaiPeriode = false;
             dataLaporan = { perBidang: [], perKegiatan: [], perPegawai: [] };
             dataRiwayatEmail = [];
             dataPengguna = [];
-            dataRingkasanKegiatanDash = [];
-            janjiPreload = null;
-
             Object.keys(sudahDimuat).forEach(k => { sudahDimuat[k] = false; });
 
             if (chartKehadiran) { chartKehadiran.destroy(); chartKehadiran = null; }
             if (chartKehadiranKegiatan) { chartKehadiranKegiatan.destroy(); chartKehadiranKegiatan = null; }
             if (chartLintas) { chartLintas.destroy(); chartLintas = null; }
+            dataRingkasanKegiatanDash = [];
 
-            document.querySelectorAll('#halaman-utama [data-kosongkan]').forEach(el => {
+            try { sessionStorage.removeItem(KUNCI_TOKEN); } catch (e) { }
+            if (tLama) {
+                panggilGas('keluar', [tLama]).catch(() => {});
+            }
+
+            document.querySelectorAll('#halaman-utama tbody, [data-kosongkan]').forEach(el => {
                 if (el.tagName === 'CANVAS') {
                     const ctx = el.getContext('2d');
                     if (ctx) ctx.clearRect(0, 0, el.width, el.height);
-                } else if (el.id === 'stat-pegawai' || el.id === 'stat-kegiatan' || el.id === 'stat-lintas' || el.id === 'stat-penilaian') {
-                    el.textContent = '0';
-                } else if (el.id === 'stat-bidang-ket') {
-                    el.textContent = '0 Bidang aktif';
-                } else if (el.id === 'stat-penugasan-ket') {
-                    el.textContent = '0 Penugasan tahun berjalan';
-                } else if (el.id === 'dash-badge-periode') {
-                    el.textContent = 'Periode -';
-                } else if (el.id === 'info-jumlah-pegawai') {
-                    el.textContent = '0 pegawai';
-                } else if (el.id === 'info-jumlah-penugasan' || el.id === 'info-jumlah-riwayat-rekap') {
-                    el.textContent = '0 data';
                 } else {
-                    el.textContent = '';
+                    el.innerHTML = '';
                 }
             });
-            document.querySelectorAll('#halaman-utama tbody').forEach(tb => { tb.innerHTML = ''; });
-            ['filter-bidang-pegawai', 'filter-bidang-kegiatan', 'filter-bidang-penugasan', 'filter-kegiatan-penugasan', 'filter-status-penugasan', 'rekap-pilih-periode', 'rekap-pilih-kegiatan', 'filter-periode-riwayat', 'filter-kegiatan-riwayat', 'penilaian-pilih-periode', 'lap-filter-periode', 'lap-filter-bidang', 'lap-filter-kegiatan', 'email-pilih-pegawai', 'email-pilih-periode', 'dash-filter-bidang-kegiatan'].forEach(id => {
-                const sel = $(id);
-                if (!sel) return;
-                if (id === 'filter-bidang-pegawai') sel.innerHTML = '<option value="">Semua Bidang Induk</option>';
-                else if (id === 'filter-bidang-kegiatan') sel.innerHTML = '<option value="">Semua Bidang Penyelenggara</option>';
-                else if (id === 'filter-bidang-penugasan') sel.innerHTML = '<option value="">Semua Bidang</option>';
-                else if (id === 'filter-kegiatan-penugasan' || id === 'filter-kegiatan-riwayat' || id === 'lap-filter-kegiatan') sel.innerHTML = '<option value="">Semua Kegiatan</option>';
-                else if (id === 'filter-status-penugasan') sel.innerHTML = '<option value="">Semua Status</option><option value="Aktif">Aktif</option><option value="Dibatalkan">Dibatalkan</option>';
-                else if (id === 'filter-periode-riwayat' || id === 'lap-filter-periode') sel.innerHTML = '<option value="">Semua Periode</option>';
-                else if (id === 'lap-filter-bidang' || id === 'dash-filter-bidang-kegiatan') sel.innerHTML = '<option value="">Semua Bidang</option>';
-                else sel.innerHTML = '';
+            document.querySelectorAll('#halaman-utama input:not([type=checkbox]):not([type=radio]), #halaman-utama textarea').forEach(el => {
+                el.value = '';
             });
-        }
+            document.querySelectorAll('#halaman-utama select').forEach(el => {
+                el.selectedIndex = 0;
+            });
 
-        function keluarKeLogin(pesan) {
-            if (token) {
-                const t = token;
-                panggilGas('keluar', [t]).catch(() => {});
-            }
-            token = '';
-            try { sessionStorage.removeItem(KUNCI_TOKEN); } catch (e) {}
             tutupModal();
             tutupBottomSheetHp();
-            kosongkanDataLokal();
-            $('halaman-utama').classList.add('disembunyikan');
             $('tab-bar-hp').classList.add('disembunyikan');
+            $('halaman-utama').classList.add('disembunyikan');
             $('halaman-login').classList.remove('disembunyikan');
             $('input-password').value = '';
             if (pesan) tampilkanToast(pesan, 'error');
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            $('form-login').addEventListener('submit', async ev => {
-                ev.preventDefault();
-                const btn = $('btn-login');
-                const u = $('input-username').value.trim();
-                const p = $('input-password').value;
-                if (!u || !p) {
-                    tampilkanToast('Username dan password wajib diisi.', 'error');
-                    return;
-                }
-                await denganLoading(btn, 'Memeriksa...', async () => {
-                    const data = await panggil('login', u, p);
-                    token = data.token;
-                    try { sessionStorage.setItem(KUNCI_TOKEN, token); } catch (e) {}
-                    await masukKeAplikasi(data.user);
-                });
-            });
+        function bukaModalGantiPassword() {
+            const bodyHtml =
+                '<form id="form-ganti-pw" onsubmit="submitGantiPassword(event)">' +
+                '  <div class="form-grup">' +
+                '    <label for="pw-lama" class="form-label">Password Lama</label>' +
+                '    <input type="password" id="pw-lama" class="input-teks" required>' +
+                '  </div>' +
+                '  <div class="form-grup">' +
+                '    <label for="pw-baru" class="form-label">Password Baru</label>' +
+                '    <input type="password" id="pw-baru" class="input-teks" required minlength="8" maxlength="100">' +
+                '    <span class="petunjuk-sandi">Minimal 8 karakter, memuat huruf dan angka.</span>' +
+                '  </div>' +
+                '  <div class="form-grup">' +
+                '    <label for="pw-ulang" class="form-label">Ulangi Password Baru</label>' +
+                '    <input type="password" id="pw-ulang" class="input-teks" required minlength="8" maxlength="100">' +
+                '  </div>' +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="submit" id="btn-simpan-pw" form="form-ganti-pw" class="tombol tombol-utama">Simpan Password</button>';
+            bukaModal('Ganti Password Saya', bodyHtml, footHtml, false);
+        }
 
-            let tersimpan = '';
-            try { tersimpan = sessionStorage.getItem(KUNCI_TOKEN) || ''; } catch (e) {}
-            if (tersimpan) {
-                token = tersimpan;
-                masukKeAplikasi(null).catch(() => keluarKeLogin());
+        async function submitGantiPassword(e) {
+            e.preventDefault();
+            const lama = $('pw-lama').value;
+            const baru = $('pw-baru').value;
+            const ulang = $('pw-ulang').value;
+            if (baru !== ulang) {
+                tampilkanToast('Konfirmasi password baru tidak sama.', 'error');
+                return;
             }
+            await denganLoading($('btn-simpan-pw'), 'Menyimpan...', async () => {
+                await panggil('gantiPasswordSaya', token, lama, baru);
+                tutupModal();
+                tampilkanToast('Password berhasil diperbarui.', 'sukses');
+            });
+        }
+
+        $('form-login').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const u = $('input-username').value.trim();
+            const p = $('input-password').value;
+            if (!u || !p) {
+                tampilkanToast('Username dan password wajib diisi.', 'error');
+                return;
+            }
+            await denganLoading($('btn-login'), 'Memeriksa...', async () => {
+                const authRes = await panggil('login', u, p);
+                token = authRes.token;
+                try { sessionStorage.setItem(KUNCI_TOKEN, token); } catch (err) { }
+                const awalRes = await panggil('muatAwal', token);
+                await prosesMasukSesi(awalRes);
+            });
         });
 
-        async function masukKeAplikasi(userAwal) {
-            $('halaman-login').classList.add('disembunyikan');
-            $('halaman-utama').classList.remove('disembunyikan');
-            $('tab-bar-hp').classList.remove('disembunyikan');
-            const awal = await panggil('muatAwal', token);
-            terapkanMuatAwal(awal, userAwal);
-            mulaiPreloadSemuaMenu();
-        }
-
-        function terapkanMuatAwal(awal, userAwal) {
-            sesiUser = awal.user || userAwal;
-            hariIniServer = awal.hariIni || '';
-            periodeAktifServer = awal.periodeAktif || null;
-            master = awal.master || { bidang: [], pegawai: [], kegiatan: [], periode: [] };
-
-            $('sidebar-nama-user').textContent = sesiUser.nama;
-            $('sidebar-role-label').textContent = sesiUser.role + (sesiUser.nama_bidang ? ' • ' + sesiUser.nama_bidang : '');
-            $('sidebar-periode-aktif').textContent = periodeAktifServer
-                ? 'Periode aktif: ' + namaBulan(periodeAktifServer.bulan) + ' ' + periodeAktifServer.tahun + ' (' + periodeAktifServer.status + ')'
-                : 'Belum ada periode aktif';
-            $('hp-info-user').textContent = sesiUser.nama + ' (' + sesiUser.role + ')';
-
-            aturHakAksesMenu(sesiUser.role);
-            isiDropdownMaster();
-            renderDashboard(awal.dashboard);
-            sudahDimuat.dashboard = true;
-            bukaMenu('dashboard');
-        }
-
-        function mulaiPreloadSemuaMenu() {
-            if (!token || !sesiUser) return;
-            const idPeriode = periodeAktifServer ? periodeAktifServer.ID : '';
-            const idKegiatan = (master.kegiatan && master.kegiatan[0]) ? master.kegiatan[0].ID : '';
-            janjiPreload = panggilGas('muatDataSemuaMenu', [token, { id_periode: idPeriode, id_kegiatan: idKegiatan }])
-                .then(res => {
-                    if (!res || !res.ok || !res.data || !token) return;
-                    const d = res.data;
-                    if (d.pegawai) { dataPegawai = d.pegawai; renderTabelPegawai(dataPegawai); sudahDimuat.pegawai = true; }
-                    if (d.bidang) { dataBidang = d.bidang; renderTabelBidang(dataBidang); sudahDimuat.bidang = true; }
-                    if (d.kegiatan) { dataKegiatan = d.kegiatan; renderTabelKegiatan(dataKegiatan); sudahDimuat.kegiatan = true; }
-                    if (d.periode) { dataPeriode = d.periode; renderTabelPeriode(dataPeriode); sudahDimuat.periode = true; }
-                    if (d.penugasan) {
-                        terapkanHasilPenugasan(d.penugasan, '');
-                        sudahDimuat.penugasan = true;
-                    }
-                    if (d.riwayatRekap) {
-                        terapkanHasilRiwayatRekap(d.riwayatRekap, '');
-                        sudahDimuat['riwayat-rekap'] = true;
-                    }
-                    if (d.formRekap) {
-                        bisaEditRekap = !!d.formRekap.bisaEdit;
-                        dataFormRekap = d.formRekap.daftar || [];
-                        renderTabelInputRekap();
-                        sudahDimuat['input-kehadiran'] = true;
-                    }
-                    if (d.penilaian) {
-                        bisaNilaiPeriode = !!d.penilaian.bisaNilai;
-                        dataPenilaian = d.penilaian.daftar || [];
-                        renderDaftarPenilaian();
-                        sudahDimuat.penilaian = true;
-                    }
-                    if (d.laporan) {
-                        dataLaporan = d.laporan;
-                        renderSubLaporan();
-                        sudahDimuat.laporan = true;
-                    }
-                    if (d.pengguna) { dataPengguna = d.pengguna; renderTabelPengguna(dataPengguna); sudahDimuat.pengguna = true; }
-                })
-                .catch(() => {});
-        }
-
-        function isiDropdownMaster() {
-            const opsiBidang = (master.bidang || []).map(b => '<option value="' + esc(b.ID) + '">' + esc(b.nama_bidang) + '</option>').join('');
-            const opsiKegiatan = (master.kegiatan || []).map(k => '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan) + '</option>').join('');
-            const opsiPeriode = (master.periode || []).map(p => '<option value="' + esc(p.ID) + '">' + esc(namaBulan(p.bulan) + ' ' + p.tahun + ' [' + p.status + ']') + '</option>').join('');
-            const opsiPegawai = (master.pegawai || []).map(p => '<option value="' + esc(p.ID) + '">' + esc(p.nama_pegawai) + '</option>').join('');
-
-            $('filter-bidang-pegawai').innerHTML = '<option value="">Semua Bidang Induk</option>' + opsiBidang;
-            $('filter-bidang-kegiatan').innerHTML = '<option value="">Semua Bidang Penyelenggara</option>' + opsiBidang;
-            $('filter-bidang-penugasan').innerHTML = '<option value="">Semua Bidang</option>' + opsiBidang;
-            $('filter-kegiatan-penugasan').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
-            $('filter-kegiatan-riwayat').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
-            $('lap-filter-bidang').innerHTML = '<option value="">Semua Bidang</option>' + opsiBidang;
-            $('lap-filter-kegiatan').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
-            if ($('dash-filter-bidang-kegiatan')) {
-                $('dash-filter-bidang-kegiatan').innerHTML = '<option value="">Semua Bidang</option>' + opsiBidang;
+        document.addEventListener('DOMContentLoaded', async function () {
+            let tersimpan = '';
+            try { tersimpan = sessionStorage.getItem(KUNCI_TOKEN) || ''; } catch (e) { }
+            if (!tersimpan) return;
+            try {
+                const awalRes = await panggil('muatAwal', tersimpan);
+                token = tersimpan;
+                await prosesMasukSesi(awalRes);
+            } catch (e) {
+                keluarKeLogin();
             }
+        });
+    </script>
+    <!-- ===== AKHIR BLOK: SCRIPT_CORE ===== -->
 
-            $('rekap-pilih-periode').innerHTML = opsiPeriode;
-            $('rekap-pilih-kegiatan').innerHTML = opsiKegiatan;
-            $('filter-periode-riwayat').innerHTML = '<option value="">Semua Periode</option>' + opsiPeriode;
-            $('penilaian-pilih-periode').innerHTML = opsiPeriode;
-            $('lap-filter-periode').innerHTML = '<option value="">Semua Periode</option>' + opsiPeriode;
-            $('email-pilih-pegawai').innerHTML = opsiPegawai;
-            $('email-pilih-periode').innerHTML = opsiPeriode;
-
-            if (periodeAktifServer) {
-                $('rekap-pilih-periode').value = periodeAktifServer.ID;
-                $('penilaian-pilih-periode').value = periodeAktifServer.ID;
-                $('email-pilih-periode').value = periodeAktifServer.ID;
-            }
-        }
-
-        function bukaMenu(namaMenu) {
-            const btnNav = $('nav-' + namaMenu);
-            if (btnNav && btnNav.classList.contains('disembunyikan')) namaMenu = 'dashboard';
-            menuAktif = namaMenu;
-
-            document.querySelectorAll('.bagian-menu').forEach(s => s.classList.add('disembunyikan'));
-            $('menu-' + namaMenu).classList.remove('disembunyikan');
-
-            document.querySelectorAll('.sidebar .nav-item').forEach(b => b.classList.toggle('aktif', b.getAttribute('data-menu') === namaMenu));
-            document.querySelectorAll('.tab-item-hp[data-hp-menu]').forEach(b => b.classList.toggle('aktif', b.getAttribute('data-hp-menu') === namaMenu));
-
-            if (namaMenu === 'pegawai' && !sudahDimuat.pegawai) muatDataPegawai();
-            else if (namaMenu === 'bidang' && !sudahDimuat.bidang) muatDataBidang();
-            else if (namaMenu === 'kegiatan' && !sudahDimuat.kegiatan) muatDataKegiatan();
-            else if (namaMenu === 'periode' && !sudahDimuat.periode) muatDataPeriode();
-            else if (namaMenu === 'penugasan' && !sudahDimuat.penugasan) muatDataPenugasan(1);
-            else if (namaMenu === 'input-kehadiran' && !sudahDimuat['input-kehadiran']) {
-                sudahDimuat['input-kehadiran'] = true;
-                if ($('rekap-pilih-periode').value && $('rekap-pilih-kegiatan').value) muatDaftarInputRekap();
-            }
-            else if (namaMenu === 'riwayat-rekap' && !sudahDimuat['riwayat-rekap']) muatRiwayatRekap(1);
-            else if (namaMenu === 'penilaian' && !sudahDimuat.penilaian) muatDaftarPenilaian();
-            else if (namaMenu === 'laporan' && !sudahDimuat.laporan) muatDataLaporan();
-            else if (namaMenu === 'pengguna' && !sudahDimuat.pengguna) muatDataPengguna();
-        }
-        /* ===== AKHIR BLOK: SCRIPT_CORE ===== */
-
-        /* ===== BLOK: SCRIPT_DASHBOARD ===== */
+    <!-- ===== BLOK: SCRIPT_DASHBOARD ===== -->
+    <script>
         function renderDashboard(dash) {
             if (!dash) return;
-            const isAdminBidang = sesiUser && sesiUser.role === 'Admin Bidang';
-            $('dash-subjudul').textContent = isAdminBidang
-                ? 'Ringkasan bidang ' + (sesiUser.nama_bidang || '') + ', rekapitulasi kegiatan, dan penilaian pegawai.'
-                : 'Ringkasan pegawai, status rekapitulasi, dan penilaian kinerja.';
-            $('dash-badge-periode').textContent = periodeAktifServer
-                ? 'Periode: ' + namaBulan(periodeAktifServer.bulan) + ' ' + periodeAktifServer.tahun + ' (' + periodeAktifServer.status + ')'
-                : 'Belum ada periode';
+            if ($('stat-pegawai')) $('stat-pegawai').textContent = String(dash.totalPegawai || 0);
+            if ($('stat-kegiatan')) $('stat-kegiatan').textContent = String(dash.totalKegiatan || 0);
+            if ($('stat-bidang-ket')) {
+                $('stat-bidang-ket').textContent = (sesiUser && sesiUser.role === 'Admin Bidang' && sesiUser.nama_bidang)
+                    ? sesiUser.nama_bidang
+                    : (String(dash.totalBidang || 0) + ' Bidang • ' + String(dash.totalPeriode || 0) + ' Periode');
+            }
+            if ($('stat-lintas')) $('stat-lintas').textContent = String(dash.totalLintasBidang || 0);
+            if ($('stat-penugasan-ket')) $('stat-penugasan-ket').textContent = String(dash.totalPenugasanTahun || 0) + ' Penugasan aktif tahun ini';
+            if ($('stat-penilaian')) $('stat-penilaian').textContent = String(dash.totalDinilai || 0);
 
-            $('stat-pegawai').textContent = dash.totalPegawai;
-            $('stat-kegiatan').textContent = dash.totalKegiatan;
-            $('stat-bidang-ket').textContent = dash.totalBidang + ' Bidang aktif';
-            $('stat-lintas').textContent = dash.totalLintasBidang;
-            $('stat-penugasan-ket').textContent = dash.totalPenugasanTahun + ' Penugasan tahun berjalan';
-            $('stat-penilaian').textContent = dash.totalDinilai;
+            if ($('sidebar-periode-aktif')) {
+                $('sidebar-periode-aktif').textContent = periodeAktifServer
+                    ? (namaBulan(periodeAktifServer.bulan) + ' ' + periodeAktifServer.tahun + ' • ' + periodeAktifServer.status)
+                    : 'Belum ada periode';
+            }
+            if ($('dash-badge-periode')) {
+                $('dash-badge-periode').textContent = periodeAktifServer
+                    ? ('Periode ' + namaBulan(periodeAktifServer.bulan) + ' ' + periodeAktifServer.tahun + ' • ' + periodeAktifServer.status)
+                    : 'Periode Belum Diatur';
+            }
 
             const ringkasan = dash.ringkasanPerBidang || [];
-            const ringkasanKegiatan = dash.ringkasanPerKegiatan || [];
-            dataRingkasanKegiatanDash = ringkasanKegiatan;
-
-            const tb = $('tbody-dash-bidang');
+            const tbody = $('tbody-dash-bidang');
             if (!ringkasan.length) {
-                tb.innerHTML = '<tr><td colspan="7" class="tabel-kosong">Belum ada data bidang.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="tabel-kosong">Belum ada data bidang untuk ditampilkan.</td></tr>';
             } else {
-                tb.innerHTML = ringkasan.map(r => {
-                    const clsRek = r.status_rekap === 'Selesai' ? 'badge-sukses' : (r.status_rekap === 'Dalam Proses' ? 'badge-peringatan' : 'badge-netral');
-                    const clsNil = r.status_penilaian === 'Selesai' ? 'badge-sukses' : (r.status_penilaian === 'Dalam Proses' ? 'badge-peringatan' : 'badge-netral');
+                tbody.innerHTML = ringkasan.map(r => {
+                    const stRekap = r.status_rekap === 'Selesai' ? 'badge-sukses' : (r.status_rekap === 'Dalam Proses' ? 'badge-peringatan' : 'badge-netral');
+                    const stNilai = r.status_penilaian === 'Selesai' ? 'badge-sukses' : (r.status_penilaian === 'Dalam Proses' ? 'badge-peringatan' : 'badge-netral');
                     return '<tr>' +
                         '<td data-label="Bidang"><strong>' + esc(r.nama_bidang) + '</strong></td>' +
                         '<td data-label="Pegawai Induk" class="mono-angka">' + esc(r.jumlah_pegawai_induk) + '</td>' +
                         '<td data-label="Kegiatan" class="mono-angka">' + esc(r.jumlah_kegiatan) + '</td>' +
                         '<td data-label="Penugasan" class="mono-angka">' + esc(r.jumlah_penugasan) + '</td>' +
                         '<td data-label="Persentase Hadir" class="mono-angka">' + esc(r.persentase_hadir) + '%</td>' +
-                        '<td data-label="Status Rekap"><span class="badge ' + clsRek + '">' + esc(r.status_rekap) + '</span></td>' +
-                        '<td data-label="Status Penilaian"><span class="badge ' + clsNil + '">' + esc(r.status_penilaian) + '</span></td>' +
+                        '<td data-label="Status Rekap"><span class="badge ' + stRekap + '">' + esc(r.status_rekap) + '</span></td>' +
+                        '<td data-label="Status Penilaian"><span class="badge ' + stNilai + '">' + esc(r.status_penilaian) + '</span></td>' +
                         '</tr>';
                 }).join('');
             }
 
-            if (chartKehadiran) chartKehadiran.destroy();
-            if (chartLintas) chartLintas.destroy();
+            dataRingkasanKegiatanDash = dash.ringkasanPerKegiatan || [];
+            renderGrafikDashboard(dash);
+            renderGrafikKegiatanAdmin();
+        }
 
-            if (isAdminBidang) {
-                $('judul-grafik-kehadiran').textContent = 'Kehadiran Efektif & Ketidakhadiran Per Kegiatan';
-                chartKehadiran = new Chart($('grafik-kehadiran').getContext('2d'), {
-                    type: 'bar',
-                    data: {
-                        labels: ringkasanKegiatan.map(x => x.nama_kegiatan),
-                        datasets: [
-                            { label: 'Hadir Efektif', data: ringkasanKegiatan.map(x => x.total_efektif), backgroundColor: '#16A34A', borderRadius: 4 },
-                            { label: 'Sakit + Izin', data: ringkasanKegiatan.map(x => x.total_sakit_izin), backgroundColor: '#FACC15', borderRadius: 4 },
-                            { label: 'Alpha', data: ringkasanKegiatan.map(x => x.total_alpha), backgroundColor: '#BA1A1A', borderRadius: 4 }
-                        ]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
-                });
-            } else {
-                $('judul-grafik-kehadiran').textContent = 'Kehadiran Efektif & Ketidakhadiran Per Bidang';
-                chartKehadiran = new Chart($('grafik-kehadiran').getContext('2d'), {
-                    type: 'bar',
-                    data: {
-                        labels: ringkasan.map(x => x.nama_bidang),
-                        datasets: [
-                            { label: 'Hadir Efektif', data: ringkasan.map(x => x.total_efektif), backgroundColor: '#16A34A', borderRadius: 4 },
-                            { label: 'Sakit + Izin', data: ringkasan.map(x => x.total_sakit_izin), backgroundColor: '#FACC15', borderRadius: 4 },
-                            { label: 'Alpha', data: ringkasan.map(x => x.total_alpha), backgroundColor: '#BA1A1A', borderRadius: 4 }
-                        ]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
-                });
-                renderGrafikKegiatanAdmin();
-            }
-
-            const lintas = dash.distribusiLintas || [];
-            chartLintas = new Chart($('grafik-lintas').getContext('2d'), {
-                type: 'doughnut',
+        function renderBarChartKehadiran(ctx, chartSebelumnya, dataBatang, labelFn) {
+            if (!ctx || typeof Chart === 'undefined') return chartSebelumnya;
+            if (chartSebelumnya) chartSebelumnya.destroy();
+            return new Chart(ctx, {
+                type: 'bar',
                 data: {
-                    labels: lintas.length ? lintas.map(x => x.label) : ['Tidak ada penugasan lintas bidang'],
-                    datasets: [{
-                        data: lintas.length ? lintas.map(x => x.jumlah) : [1],
-                        backgroundColor: lintas.length ? ['#15803D', '#16A34A', '#4ADE80', '#FACC15', '#86EFAC'] : ['#E2E8F0']
-                    }]
+                    labels: dataBatang.map(labelFn),
+                    datasets: [
+                        { label: 'Hadir Efektif', data: dataBatang.map(x => x.total_efektif), backgroundColor: '#16A34A' },
+                        { label: 'Sakit & Izin', data: dataBatang.map(x => x.total_sakit_izin), backgroundColor: '#FACC15' },
+                        { label: 'Alpha', data: dataBatang.map(x => x.total_alpha), backgroundColor: '#BA1A1A' }
+                    ]
                 },
-                options: { responsive: true, maintainAspectRatio: false }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function (c) {
+                                    const val = Number(c.parsed.y || 0);
+                                    const item = dataBatang[c.dataIndex] || {};
+                                    const totWajib = Number(item.total_wajib || 0);
+                                    const jmlPeserta = Number(item.jumlah_peserta || 0);
+                                    const pct = totWajib > 0 ? ((val / totWajib) * 100).toFixed(1) : '0.0';
+                                    return c.dataset.label + ': ' + val + ' (' + pct + '% dari ' + jmlPeserta + ' pegawai)';
+                                }
+                            }
+                        }
+                    }
+                }
             });
         }
 
         function renderGrafikKegiatanAdmin() {
-            const canvas = $('grafik-kehadiran-kegiatan');
-            if (!canvas || !sesiUser || sesiUser.role !== 'Admin Utama') return;
-            const idBidangFilter = $('dash-filter-bidang-kegiatan') ? $('dash-filter-bidang-kegiatan').value : '';
-            const list = idBidangFilter
-                ? dataRingkasanKegiatanDash.filter(x => String(x.id_bidang) === String(idBidangFilter))
+            if (typeof Chart === 'undefined') return;
+            if (!sesiUser || (sesiUser.role !== 'Admin Utama' && sesiUser.role !== 'Admin PSDM')) return;
+            const ctx = $('grafik-kehadiran-kegiatan');
+            if (!ctx) return;
+            const idBdg = $('dash-filter-bidang-kegiatan') ? $('dash-filter-bidang-kegiatan').value : '';
+            const dataFilter = idBdg
+                ? dataRingkasanKegiatanDash.filter(x => String(x.id_bidang) === String(idBdg))
                 : dataRingkasanKegiatanDash;
-
-            if (chartKehadiranKegiatan) { chartKehadiranKegiatan.destroy(); chartKehadiranKegiatan = null; }
-            chartKehadiranKegiatan = new Chart(canvas.getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: list.map(x => x.nama_kegiatan),
-                    datasets: [
-                        { label: 'Hadir Efektif', data: list.map(x => x.total_efektif), backgroundColor: '#16A34A', borderRadius: 4 },
-                        { label: 'Sakit + Izin', data: list.map(x => x.total_sakit_izin), backgroundColor: '#FACC15', borderRadius: 4 },
-                        { label: 'Alpha', data: list.map(x => x.total_alpha), backgroundColor: '#BA1A1A', borderRadius: 4 }
-                    ]
-                },
-                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
-            });
+            chartKehadiranKegiatan = renderBarChartKehadiran(
+                ctx,
+                chartKehadiranKegiatan,
+                dataFilter,
+                x => idBdg ? x.nama_kegiatan : (x.nama_kegiatan + ' (' + x.nama_bidang + ')')
+            );
         }
 
-        async function muatUlangDashboard(btn) {
+        function renderGrafikDashboard(dash) {
+            if (typeof Chart === 'undefined') return;
+            const isAdminBidang = sesiUser && sesiUser.role === 'Admin Bidang';
+            const dataBatang = isAdminBidang
+                ? (dash.ringkasanPerKegiatan || [])
+                : (dash.ringkasanPerBidang || []);
+            const distribusiLintas = dash.distribusiLintas || [];
+            const totalPenugasanTahun = Number(dash.totalPenugasanTahun || 0);
+
+            if ($('judul-grafik-kehadiran')) {
+                $('judul-grafik-kehadiran').textContent = isAdminBidang
+                    ? 'Kehadiran Efektif & Ketidakhadiran Per Kegiatan'
+                    : 'Kehadiran Efektif & Ketidakhadiran Per Bidang';
+            }
+
+            const ctx1 = $('grafik-kehadiran');
+            if (ctx1) {
+                chartKehadiran = renderBarChartKehadiran(
+                    ctx1,
+                    chartKehadiran,
+                    dataBatang,
+                    x => isAdminBidang ? x.nama_kegiatan : x.nama_bidang
+                );
+            }
+
+            const ctx2 = $('grafik-lintas');
+            if (ctx2) {
+                if (chartLintas) chartLintas.destroy();
+                const labels = distribusiLintas.length ? distribusiLintas.map(d => d.label) : ['Belum ada lintas bidang'];
+                const vals = distribusiLintas.length ? distribusiLintas.map(d => d.jumlah) : [0];
+                const totalLintas = vals.reduce((acc, v) => acc + Number(v || 0), 0);
+                chartLintas = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: vals,
+                            backgroundColor: ['#16A34A', '#15803D', '#FACC15', '#86EFAC', '#4ADE80', '#22C55E', '#BBF7D0']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function (ctx) {
+                                        const val = Number(ctx.parsed || 0);
+                                        if (!distribusiLintas.length || totalLintas === 0) {
+                                            return (ctx.label || '') + ': 0 (0.0%)';
+                                        }
+                                        const pctLintas = ((val / totalLintas) * 100).toFixed(1);
+                                        if (totalPenugasanTahun > 0) {
+                                            const pctPeserta = ((val / totalPenugasanTahun) * 100).toFixed(1);
+                                            return (ctx.label || '') + ': ' + val + ' pegawai (' + pctLintas + '% lintas | ' + pctPeserta + '% dari ' + totalPenugasanTahun + ' peserta)';
+                                        }
+                                        return (ctx.label || '') + ': ' + val + ' pegawai (' + pctLintas + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        async function muatUlangDashboard(btn, senyap) {
             await denganLoading(btn, 'Memuat...', async () => {
                 const awal = await panggil('muatAwal', token);
-                terapkanMuatAwal(awal, sesiUser);
-                mulaiPreloadSemuaMenu();
-                tampilkanToast('Dashboard diperbarui.', 'sukses');
+                hariIniServer = awal.hariIni || hariIniServer;
+                periodeAktifServer = awal.periodeAktif;
+                master = awal.master;
+                isiSemuaDropdownMaster();
+                renderDashboard(awal.dashboard);
+                sudahDimuat.dashboard = true;
+                if (!senyap) tampilkanToast('Dashboard diperbarui.', 'sukses');
             });
         }
-        /* ===== AKHIR BLOK: SCRIPT_DASHBOARD ===== */
+    </script>
+    <!-- ===== AKHIR BLOK: SCRIPT_DASHBOARD ===== -->
 
-        /* ===== BLOK: SCRIPT_MASTER_DATA ===== */
+    <!-- ===== BLOK: SCRIPT_MASTER ===== -->
+    <script>
         async function muatDataPegawai() {
+            $('tbody-pegawai').innerHTML = '<tr><td colspan="8" class="tabel-kosong">Memuat data pegawai...</td></tr>';
             dataPegawai = await panggil('ambilPegawai', token);
-            sudahDimuat.pegawai = true;
             filterTabelPegawai();
         }
 
         function filterTabelPegawai() {
             const q = teks($('cari-pegawai').value);
-            const bdg = $('filter-bidang-pegawai').value;
-            const hasil = dataPegawai.filter(p => {
-                const cocokBdg = !bdg || String(p.id_bidang_induk) === bdg;
-                const cocokQ = !q || teks(p.nama_pegawai).indexOf(q) !== -1 || teks(p.jabatan).indexOf(q) !== -1 || teks(p.email).indexOf(q) !== -1;
-                return cocokBdg && cocokQ;
+            const b = $('filter-bidang-pegawai').value;
+            const filtered = dataPegawai.filter(p => {
+                const cocokB = !b || String(p.id_bidang_induk) === String(b);
+                const cocokQ = !q || teks(p.nama_pegawai).indexOf(q) !== -1 || teks(p.jabatan).indexOf(q) !== -1 || teks(p.struktur).indexOf(q) !== -1;
+                return cocokB && cocokQ;
             });
-            renderTabelPegawai(hasil);
-        }
 
-        function renderTabelPegawai(list) {
-            const isAdminUtama = sesiUser && sesiUser.role === 'Admin Utama';
-            $('info-jumlah-pegawai').textContent = list.length + ' pegawai';
-            const tb = $('tbody-pegawai');
-            if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="8" class="tabel-kosong">Tidak ada data pegawai.</td></tr>';
+            if ($('info-jumlah-pegawai')) {
+                $('info-jumlah-pegawai').textContent = filtered.length + ' dari ' + dataPegawai.length + ' pegawai';
+            }
+
+            const tbody = $('tbody-pegawai');
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="8" class="tabel-kosong">Belum ada data pegawai yang sesuai.</td></tr>';
                 return;
             }
-            tb.innerHTML = list.map(p => {
-                const aksi = isAdminUtama
+
+            const bolehEdit = sesiUser && sesiUser.role === 'Admin Utama';
+            tbody.innerHTML = filtered.map(p => {
+                const aksiHtml = bolehEdit
                     ? '<div class="aksi-baris">' +
-                      '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormPegawai(\'' + esc(p.ID) + '\')">Ubah</button>' +
-                      '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusDataPegawai(\'' + esc(p.ID) + '\', this)">Hapus</button>' +
-                      '</div>'
-                    : '<span class="label-kecil">Hanya lihat</span>';
+                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormPegawai(\'' + esc(p.ID) + '\')">Ubah</button>' +
+                    '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="konfirmasiHapusPegawai(\'' + esc(p.ID) + '\')">Hapus</button>' +
+                    '</div>'
+                    : '<span class="label-kecil">Baca saja</span>';
                 return '<tr>' +
                     '<td data-label="Nama Pegawai"><strong>' + esc(p.nama_pegawai) + '</strong></td>' +
                     '<td data-label="Mulai Kerja" class="mono-angka">' + esc(formatTanggalIndo(p.mulai_kerja)) + '</td>' +
                     '<td data-label="Jabatan">' + esc(p.jabatan) + '</td>' +
                     '<td data-label="Struktur">' + esc(p.struktur) + '</td>' +
-                    '<td data-label="Bidang Induk">' + esc(p.nama_bidang_induk) + '</td>' +
+                    '<td data-label="Bidang Induk"><span class="badge badge-sukses">' + esc(p.nama_bidang_induk) + '</span></td>' +
                     '<td data-label="No HP" class="mono-angka">' + esc(p.no_hp) + '</td>' +
                     '<td data-label="Email">' + esc(p.email) + '</td>' +
-                    '<td data-label="Aksi" class="td-aksi">' + aksi + '</td>' +
+                    '<td data-label="Aksi" class="td-aksi">' + aksiHtml + '</td>' +
                     '</tr>';
             }).join('');
         }
 
-        function bukaFormPegawai(id) {
-            const p = id ? dataPegawai.find(x => String(x.ID) === String(id)) : null;
-            const opsiBidang = (master.bidang || []).map(b =>
+        function bukaFormPegawai(idEdit) {
+            const p = idEdit ? dataPegawai.find(x => String(x.ID) === String(idEdit)) : null;
+            const opsiB = master.bidang.map(b =>
                 '<option value="' + esc(b.ID) + '"' + (p && String(p.id_bidang_induk) === String(b.ID) ? ' selected' : '') + '>' + esc(b.nama_bidang) + '</option>'
             ).join('');
-            const body =
-                '<div class="form-grup"><label class="form-label">Nama Pegawai</label><input type="text" id="f-pgw-nama" class="input-teks" value="' + esc(p ? p.nama_pegawai : '') + '"></div>' +
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Mulai Kerja</label><input type="date" id="f-pgw-mulai" class="input-teks" value="' + esc(p ? p.mulai_kerja : hariIniServer) + '"></div>' +
-                '<div class="form-grup"><label class="form-label">Bidang Induk</label><select id="f-pgw-bidang" class="select-input">' + opsiBidang + '</select></div>' +
-                '</div>' +
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Jabatan</label><input type="text" id="f-pgw-jabatan" class="input-teks" value="' + esc(p ? p.jabatan : '') + '"></div>' +
-                '<div class="form-grup"><label class="form-label">Struktur</label><input type="text" id="f-pgw-struktur" class="input-teks" value="' + esc(p ? p.struktur : '') + '"></div>' +
-                '</div>' +
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">No HP</label><input type="text" id="f-pgw-hp" class="input-teks" value="' + esc(p ? p.no_hp : '') + '"></div>' +
-                '<div class="form-grup"><label class="form-label">Email</label><input type="email" id="f-pgw-email" class="input-teks" value="' + esc(p ? p.email : '') + '"></div>' +
-                '</div>';
-            const footer =
+            const tglDefault = p ? String(p.mulai_kerja || '').slice(0, 10) : (hariIniServer || '');
+
+            const bodyHtml =
+                '<form id="form-pegawai" onsubmit="submitPegawai(event)">' +
+                '  <input type="hidden" id="pgw-id" value="' + esc(p ? p.ID : '') + '">' +
+                '  <div class="grid-form-2">' +
+                '    <div class="form-grup"><label for="pgw-nama" class="form-label">Nama Pegawai</label><input type="text" id="pgw-nama" class="input-teks" required maxlength="120" value="' + esc(p ? p.nama_pegawai : '') + '"></div>' +
+                '    <div class="form-grup"><label for="pgw-mulai" class="form-label">Mulai Kerja</label><input type="date" id="pgw-mulai" class="input-teks" required value="' + esc(tglDefault) + '"></div>' +
+                '    <div class="form-grup"><label for="pgw-jabatan" class="form-label">Jabatan</label><input type="text" id="pgw-jabatan" class="input-teks" required maxlength="100" value="' + esc(p ? p.jabatan : '') + '"></div>' +
+                '    <div class="form-grup"><label for="pgw-struktur" class="form-label">Struktur</label><input type="text" id="pgw-struktur" class="input-teks" required maxlength="100" value="' + esc(p ? p.struktur : '') + '"></div>' +
+                '    <div class="form-grup"><label for="pgw-bidang" class="form-label">Bidang Induk</label><select id="pgw-bidang" class="select-input" required><option value="">Pilih Bidang Induk</option>' + opsiB + '</select></div>' +
+                '    <div class="form-grup"><label for="pgw-hp" class="form-label">No HP</label><input type="text" id="pgw-hp" class="input-teks" required maxlength="30" value="' + esc(p ? p.no_hp : '') + '"></div>' +
+                '  </div>' +
+                '  <div class="form-grup"><label for="pgw-email" class="form-label">Email</label><input type="email" id="pgw-email" class="input-teks" required maxlength="120" value="' + esc(p ? p.email : '') + '"></div>' +
+                '</form>';
+            const footHtml =
                 '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-pgw" class="tombol tombol-utama" onclick="simpanDataPegawai(\'' + esc(id || '') + '\', this)">Simpan</button>';
-            bukaModal(p ? 'Ubah Data Pegawai' : 'Tambah Pegawai', body, footer, false);
+                '<button type="submit" id="btn-simpan-pegawai" form="form-pegawai" class="tombol tombol-utama">Simpan</button>';
+            bukaModal(p ? 'Ubah Data Pegawai' : 'Tambah Data Pegawai', bodyHtml, footHtml, false);
         }
 
-        async function simpanDataPegawai(id, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                const payload = {
-                    ID: id || '',
-                    nama_pegawai: $('f-pgw-nama').value,
-                    mulai_kerja: $('f-pgw-mulai').value,
-                    id_bidang_induk: $('f-pgw-bidang').value,
-                    jabatan: $('f-pgw-jabatan').value,
-                    struktur: $('f-pgw-struktur').value,
-                    no_hp: $('f-pgw-hp').value,
-                    email: $('f-pgw-email').value
-                };
-                await panggil('simpanPegawai', token, payload);
+        async function submitPegawai(e) {
+            e.preventDefault();
+            const payload = {
+                ID: $('pgw-id').value,
+                nama_pegawai: $('pgw-nama').value.trim(),
+                mulai_kerja: $('pgw-mulai').value,
+                jabatan: $('pgw-jabatan').value.trim(),
+                struktur: $('pgw-struktur').value.trim(),
+                id_bidang_induk: $('pgw-bidang').value,
+                no_hp: $('pgw-hp').value.trim(),
+                email: $('pgw-email').value.trim()
+            };
+            await denganLoading($('btn-simpan-pegawai'), 'Menyimpan...', async () => {
+                const tersimpan = await panggil('simpanPegawai', token, payload);
+                const idx = dataPegawai.findIndex(x => String(x.ID) === String(tersimpan.ID));
+                if (idx !== -1) dataPegawai[idx] = tersimpan;
+                else dataPegawai.push(tersimpan);
+                dataPegawai.sort((a, b) => String(a.nama_pegawai || '').localeCompare(String(b.nama_pegawai || ''), 'id', { sensitivity: 'base' }));
+                master.pegawai = dataPegawai.map(p => ({
+                    ID: p.ID,
+                    nama_pegawai: p.nama_pegawai,
+                    id_bidang_induk: p.id_bidang_induk,
+                    nama_bidang_induk: p.nama_bidang_induk
+                }));
+                isiSemuaDropdownMaster();
+                filterTabelPegawai();
+                sudahDimuat.dashboard = false;
+                sudahDimuat.penilaian = false;
+                sudahDimuat.laporan = false;
                 tutupModal();
-                tampilkanToast('Data pegawai tersimpan.', 'sukses');
-                const awal = await panggil('muatAwal', token);
-                terapkanMuatAwal(awal, sesiUser);
-                mulaiPreloadSemuaMenu();
-                bukaMenu('pegawai');
+                tampilkanToast('Data pegawai berhasil disimpan.', 'sukses');
             });
         }
 
-        async function hapusDataPegawai(id, btn) {
-            if (!confirm('Hapus data pegawai ini?')) return;
+        function konfirmasiHapusPegawai(id) {
+            const bodyHtml = '<p>Yakin ingin menghapus data pegawai ini?</p>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="button" id="btn-konf-hapus-pgw" class="tombol tombol-bahaya" onclick="eksekusiHapusPegawai(\'' + esc(id) + '\', this)">Hapus</button>';
+            bukaModal('Konfirmasi Hapus', bodyHtml, footHtml, false);
+        }
+
+        async function eksekusiHapusPegawai(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusPegawai', token, id);
-                tampilkanToast('Pegawai dihapus.', 'sukses');
-                await muatDataPegawai();
+                dataPegawai = dataPegawai.filter(x => String(x.ID) !== String(id));
+                master.pegawai = master.pegawai.filter(x => String(x.ID) !== String(id));
+                filterTabelPegawai();
+                sudahDimuat.dashboard = false;
+                tutupModal();
+                tampilkanToast('Data pegawai dihapus.', 'sukses');
             });
         }
 
         async function muatDataBidang() {
+            $('tbody-bidang').innerHTML = '<tr><td colspan="5" class="tabel-kosong">Memuat data bidang...</td></tr>';
             dataBidang = await panggil('ambilBidang', token);
-            sudahDimuat.bidang = true;
             filterTabelBidang();
         }
 
         function filterTabelBidang() {
             const q = teks($('cari-bidang').value);
-            renderTabelBidang(dataBidang.filter(b => !q || teks(b.nama_bidang).indexOf(q) !== -1 || teks(b.ID).indexOf(q) !== -1));
-        }
-
-        function renderTabelBidang(list) {
-            const tb = $('tbody-bidang');
-            if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Tidak ada data bidang.</td></tr>';
+            const filtered = dataBidang.filter(b => !q || teks(b.nama_bidang).indexOf(q) !== -1 || teks(b.ID).indexOf(q) !== -1);
+            const tbody = $('tbody-bidang');
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Belum ada data bidang.</td></tr>';
                 return;
             }
-            tb.innerHTML = list.map(b =>
+            tbody.innerHTML = filtered.map(b =>
                 '<tr>' +
                 '<td data-label="ID Bidang" class="mono-angka">' + esc(b.ID) + '</td>' +
                 '<td data-label="Nama Bidang"><strong>' + esc(b.nama_bidang) + '</strong></td>' +
@@ -2913,821 +3111,813 @@
                 '<td data-label="Jumlah Kegiatan" class="mono-angka">' + esc(b.jumlah_kegiatan) + '</td>' +
                 '<td data-label="Aksi" class="td-aksi"><div class="aksi-baris">' +
                 '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormBidang(\'' + esc(b.ID) + '\')">Ubah</button>' +
-                '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusDataBidang(\'' + esc(b.ID) + '\', this)">Hapus</button>' +
+                '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="konfirmasiHapusBidang(\'' + esc(b.ID) + '\')">Hapus</button>' +
                 '</div></td>' +
                 '</tr>'
             ).join('');
         }
 
-        function bukaFormBidang(id) {
-            const b = id ? dataBidang.find(x => String(x.ID) === String(id)) : null;
-            const body = '<div class="form-grup"><label class="form-label">Nama Bidang</label><input type="text" id="f-bdg-nama" class="input-teks" value="' + esc(b ? b.nama_bidang : '') + '"></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-bdg" class="tombol tombol-utama" onclick="simpanDataBidang(\'' + esc(id || '') + '\', this)">Simpan</button>';
-            bukaModal(b ? 'Ubah Bidang' : 'Tambah Bidang', body, footer, false);
+        function bukaFormBidang(idEdit) {
+            const b = idEdit ? dataBidang.find(x => String(x.ID) === String(idEdit)) : null;
+            const bodyHtml =
+                '<form id="form-bidang" onsubmit="submitBidang(event)">' +
+                '  <input type="hidden" id="bdg-id" value="' + esc(b ? b.ID : '') + '">' +
+                '  <div class="form-grup"><label for="bdg-nama" class="form-label">Nama Bidang</label><input type="text" id="bdg-nama" class="input-teks" required maxlength="100" value="' + esc(b ? b.nama_bidang : '') + '"></div>' +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="submit" id="btn-simpan-bidang" form="form-bidang" class="tombol tombol-utama">Simpan</button>';
+            bukaModal(b ? 'Ubah Bidang' : 'Tambah Bidang', bodyHtml, footHtml, false);
         }
 
-        async function simpanDataBidang(id, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                await panggil('simpanBidang', token, { ID: id || '', nama_bidang: $('f-bdg-nama').value });
-                tutupModal();
-                tampilkanToast('Data bidang tersimpan.', 'sukses');
+        async function submitBidang(e) {
+            e.preventDefault();
+            const payload = { ID: $('bdg-id').value, nama_bidang: $('bdg-nama').value.trim() };
+            await denganLoading($('btn-simpan-bidang'), 'Menyimpan...', async () => {
+                await panggil('simpanBidang', token, payload);
+                await muatDataBidang();
                 const awal = await panggil('muatAwal', token);
-                terapkanMuatAwal(awal, sesiUser);
-                mulaiPreloadSemuaMenu();
-                bukaMenu('bidang');
+                master = awal.master;
+                isiSemuaDropdownMaster();
+                renderDashboard(awal.dashboard);
+                tutupModal();
+                tampilkanToast('Data bidang disimpan.', 'sukses');
             });
         }
 
-        async function hapusDataBidang(id, btn) {
-            if (!confirm('Hapus bidang ini?')) return;
+        function konfirmasiHapusBidang(id) {
+            bukaModal('Konfirmasi Hapus', '<p>Yakin ingin menghapus bidang ini?</p>',
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="button" id="btn-konf-hapus-bdg" class="tombol tombol-bahaya" onclick="eksekusiHapusBidang(\'' + esc(id) + '\', this)">Hapus</button>', false);
+        }
+
+        async function eksekusiHapusBidang(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusBidang', token, id);
-                tampilkanToast('Bidang dihapus.', 'sukses');
                 await muatDataBidang();
+                master.bidang = dataBidang.map(b => ({ ID: b.ID, nama_bidang: b.nama_bidang }));
+                isiSemuaDropdownMaster();
+                sudahDimuat.dashboard = false;
+                tutupModal();
+                tampilkanToast('Bidang dihapus.', 'sukses');
             });
         }
 
         async function muatDataKegiatan() {
+            $('tbody-kegiatan').innerHTML = '<tr><td colspan="5" class="tabel-kosong">Memuat data kegiatan...</td></tr>';
             dataKegiatan = await panggil('ambilKegiatan', token);
-            sudahDimuat.kegiatan = true;
             filterTabelKegiatan();
         }
 
         function filterTabelKegiatan() {
             const q = teks($('cari-kegiatan').value);
-            const bdg = $('filter-bidang-kegiatan').value;
-            renderTabelKegiatan(dataKegiatan.filter(k => (!bdg || String(k.id_bidang) === bdg) && (!q || teks(k.nama_kegiatan).indexOf(q) !== -1)));
-        }
-
-        function renderTabelKegiatan(list) {
-            const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            const tb = $('tbody-kegiatan');
-            if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Tidak ada data kegiatan.</td></tr>';
+            const b = $('filter-bidang-kegiatan').value;
+            const filtered = dataKegiatan.filter(k => {
+                const cocokB = !b || String(k.id_bidang) === String(b);
+                const cocokQ = !q || teks(k.nama_kegiatan).indexOf(q) !== -1 || teks(k.nama_bidang).indexOf(q) !== -1;
+                return cocokB && cocokQ;
+            });
+            const tbody = $('tbody-kegiatan');
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Belum ada data kegiatan.</td></tr>';
                 return;
             }
-            tb.innerHTML = list.map(k => {
-                const aksi = bolehKelola
+            const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
+            tbody.innerHTML = filtered.map(k =>
+                '<tr>' +
+                '<td data-label="ID Kegiatan" class="mono-angka">' + esc(k.ID) + '</td>' +
+                '<td data-label="Nama Kegiatan"><strong>' + esc(k.nama_kegiatan) + '</strong></td>' +
+                '<td data-label="Bidang Penyelenggara"><span class="badge badge-sukses">' + esc(k.nama_bidang) + '</span></td>' +
+                '<td data-label="Penugasan Aktif" class="mono-angka">' + esc(k.jumlah_penugasan_aktif) + '</td>' +
+                '<td data-label="Aksi" class="td-aksi">' + (bolehKelola
                     ? '<div class="aksi-baris">' +
-                      '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormKegiatan(\'' + esc(k.ID) + '\')">Ubah</button>' +
-                      '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusDataKegiatan(\'' + esc(k.ID) + '\', this)">Hapus</button>' +
-                      '</div>'
-                    : '<span class="label-kecil">Hanya lihat</span>';
-                return '<tr>' +
-                    '<td data-label="ID Kegiatan" class="mono-angka">' + esc(k.ID) + '</td>' +
-                    '<td data-label="Nama Kegiatan"><strong>' + esc(k.nama_kegiatan) + '</strong></td>' +
-                    '<td data-label="Bidang Penyelenggara">' + esc(k.nama_bidang) + '</td>' +
-                    '<td data-label="Penugasan Aktif" class="mono-angka">' + esc(k.jumlah_penugasan_aktif) + '</td>' +
-                    '<td data-label="Aksi" class="td-aksi">' + aksi + '</td>' +
-                    '</tr>';
-            }).join('');
-        }
-
-        function bukaFormKegiatan(id) {
-            const k = id ? dataKegiatan.find(x => String(x.ID) === String(id)) : null;
-            const isAdminBidang = sesiUser && sesiUser.role === 'Admin Bidang';
-            const bidangTerpilih = k ? k.id_bidang : (isAdminBidang ? sesiUser.id_bidang : '');
-            const opsiBidang = (master.bidang || []).map(b =>
-                '<option value="' + esc(b.ID) + '"' + (String(bidangTerpilih) === String(b.ID) ? ' selected' : '') + '>' + esc(b.nama_bidang) + '</option>'
+                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormKegiatan(\'' + esc(k.ID) + '\')">Ubah</button>' +
+                    '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="konfirmasiHapusKegiatan(\'' + esc(k.ID) + '\')">Hapus</button>' +
+                    '</div>'
+                    : '<span class="label-kecil">Baca saja</span>') + '</td>' +
+                '</tr>'
             ).join('');
-            const body =
-                '<div class="form-grup"><label class="form-label">Nama Kegiatan</label><input type="text" id="f-keg-nama" class="input-teks" value="' + esc(k ? k.nama_kegiatan : '') + '"></div>' +
-                '<div class="form-grup"><label class="form-label">Bidang Penyelenggara</label><select id="f-keg-bidang" class="select-input"' + (isAdminBidang ? ' disabled' : '') + '>' + opsiBidang + '</select></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-keg" class="tombol tombol-utama" onclick="simpanDataKegiatan(\'' + esc(id || '') + '\', this)">Simpan</button>';
-            bukaModal(k ? 'Ubah Kegiatan' : 'Tambah Kegiatan', body, footer, false);
         }
 
-        async function simpanDataKegiatan(id, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                await panggil('simpanKegiatan', token, { ID: id || '', nama_kegiatan: $('f-keg-nama').value, id_bidang: $('f-keg-bidang').value });
-                tutupModal();
-                tampilkanToast('Data kegiatan tersimpan.', 'sukses');
+        function bukaFormKegiatan(idEdit) {
+            const k = idEdit ? dataKegiatan.find(x => String(x.ID) === String(idEdit)) : null;
+            const isAdminBidang = sesiUser && sesiUser.role === 'Admin Bidang';
+            const defaultBidang = k ? k.id_bidang : (isAdminBidang ? sesiUser.id_bidang : '');
+            const opsiB = master.bidang.map(b =>
+                '<option value="' + esc(b.ID) + '"' + (String(defaultBidang) === String(b.ID) ? ' selected' : '') + '>' + esc(b.nama_bidang) + '</option>'
+            ).join('');
+
+            const bodyHtml =
+                '<form id="form-kegiatan" onsubmit="submitKegiatan(event)">' +
+                '  <input type="hidden" id="kgt-id" value="' + esc(k ? k.ID : '') + '">' +
+                '  <div class="form-grup"><label for="kgt-nama" class="form-label">Nama Kegiatan</label><input type="text" id="kgt-nama" class="input-teks" required maxlength="120" value="' + esc(k ? k.nama_kegiatan : '') + '"></div>' +
+                '  <div class="form-grup"><label for="kgt-bidang" class="form-label">Bidang Penyelenggara</label><select id="kgt-bidang" class="select-input" required ' + (isAdminBidang ? 'disabled' : '') + '><option value="">Pilih Bidang</option>' + opsiB + '</select></div>' +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="submit" id="btn-simpan-kegiatan" form="form-kegiatan" class="tombol tombol-utama">Simpan</button>';
+            bukaModal(k ? 'Ubah Kegiatan' : 'Tambah Kegiatan', bodyHtml, footHtml, false);
+        }
+
+        async function submitKegiatan(e) {
+            e.preventDefault();
+            const payload = {
+                ID: $('kgt-id').value,
+                nama_kegiatan: $('kgt-nama').value.trim(),
+                id_bidang: $('kgt-bidang').value
+            };
+            await denganLoading($('btn-simpan-kegiatan'), 'Menyimpan...', async () => {
+                await panggil('simpanKegiatan', token, payload);
+                await muatDataKegiatan();
                 const awal = await panggil('muatAwal', token);
-                terapkanMuatAwal(awal, sesiUser);
-                mulaiPreloadSemuaMenu();
-                bukaMenu('kegiatan');
+                master = awal.master;
+                isiSemuaDropdownMaster();
+                renderDashboard(awal.dashboard);
+                tutupModal();
+                tampilkanToast('Data kegiatan disimpan.', 'sukses');
             });
         }
 
-        async function hapusDataKegiatan(id, btn) {
-            if (!confirm('Hapus kegiatan ini?')) return;
+        function konfirmasiHapusKegiatan(id) {
+            bukaModal('Konfirmasi Hapus', '<p>Yakin ingin menghapus kegiatan ini?</p>',
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="button" id="btn-konf-hapus-kgt" class="tombol tombol-bahaya" onclick="eksekusiHapusKegiatan(\'' + esc(id) + '\', this)">Hapus</button>', false);
+        }
+
+        async function eksekusiHapusKegiatan(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusKegiatan', token, id);
-                tampilkanToast('Kegiatan dihapus.', 'sukses');
                 await muatDataKegiatan();
+                const awal = await panggil('muatAwal', token);
+                master = awal.master;
+                isiSemuaDropdownMaster();
+                tutupModal();
+                tampilkanToast('Kegiatan dihapus.', 'sukses');
             });
         }
 
         async function muatDataPeriode() {
+            $('tbody-periode').innerHTML = '<tr><td colspan="5" class="tabel-kosong">Memuat data periode...</td></tr>';
             dataPeriode = await panggil('ambilPeriode', token);
-            sudahDimuat.periode = true;
-            renderTabelPeriode(dataPeriode);
+            renderTabelPeriode();
         }
 
-        function renderTabelPeriode(list) {
-            const isAdminUtama = sesiUser && sesiUser.role === 'Admin Utama';
-            const tb = $('tbody-periode');
-            if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Belum ada periode.</td></tr>';
+        function renderTabelPeriode() {
+            const tbody = $('tbody-periode');
+            if (!dataPeriode.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Belum ada periode.</td></tr>';
                 return;
             }
-            tb.innerHTML = list.map(p => {
-                const cls = p.status === 'Dibuka' ? 'badge-sukses' : (p.status === 'Draft' ? 'badge-peringatan' : 'badge-netral');
-                const aksi = isAdminUtama
-                    ? '<div class="aksi-baris">' +
-                      '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormPeriode(\'' + esc(p.ID) + '\')">Ubah</button>' +
-                      '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusDataPeriode(\'' + esc(p.ID) + '\', this)">Hapus</button>' +
-                      '</div>'
-                    : '<span class="label-kecil">Hanya lihat</span>';
+            const bolehKelola = sesiUser && sesiUser.role === 'Admin Utama';
+            tbody.innerHTML = dataPeriode.map(p => {
+                const cls = p.status === 'Dibuka' ? 'badge-sukses' : (p.status === 'Ditutup' ? 'badge-bahaya' : 'badge-peringatan');
                 return '<tr>' +
                     '<td data-label="ID Periode" class="mono-angka">' + esc(p.ID) + '</td>' +
-                    '<td data-label="Bulan">' + esc(namaBulan(p.bulan)) + ' (' + esc(p.bulan) + ')</td>' +
+                    '<td data-label="Bulan"><strong>' + esc(namaBulan(p.bulan)) + '</strong> (' + esc(p.bulan) + ')</td>' +
                     '<td data-label="Tahun" class="mono-angka">' + esc(p.tahun) + '</td>' +
                     '<td data-label="Status"><span class="badge ' + cls + '">' + esc(p.status) + '</span></td>' +
-                    '<td data-label="Aksi" class="td-aksi">' + aksi + '</td>' +
+                    '<td data-label="Aksi" class="td-aksi">' + (bolehKelola
+                        ? '<div class="aksi-baris">' +
+                        '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormPeriode(\'' + esc(p.ID) + '\')">Ubah</button>' +
+                        '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="konfirmasiHapusPeriode(\'' + esc(p.ID) + '\')">Hapus</button>' +
+                        '</div>'
+                        : '<span class="label-kecil">Baca saja</span>') + '</td>' +
                     '</tr>';
             }).join('');
         }
 
-        function bukaFormPeriode(id) {
-            const p = id ? dataPeriode.find(x => String(x.ID) === String(id)) : null;
-            const bulanOpts = Array.from({ length: 12 }, (_, i) => i + 1).map(b =>
-                '<option value="' + b + '"' + (p && Number(p.bulan) === b ? ' selected' : '') + '>' + namaBulan(b) + '</option>'
-            ).join('');
-            const thnDefault = p ? p.tahun : new Date().getFullYear();
-            const stDefault = p ? p.status : 'Draft';
-            const body =
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Bulan</label><select id="f-prd-bulan" class="select-input">' + bulanOpts + '</select></div>' +
-                '<div class="form-grup"><label class="form-label">Tahun</label><input type="number" id="f-prd-tahun" class="input-teks" value="' + esc(thnDefault) + '"></div>' +
-                '</div>' +
-                '<div class="form-grup"><label class="form-label">Status</label><select id="f-prd-status" class="select-input">' +
-                ['Draft', 'Dibuka', 'Ditutup'].map(s => '<option value="' + s + '"' + (stDefault === s ? ' selected' : '') + '>' + s + '</option>').join('') +
-                '</select></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-prd" class="tombol tombol-utama" onclick="simpanDataPeriode(\'' + esc(id || '') + '\', this)">Simpan</button>';
-            bukaModal(p ? 'Ubah Periode' : 'Tambah Periode', body, footer, false);
+        function bukaFormPeriode(idEdit) {
+            const p = idEdit ? dataPeriode.find(x => String(x.ID) === String(idEdit)) : null;
+            let opsiBulan = '';
+            for (let b = 1; b <= 12; b++) {
+                opsiBulan += '<option value="' + b + '"' + (p && Number(p.bulan) === b ? ' selected' : '') + '>' + namaBulan(b) + '</option>';
+            }
+            const thnDef = p ? p.tahun : (hariIniServer ? hariIniServer.slice(0, 4) : '2026');
+            const stDef = p ? p.status : 'Draft';
+
+            const bodyHtml =
+                '<form id="form-periode" onsubmit="submitPeriode(event)">' +
+                '  <input type="hidden" id="prd-id" value="' + esc(p ? p.ID : '') + '">' +
+                '  <div class="form-grup"><label for="prd-bulan" class="form-label">Bulan</label><select id="prd-bulan" class="select-input" required>' + opsiBulan + '</select></div>' +
+                '  <div class="form-grup"><label for="prd-tahun" class="form-label">Tahun</label><input type="number" id="prd-tahun" class="input-teks" required min="2020" max="2100" value="' + esc(thnDef) + '"></div>' +
+                '  <div class="form-grup"><label for="prd-status" class="form-label">Status Periode</label><select id="prd-status" class="select-input" required>' +
+                '    <option value="Draft"' + (stDef === 'Draft' ? ' selected' : '') + '>Draft</option>' +
+                '    <option value="Dibuka"' + (stDef === 'Dibuka' ? ' selected' : '') + '>Dibuka</option>' +
+                '    <option value="Ditutup"' + (stDef === 'Ditutup' ? ' selected' : '') + '>Ditutup</option>' +
+                '  </select></div>' +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="submit" id="btn-simpan-periode" form="form-periode" class="tombol tombol-utama">Simpan</button>';
+            bukaModal(p ? 'Ubah Periode' : 'Tambah Periode', bodyHtml, footHtml, false);
         }
 
-        async function simpanDataPeriode(id, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                await panggil('simpanPeriode', token, {
-                    ID: id || '',
-                    bulan: Number($('f-prd-bulan').value),
-                    tahun: Number($('f-prd-tahun').value),
-                    status: $('f-prd-status').value
-                });
-                tutupModal();
-                tampilkanToast('Periode tersimpan.', 'sukses');
+        async function submitPeriode(e) {
+            e.preventDefault();
+            const payload = {
+                ID: $('prd-id').value,
+                bulan: Number($('prd-bulan').value),
+                tahun: Number($('prd-tahun').value),
+                status: $('prd-status').value
+            };
+            await denganLoading($('btn-simpan-periode'), 'Menyimpan...', async () => {
+                await panggil('simpanPeriode', token, payload);
+                await muatDataPeriode();
                 const awal = await panggil('muatAwal', token);
-                terapkanMuatAwal(awal, sesiUser);
-                mulaiPreloadSemuaMenu();
-                bukaMenu('periode');
+                periodeAktifServer = awal.periodeAktif;
+                master = awal.master;
+                isiSemuaDropdownMaster();
+                renderDashboard(awal.dashboard);
+                tutupModal();
+                tampilkanToast('Periode berhasil disimpan.', 'sukses');
             });
         }
 
-        async function hapusDataPeriode(id, btn) {
-            if (!confirm('Hapus periode ini?')) return;
+        function konfirmasiHapusPeriode(id) {
+            bukaModal('Konfirmasi Hapus', '<p>Yakin ingin menghapus periode ini?</p>',
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="button" id="btn-konf-hapus-prd" class="tombol tombol-bahaya" onclick="eksekusiHapusPeriode(\'' + esc(id) + '\', this)">Hapus</button>', false);
+        }
+
+        async function eksekusiHapusPeriode(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusPeriode', token, id);
-                tampilkanToast('Periode dihapus.', 'sukses');
                 await muatDataPeriode();
+                const awal = await panggil('muatAwal', token);
+                master = awal.master;
+                isiSemuaDropdownMaster();
+                tutupModal();
+                tampilkanToast('Periode dihapus.', 'sukses');
             });
         }
-        /* ===== AKHIR BLOK: SCRIPT_MASTER_DATA ===== */
+    </script>
+    <!-- ===== AKHIR BLOK: SCRIPT_MASTER ===== -->
 
-        /* ===== BLOK: SCRIPT_PENUGASAN ===== */
-        function kunciFilterPenugasan() {
-            const filter = {
-                tahun: $('filter-tahun-penugasan').value.trim(),
-                id_bidang: $('filter-bidang-penugasan').value,
-                id_kegiatan: $('filter-kegiatan-penugasan').value,
-                status: $('filter-status-penugasan').value,
-                cari: $('cari-penugasan').value.trim()
-            };
-            return JSON.stringify(filter);
-        }
-
-        function resetCachePenugasan() {
-            cacheHalamanPenugasan = {};
+    <!-- ===== BLOK: SCRIPT_PENUGASAN_REKAP ===== -->
+    <script>
+        function cariPenugasanDebounced() {
+            if (timerCariPenugasan) clearTimeout(timerCariPenugasan);
+            timerCariPenugasan = setTimeout(() => {
+                muatDataPenugasan(1, true);
+            }, 350);
         }
 
         function terapkanHasilPenugasan(res, kunciFilter) {
-            const data = res || {};
-            dataPenugasan = data.items || [];
-            totalPenugasan = Number(data.total || 0);
-            halamanPenugasan = Number(data.halaman || 1);
-            totalHalamanPenugasan = Math.max(1, Number(data.totalHalaman || 1));
-            if (kunciFilter) {
-                cacheHalamanPenugasan[kunciFilter + '|' + halamanPenugasan] = {
-                    items: dataPenugasan,
-                    total: totalPenugasan,
-                    halaman: halamanPenugasan,
-                    totalHalaman: totalHalamanPenugasan
-                };
+            if (cacheHalamanPenugasan.kunci !== kunciFilter) {
+                cacheHalamanPenugasan = { kunci: kunciFilter, halaman: {} };
             }
-            renderTabelPenugasan(dataPenugasan);
-        }
-
-        function cariPenugasanDebounced() {
-            clearTimeout(timerCariPenugasan);
-            timerCariPenugasan = setTimeout(() => muatDataPenugasan(1, true), 250);
-        }
-
-        async function muatDataPenugasan(halamanTujuan, paksaMuat) {
-            const reqId = ++reqIdPenugasan;
-            const hal = Math.max(1, Number(halamanTujuan || halamanPenugasan || 1));
-            const filterObj = {
-                halaman: hal,
-                perHalaman: PER_HALAMAN_PENUGASAN,
-                tahun: $('filter-tahun-penugasan').value.trim(),
-                id_bidang: $('filter-bidang-penugasan').value,
-                id_kegiatan: $('filter-kegiatan-penugasan').value,
-                status: $('filter-status-penugasan').value,
-                cari: $('cari-penugasan').value.trim()
+            const hasil = {
+                items: Array.isArray(res && res.items) ? res.items : [],
+                halaman: Number((res && res.halaman) || 1),
+                total: Number((res && res.total) || 0),
+                totalHalaman: Number((res && res.totalHalaman) || 1)
             };
-            const kunciFilter = JSON.stringify({
-                tahun: filterObj.tahun,
-                id_bidang: filterObj.id_bidang,
-                id_kegiatan: filterObj.id_kegiatan,
-                status: filterObj.status,
-                cari: filterObj.cari
-            });
-            const cacheKey = kunciFilter + '|' + hal;
+            cacheHalamanPenugasan.halaman[hasil.halaman] = hasil;
+            dataPenugasan = hasil.items;
+            halamanPenugasan = hasil.halaman;
+            totalPenugasan = hasil.total;
+            totalHalamanPenugasan = hasil.totalHalaman;
+            renderTabelPenugasan();
+        }
 
-            if (!paksaMuat && cacheHalamanPenugasan[cacheKey]) {
-                terapkanHasilPenugasan(cacheHalamanPenugasan[cacheKey], kunciFilter);
-                sudahDimuat.penugasan = true;
+        async function muatDataPenugasan(halaman, paksaMuat) {
+            const targetHal = Math.max(1, Number(halaman || 1));
+            const thn = $('filter-tahun-penugasan') ? $('filter-tahun-penugasan').value.trim() : '';
+            const bdg = $('filter-bidang-penugasan') ? $('filter-bidang-penugasan').value : '';
+            const kgt = $('filter-kegiatan-penugasan') ? $('filter-kegiatan-penugasan').value : '';
+            const st = $('filter-status-penugasan') ? $('filter-status-penugasan').value : '';
+            const cari = $('cari-penugasan') ? $('cari-penugasan').value.trim() : '';
+            const kunciFilter = [thn, bdg, kgt, st, cari.toLowerCase()].join('|');
+
+            if (paksaMuat || cacheHalamanPenugasan.kunci !== kunciFilter) {
+                cacheHalamanPenugasan = { kunci: kunciFilter, halaman: {} };
+            }
+
+            if (!paksaMuat && cacheHalamanPenugasan.halaman[targetHal]) {
+                const cached = cacheHalamanPenugasan.halaman[targetHal];
+                dataPenugasan = cached.items;
+                halamanPenugasan = cached.halaman;
+                totalPenugasan = cached.total;
+                totalHalamanPenugasan = cached.totalHalaman;
+                renderTabelPenugasan();
                 return;
             }
 
-            const res = await panggil('ambilPenugasan', token, filterObj);
+            const reqId = ++reqIdPenugasan;
+            const tbody = $('tbody-penugasan');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Memuat data penugasan halaman ' + targetHal + '...</td></tr>';
+            }
+
+            const filter = {
+                tahun: thn,
+                id_bidang: bdg,
+                id_kegiatan: kgt,
+                status: st,
+                cari: cari,
+                halaman: targetHal,
+                perHalaman: PER_HALAMAN_PENUGASAN
+            };
+            const res = await panggil('ambilPenugasan', token, filter);
             if (reqId !== reqIdPenugasan) return;
+
             terapkanHasilPenugasan(res, kunciFilter);
-            sudahDimuat.penugasan = true;
         }
 
-        function buatRentangHalaman(aktif, total) {
-            if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-            const pages = [1];
-            const start = Math.max(2, aktif - 1);
-            const end = Math.min(total - 1, aktif + 1);
-            if (start > 2) pages.push('...');
-            for (let p = start; p <= end; p++) pages.push(p);
-            if (end < total - 1) pages.push('...');
-            pages.push(total);
-            return pages;
-        }
-
-        function renderPaginasiPenugasan() {
-            const bar = $('paginasi-penugasan');
-            if (!bar) return;
-            if (totalPenugasan <= 0) {
-                bar.classList.add('disembunyikan');
-                bar.innerHTML = '';
+        function renderTabelPenugasan() {
+            if ($('info-jumlah-penugasan')) {
+                $('info-jumlah-penugasan').textContent = totalPenugasan + ' data';
+            }
+            const tbody = $('tbody-penugasan');
+            if (!dataPenugasan.length) {
+                tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Belum ada data penugasan.</td></tr>';
+                renderPaginasi('paginasi-penugasan', halamanPenugasan, totalHalamanPenugasan, totalPenugasan, PER_HALAMAN_PENUGASAN, 0, 'muatDataPenugasan');
                 return;
             }
-            const mulai = (halamanPenugasan - 1) * PER_HALAMAN_PENUGASAN + 1;
-            const sampai = Math.min(totalPenugasan, mulai + dataPenugasan.length - 1);
-            const tombolAngka = buatRentangHalaman(halamanPenugasan, totalHalamanPenugasan).map(item => {
-                if (item === '...') return '<span class="paginasi-ellipsis">...</span>';
-                const aktif = item === halamanPenugasan;
-                return '<button type="button" class="tombol tombol-kecil ' + (aktif ? 'tombol-utama' : 'tombol-sekunder') + '" onclick="muatDataPenugasan(' + item + ')"' + (aktif ? ' disabled' : '') + '>' + item + '</button>';
-            }).join('');
 
-            bar.innerHTML =
-                '<span class="paginasi-info tabular">Menampilkan ' + mulai + '–' + sampai + ' dari ' + totalPenugasan + ' data (Halaman ' + halamanPenugasan + ' / ' + totalHalamanPenugasan + ')</span>' +
-                '<div class="paginasi-kontrol">' +
-                '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="muatDataPenugasan(' + (halamanPenugasan - 1) + ')"' + (halamanPenugasan <= 1 ? ' disabled' : '') + '>Sebelumnya</button>' +
-                tombolAngka +
-                '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="muatDataPenugasan(' + (halamanPenugasan + 1) + ')"' + (halamanPenugasan >= totalHalamanPenugasan ? ' disabled' : '') + '>Berikutnya</button>' +
-                '</div>';
-            bar.classList.remove('disembunyikan');
-        }
-
-        function renderTabelPenugasan(list) {
             const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            $('info-jumlah-penugasan').textContent = totalPenugasan + ' data';
-            const tb = $('tbody-penugasan');
-            if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Belum ada data penugasan.</td></tr>';
-                renderPaginasiPenugasan();
-                return;
-            }
-            tb.innerHTML = list.map(pn => {
-                const badgeSt = pn.status === 'Aktif'
-                    ? '<span class="badge badge-sukses">Aktif</span>'
-                    : '<span class="badge badge-netral">Dibatalkan</span>';
-                const badgeLintas = pn.lintas_bidang
-                    ? ' <span class="badge badge-peringatan">Lintas Bidang</span>'
-                    : '';
-                const aksi = bolehKelola
+            tbody.innerHTML = dataPenugasan.map(pn => {
+                const badgeSt = pn.status === 'Aktif' ? 'badge-sukses' : 'badge-bahaya';
+                const lintasTag = pn.lintas_bidang ? ' <span class="badge badge-peringatan">Lintas Bidang</span>' : '';
+                const aksiHtml = bolehKelola
                     ? '<div class="aksi-baris">' +
-                      '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaModalUbahPenugasan(\'' + esc(pn.ID) + '\')">Ubah</button>' +
-                      (pn.status === 'Aktif'
-                        ? '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaModalBatalkanPenugasan(\'' + esc(pn.ID) + '\')">Batalkan</button>'
+                    (pn.status === 'Aktif'
+                        ? '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="batalkanPenugasanItem(\'' + esc(pn.ID) + '\', this)">Batalkan</button>'
                         : '') +
-                      '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusDataPenugasan(\'' + esc(pn.ID) + '\', this)">Hapus</button>' +
-                      '</div>'
-                    : '<span class="label-kecil">Hanya lihat</span>';
+                    '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusPenugasanItem(\'' + esc(pn.ID) + '\', this)">Hapus</button>' +
+                    '</div>'
+                    : '<span class="label-kecil">Baca saja</span>';
 
                 return '<tr>' +
                     '<td data-label="Tahun" class="mono-angka">' + esc(pn.tahun_penugasan) + '</td>' +
                     '<td data-label="Pegawai"><strong>' + esc(pn.nama_pegawai) + '</strong></td>' +
                     '<td data-label="Bidang Induk">' + esc(pn.nama_bidang_induk) + '</td>' +
-                    '<td data-label="Kegiatan">' + esc(pn.nama_kegiatan) + badgeLintas + '</td>' +
+                    '<td data-label="Kegiatan">' + esc(pn.nama_kegiatan) + lintasTag + '</td>' +
                     '<td data-label="Bidang Penyelenggara">' + esc(pn.nama_bidang_penugasan) + '</td>' +
                     '<td data-label="Mulai" class="mono-angka">' + esc(formatTanggalIndo(pn.tanggal_mulai)) + '</td>' +
                     '<td data-label="Selesai" class="mono-angka">' + esc(formatTanggalIndo(pn.tanggal_selesai)) + '</td>' +
-                    '<td data-label="Status">' + badgeSt + '</td>' +
-                    '<td data-label="Aksi" class="td-aksi">' + aksi + '</td>' +
+                    '<td data-label="Status"><span class="badge ' + badgeSt + '">' + esc(pn.status) + '</span></td>' +
+                    '<td data-label="Aksi" class="td-aksi">' + aksiHtml + '</td>' +
                     '</tr>';
             }).join('');
-            renderPaginasiPenugasan();
+            renderPaginasi('paginasi-penugasan', halamanPenugasan, totalHalamanPenugasan, totalPenugasan, PER_HALAMAN_PENUGASAN, dataPenugasan.length, 'muatDataPenugasan');
         }
 
         function bukaFormPenugasan() {
-            const isAdminBidang = sesiUser && sesiUser.role === 'Admin Bidang';
-            const kegTersedia = isAdminBidang
-                ? (master.kegiatan || []).filter(k => String(k.id_bidang) === sesiUser.id_bidang)
-                : (master.kegiatan || []);
-            const opsiKeg = kegTersedia.map(k => '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan + (k.nama_bidang ? ' (' + k.nama_bidang + ')' : '')) + '</option>').join('');
-            const thnAktif = periodeAktifServer ? periodeAktifServer.tahun : new Date().getFullYear();
-
-            const daftarCek = (master.pegawai || []).map(p =>
+            const thnDef = periodeAktifServer ? periodeAktifServer.tahun : (hariIniServer ? hariIniServer.slice(0, 4) : '2026');
+            const tglDef = hariIniServer || '';
+            const opsiKgt = master.kegiatan.map(k =>
+                '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan) + ' (' + esc(k.nama_bidang) + ')</option>'
+            ).join('');
+            const daftarChk = master.pegawai.map(p =>
                 '<label style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--border-soft);cursor:pointer;">' +
-                '<input type="checkbox" class="cek-pegawai-penugasan" value="' + esc(p.ID) + '">' +
-                '<span><strong>' + esc(p.nama_pegawai) + '</strong> <span class="label-kecil">(' + esc(p.nama_bidang_induk || '-') + ')</span></span>' +
+                '  <input type="checkbox" class="chk-pegawai-tugas" value="' + esc(p.ID) + '">' +
+                '  <span><strong>' + esc(p.nama_pegawai) + '</strong> <span class="label-kecil">(' + esc(p.nama_bidang_induk) + ')</span></span>' +
                 '</label>'
             ).join('');
 
-            const body =
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Kegiatan</label><select id="f-png-kegiatan" class="select-input">' + opsiKeg + '</select></div>' +
-                '<div class="form-grup"><label class="form-label">Tahun Penugasan</label><input type="number" id="f-png-tahun" class="input-teks" value="' + esc(thnAktif) + '"></div>' +
-                '</div>' +
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Tanggal Mulai</label><input type="date" id="f-png-mulai" class="input-teks" value="' + esc(hariIniServer) + '"></div>' +
-                '<div class="form-grup"><label class="form-label">Tanggal Selesai (Opsional)</label><input type="date" id="f-png-selesai" class="input-teks"></div>' +
-                '</div>' +
-                '<div class="form-grup">' +
-                '<label class="form-label">Pilih Pegawai (Bisa lebih dari satu)</label>' +
-                '<input type="search" id="cari-cek-pegawai" class="input-teks" style="margin-bottom:8px;" placeholder="Cari nama pegawai..." oninput="filterDaftarCekPegawai()">' +
-                '<div id="wadah-cek-pegawai" style="max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;">' + daftarCek + '</div>' +
-                '</div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-png" class="tombol tombol-utama" onclick="simpanDataPenugasan(this)">Simpan Penugasan</button>';
-            bukaModal('Tambah Penugasan Pegawai', body, footer, true);
+            const bodyHtml =
+                '<form id="form-penugasan" onsubmit="submitPenugasan(event)">' +
+                '  <div class="grid-form-2">' +
+                '    <div class="form-grup"><label for="png-tahun" class="form-label">Tahun Penugasan</label><input type="number" id="png-tahun" class="input-teks" required min="2020" max="2100" value="' + esc(thnDef) + '"></div>' +
+                '    <div class="form-grup"><label for="png-kegiatan" class="form-label">Kegiatan</label><select id="png-kegiatan" class="select-input" required><option value="">Pilih Kegiatan</option>' + opsiKgt + '</select></div>' +
+                '    <div class="form-grup"><label for="png-mulai" class="form-label">Tanggal Mulai</label><input type="date" id="png-mulai" class="input-teks" required value="' + esc(tglDef) + '"></div>' +
+                '    <div class="form-grup"><label for="png-selesai" class="form-label">Tanggal Selesai (Opsional)</label><input type="date" id="png-selesai" class="input-teks"></div>' +
+                '  </div>' +
+                '  <div class="form-grup">' +
+                '    <label class="form-label">Pilih Pegawai (Dapat Memilih Lebih dari Satu)</label>' +
+                '    <input type="search" id="cari-chk-pegawai" class="input-teks" style="margin-bottom:8px;" placeholder="Cari nama pegawai..." oninput="filterChecklistPegawai()">' +
+                '    <div id="wadah-chk-pegawai" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;">' + (daftarChk || '<span class="label-kecil">Belum ada pegawai.</span>') + '</div>' +
+                '  </div>' +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="submit" id="btn-simpan-penugasan" form="form-penugasan" class="tombol tombol-utama">Simpan Penugasan</button>';
+            bukaModal('Tambah Penugasan Pegawai', bodyHtml, footHtml, true);
         }
 
-        function filterDaftarCekPegawai() {
-            const q = teks($('cari-cek-pegawai').value);
-            document.querySelectorAll('#wadah-cek-pegawai label').forEach(lbl => {
+        function filterChecklistPegawai() {
+            const q = teks($('cari-chk-pegawai').value);
+            document.querySelectorAll('#wadah-chk-pegawai label').forEach(lbl => {
                 lbl.style.display = (!q || teks(lbl.textContent).indexOf(q) !== -1) ? 'flex' : 'none';
             });
         }
 
-        async function simpanDataPenugasan(btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                const ids = Array.from(document.querySelectorAll('.cek-pegawai-penugasan:checked')).map(c => c.value);
-                if (!ids.length) {
-                    tampilkanToast('Pilih minimal satu pegawai.', 'error');
-                    return;
-                }
-                await panggil('simpanPenugasan', token, {
-                    id_kegiatan: $('f-png-kegiatan').value,
-                    tahun_penugasan: Number($('f-png-tahun').value),
-                    tanggal_mulai: $('f-png-mulai').value,
-                    tanggal_selesai: $('f-png-selesai').value,
-                    id_pegawai_list: ids
-                });
-                tutupModal();
-                tampilkanToast('Penugasan pegawai tersimpan.', 'sukses');
-                resetCachePenugasan();
+        async function submitPenugasan(e) {
+            e.preventDefault();
+            const terpilih = Array.from(document.querySelectorAll('.chk-pegawai-tugas:checked')).map(c => c.value);
+            if (!terpilih.length) {
+                tampilkanToast('Pilih minimal satu pegawai.', 'error');
+                return;
+            }
+            const payload = {
+                tahun_penugasan: Number($('png-tahun').value),
+                id_kegiatan: $('png-kegiatan').value,
+                tanggal_mulai: $('png-mulai').value,
+                tanggal_selesai: $('png-selesai').value,
+                id_pegawai_list: terpilih
+            };
+            await denganLoading($('btn-simpan-penugasan'), 'Menyimpan...', async () => {
+                await panggil('simpanPenugasan', token, payload);
                 await muatDataPenugasan(1, true);
-            });
-        }
-
-        function bukaModalUbahPenugasan(id) {
-            const pn = dataPenugasan.find(x => String(x.ID) === String(id));
-            if (!pn) return;
-            const body =
-                '<p class="kartu-sub">Pegawai: <strong>' + esc(pn.nama_pegawai) + '</strong> • Kegiatan: <strong>' + esc(pn.nama_kegiatan) + '</strong> (' + esc(pn.tahun_penugasan) + ')</p>' +
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Tanggal Mulai</label><input type="date" id="f-ubah-png-mulai" class="input-teks" value="' + esc(pn.tanggal_mulai) + '"></div>' +
-                '<div class="form-grup"><label class="form-label">Tanggal Selesai</label><input type="date" id="f-ubah-png-selesai" class="input-teks" value="' + esc(pn.tanggal_selesai) + '"></div>' +
-                '</div>' +
-                '<div class="form-grup"><label class="form-label">Status Penugasan</label><select id="f-ubah-png-status" class="select-input">' +
-                ['Aktif', 'Dibatalkan'].map(s => '<option value="' + s + '"' + (pn.status === s ? ' selected' : '') + '>' + s + '</option>').join('') +
-                '</select></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-ubah-png" class="tombol tombol-utama" onclick="simpanUbahPenugasan(\'' + esc(id) + '\', this)">Simpan Perubahan</button>';
-            bukaModal('Ubah Penugasan', body, footer, false);
-        }
-
-        async function simpanUbahPenugasan(id, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                await panggil('ubahStatusPenugasan', token, id, 'ubah', {
-                    tanggal_mulai: $('f-ubah-png-mulai').value,
-                    tanggal_selesai: $('f-ubah-png-selesai').value,
-                    status: $('f-ubah-png-status').value
-                });
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
                 tutupModal();
-                tampilkanToast('Penugasan diperbarui.', 'sukses');
-                resetCachePenugasan();
-                await muatDataPenugasan(halamanPenugasan, true);
+                tampilkanToast('Penugasan pegawai disimpan.', 'sukses');
             });
         }
 
-        function bukaModalBatalkanPenugasan(id) {
-            const pn = dataPenugasan.find(x => String(x.ID) === String(id));
-            if (!pn) return;
-            const body =
-                '<p class="kartu-sub">Batalkan penugasan <strong>' + esc(pn.nama_pegawai) + '</strong> pada kegiatan <strong>' + esc(pn.nama_kegiatan) + '</strong>. Riwayat rekapitulasi yang sudah ada tetap dipertahankan.</p>' +
-                '<div class="form-grup"><label class="form-label">Tanggal Selesai / Pembatalan</label><input type="date" id="f-batal-png-tgl" class="input-teks" value="' + esc(pn.tanggal_selesai || hariIniServer) + '"></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-konfirm-batal-png" class="tombol tombol-bahaya" onclick="konfirmasiBatalkanPenugasan(\'' + esc(id) + '\', this)">Batalkan Penugasan</button>';
-            bukaModal('Batalkan Penugasan', body, footer, false);
-        }
-
-        async function konfirmasiBatalkanPenugasan(id, btn) {
-            await denganLoading(btn, 'Memproses...', async () => {
-                await panggil('ubahStatusPenugasan', token, id, 'batalkan', { tanggal_selesai: $('f-batal-png-tgl').value });
-                tutupModal();
-                tampilkanToast('Penugasan dibatalkan.', 'sukses');
-                resetCachePenugasan();
+        async function batalkanPenugasanItem(id, btn) {
+            await denganLoading(btn, 'Membatalkan...', async () => {
+                await panggil('ubahStatusPenugasan', token, id, 'batalkan', { tanggal_selesai: hariIniServer || '' });
                 await muatDataPenugasan(halamanPenugasan, true);
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
+                tampilkanToast('Penugasan dibatalkan. Riwayat kehadiran sebelumnya tetap tersimpan.', 'sukses');
             });
         }
 
-        async function hapusDataPenugasan(id, btn) {
-            if (!confirm('Hapus permanen penugasan ini? (Hanya bisa jika belum memiliki data rekapitulasi)')) return;
+        async function hapusPenugasanItem(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('ubahStatusPenugasan', token, id, 'hapus', {});
-                tampilkanToast('Penugasan dihapus.', 'sukses');
-                resetCachePenugasan();
                 await muatDataPenugasan(halamanPenugasan, true);
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
+                tampilkanToast('Penugasan dihapus.', 'sukses');
             });
         }
-        /* ===== AKHIR BLOK: SCRIPT_PENUGASAN ===== */
 
-        /* ===== BLOK: SCRIPT_REKAP_PENILAIAN ===== */
         async function muatDaftarInputRekap(btn) {
-            const idPeriode = $('rekap-pilih-periode').value;
-            const idKegiatan = $('rekap-pilih-kegiatan').value;
-            if (!idPeriode || !idKegiatan) {
-                tampilkanToast('Pilih periode dan kegiatan terlebih dahulu.', 'error');
+            const idPrd = $('rekap-pilih-periode').value;
+            const idKgt = $('rekap-pilih-kegiatan').value;
+            if (!idPrd || !idKgt) {
+                $('tbody-input-rekap').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Pilih periode dan kegiatan terlebih dahulu.</td></tr>';
                 return;
             }
             const jalankan = async () => {
-                const res = await panggil('ambilFormRekap', token, idPeriode, idKegiatan);
+                const res = await panggil('ambilFormRekap', token, idPrd, idKgt);
                 bisaEditRekap = !!res.bisaEdit;
                 dataFormRekap = res.daftar || [];
-                sudahDimuat['input-kehadiran'] = true;
                 renderTabelInputRekap();
             };
             if (btn) await denganLoading(btn, 'Memuat...', jalankan);
             else await jalankan();
         }
 
-        function renderTabelInputRekap() {
-            const tb = $('tbody-input-rekap');
-            if (!dataFormRekap.length) {
-                tb.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Tidak ada pegawai berpenugasan aktif pada kegiatan dan tahun periode ini.</td></tr>';
-                return;
+        function hitungBarisRekap(idx) {
+            const item = dataFormRekap[idx];
+            if (!item) return;
+            const w = Math.max(0, Number(item.wajib_hadir || 0));
+            const h = Math.max(0, Number(item.hadir || 0));
+            const s = Math.max(0, Number(item.sakit || 0));
+            const iz = Math.max(0, Number(item.izin || 0));
+            const tg = Math.max(0, Number(item.tugas || 0));
+
+            const totalKet = h + s + iz + tg;
+            const melebihi = totalKet > w;
+            item.alpha = melebihi ? 0 : (w - totalKet);
+            item.total_hadir_efektif = h + tg;
+            item.persentase_hadir = w > 0 ? Number(((item.total_hadir_efektif / w) * 100).toFixed(1)) : 0;
+
+            const rowEl = document.querySelector('#tbody-input-rekap tr[data-idx="' + idx + '"]');
+            if (rowEl) {
+                const aEl = rowEl.querySelector('.cell-alpha');
+                const eEl = rowEl.querySelector('.cell-efektif');
+                const pEl = rowEl.querySelector('.cell-persen');
+                if (aEl) aEl.textContent = melebihi ? 'Lebih' : String(item.alpha);
+                if (eEl) eEl.textContent = String(item.total_hadir_efektif);
+                if (pEl) pEl.textContent = w > 0 ? (item.persentase_hadir + '%') : '-';
             }
-            const dis = bisaEditRekap ? '' : ' disabled';
-            tb.innerHTML = dataFormRekap.map((r, idx) => {
-                const stBadge = r.status_penugasan !== 'Aktif' ? ' <span class="badge badge-netral">Dibatalkan</span>' : '';
-                return '<tr data-idx-rekap="' + idx + '">' +
-                    '<td data-label="Pegawai"><strong>' + esc(r.nama_pegawai) + '</strong>' + stBadge + '</td>' +
-                    '<td data-label="Bidang Induk">' + esc(r.nama_bidang_induk) + '</td>' +
-                    '<td data-label="Wajib Hadir"><input type="number" min="0" max="366" class="input-angka-tabel" id="rk-w-' + idx + '" value="' + esc(r.wajib_hadir) + '" oninput="hitungBarisRekap(' + idx + ')"' + dis + '></td>' +
-                    '<td data-label="Hadir"><input type="number" min="0" max="366" class="input-angka-tabel" id="rk-h-' + idx + '" value="' + esc(r.hadir) + '" oninput="hitungBarisRekap(' + idx + ')"' + dis + '></td>' +
-                    '<td data-label="Sakit"><input type="number" min="0" max="366" class="input-angka-tabel" id="rk-s-' + idx + '" value="' + esc(r.sakit) + '" oninput="hitungBarisRekap(' + idx + ')"' + dis + '></td>' +
-                    '<td data-label="Izin"><input type="number" min="0" max="366" class="input-angka-tabel" id="rk-i-' + idx + '" value="' + esc(r.izin) + '" oninput="hitungBarisRekap(' + idx + ')"' + dis + '></td>' +
-                    '<td data-label="Tugas"><input type="number" min="0" max="366" class="input-angka-tabel" id="rk-t-' + idx + '" value="' + esc(r.tugas) + '" oninput="hitungBarisRekap(' + idx + ')"' + dis + '></td>' +
-                    '<td data-label="Alpha" class="mono-angka" id="rk-a-' + idx + '">' + esc(r.alpha) + '</td>' +
-                    '<td data-label="Hadir Efektif" class="mono-angka" id="rk-ef-' + idx + '">' + esc(r.total_hadir_efektif) + '</td>' +
-                    '<td data-label="Persentase" class="mono-angka" id="rk-pct-' + idx + '">' + esc(r.persentase_hadir) + '%</td>' +
-                    '</tr>';
-            }).join('');
         }
 
-        function hitungBarisRekap(idx) {
-            const w = Math.max(0, parseInt($('rk-w-' + idx).value, 10) || 0);
-            const h = Math.max(0, parseInt($('rk-h-' + idx).value, 10) || 0);
-            const s = Math.max(0, parseInt($('rk-s-' + idx).value, 10) || 0);
-            const i = Math.max(0, parseInt($('rk-i-' + idx).value, 10) || 0);
-            const t = Math.max(0, parseInt($('rk-t-' + idx).value, 10) || 0);
-            const alpha = w - (h + s + i + t);
-            const efektif = h + t;
-            const pct = w > 0 ? ((efektif / w) * 100).toFixed(1) : '0.0';
-
-            $('rk-a-' + idx).textContent = alpha;
-            $('rk-a-' + idx).style.color = alpha < 0 ? 'var(--danger)' : '';
-            $('rk-ef-' + idx).textContent = efektif;
-            $('rk-pct-' + idx).textContent = pct + '%';
+        function ubahNilaiRekap(idx, field, val) {
+            if (!dataFormRekap[idx]) return;
+            dataFormRekap[idx][field] = Number(val || 0);
+            hitungBarisRekap(idx);
         }
 
         function terapkanMassal(field) {
-            if (!bisaEditRekap) {
-                tampilkanToast('Periode tidak dibuka untuk pengisian.', 'error');
+            const inputEl = field === 'wajib_hadir' ? $('massal-wajib') : $('massal-hadir');
+            const nilai = Number(inputEl.value);
+            if (!Number.isInteger(nilai) || nilai < 0 || nilai > 366) {
+                tampilkanToast('Masukkan angka bulat 0 sampai 366 untuk pengisian massal.', 'error');
                 return;
             }
-            if (!dataFormRekap.length) return;
-            const src = field === 'wajib_hadir' ? $('massal-wajib') : $('massal-hadir');
-            const val = parseInt(src.value, 10);
-            if (isNaN(val) || val < 0 || val > 366) {
-                tampilkanToast('Masukkan angka bulat 0 sampai 366.', 'error');
+            dataFormRekap.forEach((item, idx) => {
+                item[field] = nilai;
+                hitungBarisRekap(idx);
+            });
+            renderTabelInputRekap();
+            tampilkanToast('Nilai massal diterapkan. Anda tetap dapat mengedit per pegawai.', 'sukses');
+        }
+
+        function renderTabelInputRekap() {
+            const tbody = $('tbody-input-rekap');
+            if (!dataFormRekap.length) {
+                tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Tidak ada pegawai dengan penugasan aktif pada tahun periode ini.</td></tr>';
                 return;
             }
-            const prefix = field === 'wajib_hadir' ? 'rk-w-' : 'rk-h-';
-            for (let i = 0; i < dataFormRekap.length; i++) {
-                const inp = $(prefix + i);
-                if (inp) {
-                    inp.value = val;
-                    hitungBarisRekap(i);
-                }
-            }
+            const dis = bisaEditRekap ? '' : 'disabled';
+            tbody.innerHTML = dataFormRekap.map((item, idx) => {
+                const stTag = item.status_penugasan !== 'Aktif' ? ' <span class="badge badge-peringatan">Arsip</span>' : '';
+                return '<tr data-idx="' + idx + '">' +
+                    '<td data-label="Pegawai"><strong>' + esc(item.nama_pegawai) + '</strong>' + stTag + '</td>' +
+                    '<td data-label="Bidang Induk"><span class="badge badge-sukses">' + esc(item.nama_bidang_induk) + '</span></td>' +
+                    '<td data-label="Wajib Hadir"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.wajib_hadir) + '" onchange="ubahNilaiRekap(' + idx + ',\'wajib_hadir\',this.value)"></td>' +
+                    '<td data-label="Hadir"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.hadir) + '" onchange="ubahNilaiRekap(' + idx + ',\'hadir\',this.value)"></td>' +
+                    '<td data-label="Sakit"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.sakit) + '" onchange="ubahNilaiRekap(' + idx + ',\'sakit\',this.value)"></td>' +
+                    '<td data-label="Izin"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.izin) + '" onchange="ubahNilaiRekap(' + idx + ',\'izin\',this.value)"></td>' +
+                    '<td data-label="Tugas"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.tugas) + '" onchange="ubahNilaiRekap(' + idx + ',\'tugas\',this.value)"></td>' +
+                    '<td data-label="Alpha" class="mono-angka cell-alpha">' + esc(item.alpha) + '</td>' +
+                    '<td data-label="Hadir Efektif" class="mono-angka cell-efektif">' + esc(item.total_hadir_efektif) + '</td>' +
+                    '<td data-label="Persentase" class="mono-angka cell-persen">' + (Number(item.wajib_hadir) > 0 ? esc(item.persentase_hadir) + '%' : '-') + '</td>' +
+                    '</tr>';
+            }).join('');
         }
 
         async function simpanSemuaRekap(btn) {
-            if (!bisaEditRekap) {
-                tampilkanToast('Periode tidak dibuka untuk pengisian.', 'error');
+            const idPrd = $('rekap-pilih-periode').value;
+            const idKgt = $('rekap-pilih-kegiatan').value;
+            if (!idPrd || !idKgt || !dataFormRekap.length) {
+                tampilkanToast('Tidak ada data rekap untuk disimpan.', 'error');
                 return;
             }
-            const idPeriode = $('rekap-pilih-periode').value;
-            const idKegiatan = $('rekap-pilih-kegiatan').value;
-            if (!idPeriode || !idKegiatan || !dataFormRekap.length) {
-                tampilkanToast('Muat daftar pegawai terlebih dahulu.', 'error');
-                return;
-            }
-
-            const items = [];
             for (let i = 0; i < dataFormRekap.length; i++) {
-                const r = dataFormRekap[i];
-                const w = Number($('rk-w-' + i).value);
-                const h = Number($('rk-h-' + i).value);
-                const s = Number($('rk-s-' + i).value);
-                const iz = Number($('rk-i-' + i).value);
-                const t = Number($('rk-t-' + i).value);
-                if (![w, h, s, iz, t].every(n => Number.isInteger(n) && n >= 0 && n <= 366)) {
-                    tampilkanToast('Periksa input ' + r.nama_pegawai + ': harus bilangan bulat 0–366.', 'error');
+                const it = dataFormRekap[i];
+                if (Number(it.hadir) + Number(it.sakit) + Number(it.izin) + Number(it.tugas) > Number(it.wajib_hadir)) {
+                    tampilkanToast('Baris ' + it.nama_pegawai + ': jumlah hadir + sakit + izin + tugas melebihi wajib hadir.', 'error');
                     return;
                 }
-                if (h + s + iz + t > w) {
-                    tampilkanToast('Periksa input ' + r.nama_pegawai + ': total hadir/sakit/izin/tugas melebihi wajib hadir.', 'error');
-                    return;
-                }
-                items.push({ id_penugasan: r.id_penugasan, wajib_hadir: w, hadir: h, sakit: s, izin: iz, tugas: t });
             }
-
             await denganLoading(btn, 'Menyimpan...', async () => {
-                const res = await panggil('simpanRekapKegiatan', token, idPeriode, idKegiatan, items);
-                if (res && Array.isArray(res.items)) {
-                    const byPen = {};
-                    res.items.forEach(it => { byPen[String(it.id_penugasan)] = it; });
-                    dataFormRekap.forEach((row, idx) => {
-                        const saved = byPen[String(row.id_penugasan)];
-                        if (saved) {
-                            row.id_rekap = saved.id_rekap || row.id_rekap;
-                            row.wajib_hadir = items[idx].wajib_hadir;
-                            row.hadir = items[idx].hadir;
-                            row.sakit = items[idx].sakit;
-                            row.izin = items[idx].izin;
-                            row.tugas = items[idx].tugas;
-                            row.alpha = saved.alpha;
-                            row.total_hadir_efektif = saved.total_hadir_efektif;
-                            row.persentase_hadir = saved.persentase_hadir;
-                        }
-                    });
-                }
-                tampilkanToast('Berhasil menyimpan ' + (res.tersimpan || items.length) + ' data rekapitulasi.', 'sukses');
-                cacheHalamanRiwayatRekap = {};
+                const res = await panggil('simpanRekapKegiatan', token, idPrd, idKgt, dataFormRekap);
                 sudahDimuat['riwayat-rekap'] = false;
+                sudahDimuat.dashboard = false;
                 sudahDimuat.penilaian = false;
                 sudahDimuat.laporan = false;
+                tampilkanToast('Berhasil menyimpan ' + res.tersimpan + ' data rekapitulasi.', 'sukses');
             });
         }
 
-        function resetCacheRiwayatRekap() {
-            cacheHalamanRiwayatRekap = {};
-        }
-
-        function terapkanHasilRiwayatRekap(res, kunciFilter) {
-            const data = res || {};
-            dataRiwayatRekap = data.items || [];
-            totalRiwayatRekap = Number(data.total || 0);
-            halamanRiwayatRekap = Number(data.halaman || 1);
-            totalHalamanRiwayatRekap = Math.max(1, Number(data.totalHalaman || 1));
-            if (kunciFilter) {
-                cacheHalamanRiwayatRekap[kunciFilter + '|' + halamanRiwayatRekap] = {
-                    items: dataRiwayatRekap,
-                    total: totalRiwayatRekap,
-                    halaman: halamanRiwayatRekap,
-                    totalHalaman: totalHalamanRiwayatRekap
-                };
+        function buatDaftarHalaman(halamanAktif, totalHal) {
+            if (totalHal <= 7) {
+                const arr = [];
+                for (let i = 1; i <= totalHal; i++) arr.push(i);
+                return arr;
             }
-            renderRiwayatRekap(dataRiwayatRekap);
+            const hasil = [1];
+            const awal = Math.max(2, halamanAktif - 1);
+            const akhir = Math.min(totalHal - 1, halamanAktif + 1);
+            if (awal > 2) hasil.push('...');
+            for (let i = awal; i <= akhir; i++) hasil.push(i);
+            if (akhir < totalHal - 1) hasil.push('...');
+            hasil.push(totalHal);
+            return hasil;
         }
 
         function cariRiwayatRekapDebounced() {
-            clearTimeout(timerCariRiwayatRekap);
-            timerCariRiwayatRekap = setTimeout(() => muatRiwayatRekap(1, true), 250);
+            if (timerCariRiwayatRekap) clearTimeout(timerCariRiwayatRekap);
+            timerCariRiwayatRekap = setTimeout(() => {
+                muatRiwayatRekap(1, true);
+            }, 350);
         }
 
-        async function muatRiwayatRekap(halamanTujuan, paksaMuat) {
-            const reqId = ++reqIdRiwayatRekap;
-            const hal = Math.max(1, Number(halamanTujuan || halamanRiwayatRekap || 1));
-            const filterObj = {
-                halaman: hal,
-                perHalaman: PER_HALAMAN_RIWAYAT_REKAP,
-                id_periode: $('filter-periode-riwayat').value,
-                id_kegiatan: $('filter-kegiatan-riwayat').value,
-                cari: $('cari-riwayat-rekap').value.trim()
+        function terapkanHasilRiwayatRekap(res, kunciFilter) {
+            if (cacheHalamanRiwayatRekap.kunci !== kunciFilter) {
+                cacheHalamanRiwayatRekap = { kunci: kunciFilter, halaman: {} };
+            }
+            const hasil = {
+                items: Array.isArray(res && res.items) ? res.items : [],
+                halaman: Number((res && res.halaman) || 1),
+                total: Number((res && res.total) || 0),
+                totalHalaman: Number((res && res.totalHalaman) || 1)
             };
-            const kunciFilter = JSON.stringify({
-                id_periode: filterObj.id_periode,
-                id_kegiatan: filterObj.id_kegiatan,
-                cari: filterObj.cari
-            });
-            const cacheKey = kunciFilter + '|' + hal;
+            cacheHalamanRiwayatRekap.halaman[hasil.halaman] = hasil;
+            dataRiwayatRekap = hasil.items;
+            halamanRiwayatRekap = hasil.halaman;
+            totalRiwayatRekap = hasil.total;
+            totalHalamanRiwayatRekap = hasil.totalHalaman;
+            renderRiwayatRekap();
+        }
 
-            if (!paksaMuat && cacheHalamanRiwayatRekap[cacheKey]) {
-                terapkanHasilRiwayatRekap(cacheHalamanRiwayatRekap[cacheKey], kunciFilter);
-                sudahDimuat['riwayat-rekap'] = true;
+        async function muatRiwayatRekap(halaman, paksaMuat) {
+            const targetHal = Math.max(1, Number(halaman || 1));
+            const idPrd = $('filter-periode-riwayat') ? $('filter-periode-riwayat').value : '';
+            const idKgt = $('filter-kegiatan-riwayat') ? $('filter-kegiatan-riwayat').value : '';
+            const cari = $('cari-riwayat-rekap') ? $('cari-riwayat-rekap').value.trim() : '';
+            const kunciFilter = [idPrd, idKgt, cari.toLowerCase()].join('|');
+
+            if (paksaMuat || cacheHalamanRiwayatRekap.kunci !== kunciFilter) {
+                cacheHalamanRiwayatRekap = { kunci: kunciFilter, halaman: {} };
+            }
+
+            if (!paksaMuat && cacheHalamanRiwayatRekap.halaman[targetHal]) {
+                const cached = cacheHalamanRiwayatRekap.halaman[targetHal];
+                dataRiwayatRekap = cached.items;
+                halamanRiwayatRekap = cached.halaman;
+                totalRiwayatRekap = cached.total;
+                totalHalamanRiwayatRekap = cached.totalHalaman;
+                renderRiwayatRekap();
                 return;
             }
 
-            const res = await panggil('ambilRiwayatRekap', token, filterObj);
+            const reqId = ++reqIdRiwayatRekap;
+            const tbody = $('tbody-riwayat-rekap');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Memuat data halaman ' + targetHal + '...</td></tr>';
+            }
+
+            const filter = {
+                id_periode: idPrd,
+                id_kegiatan: idKgt,
+                cari: cari,
+                halaman: targetHal,
+                perHalaman: PER_HALAMAN_RIWAYAT_REKAP
+            };
+            const res = await panggil('ambilRiwayatRekap', token, filter);
             if (reqId !== reqIdRiwayatRekap) return;
+
             terapkanHasilRiwayatRekap(res, kunciFilter);
-            sudahDimuat['riwayat-rekap'] = true;
+        }
+
+        function renderPaginasi(idWadah, halaman, totalHal, totalData, perHalaman, jmlTampil, namaFn) {
+            const wadah = $(idWadah);
+            if (!wadah) return;
+            if (totalData === 0) {
+                wadah.innerHTML = '';
+                wadah.classList.add('disembunyikan');
+                return;
+            }
+            wadah.classList.remove('disembunyikan');
+            const mulai = (halaman - 1) * perHalaman + 1;
+            const akhir = Math.min(totalData, mulai + jmlTampil - 1);
+            const daftarHal = buatDaftarHalaman(halaman, totalHal);
+
+            const tombolHal = daftarHal.map(h => {
+                if (h === '...') return '<span class="paginasi-ellipsis">...</span>';
+                const aktif = h === halaman;
+                return '<button type="button" class="tombol tombol-kecil ' + (aktif ? 'tombol-utama' : 'tombol-sekunder') + '" ' +
+                    (aktif ? 'aria-current="page" disabled' : 'onclick="' + namaFn + '(' + h + ')"') + '>' + h + '</button>';
+            }).join('');
+
+            wadah.innerHTML =
+                '<span class="paginasi-info tabular">Menampilkan ' + mulai + '–' + akhir + ' dari ' + totalData + ' data (Halaman ' + halaman + ' / ' + totalHal + ')</span>' +
+                '<div class="paginasi-kontrol">' +
+                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman <= 1 ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman - 1) + ')"') + '>Sebelumnya</button>' +
+                tombolHal +
+                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman >= totalHal ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman + 1) + ')"') + '>Berikutnya</button>' +
+                '</div>';
         }
 
         function renderPaginasiRiwayatRekap() {
-            const bar = $('paginasi-riwayat-rekap');
-            if (!bar) return;
-            if (totalRiwayatRekap <= 0) {
-                bar.classList.add('disembunyikan');
-                bar.innerHTML = '';
-                return;
-            }
-            const mulai = (halamanRiwayatRekap - 1) * PER_HALAMAN_RIWAYAT_REKAP + 1;
-            const sampai = Math.min(totalRiwayatRekap, mulai + dataRiwayatRekap.length - 1);
-            const tombolAngka = buatRentangHalaman(halamanRiwayatRekap, totalHalamanRiwayatRekap).map(item => {
-                if (item === '...') return '<span class="paginasi-ellipsis">...</span>';
-                const aktif = item === halamanRiwayatRekap;
-                return '<button type="button" class="tombol tombol-kecil ' + (aktif ? 'tombol-utama' : 'tombol-sekunder') + '" onclick="muatRiwayatRekap(' + item + ')"' + (aktif ? ' disabled' : '') + '>' + item + '</button>';
-            }).join('');
-
-            bar.innerHTML =
-                '<span class="paginasi-info tabular">Menampilkan ' + mulai + '–' + sampai + ' dari ' + totalRiwayatRekap + ' data (Halaman ' + halamanRiwayatRekap + ' / ' + totalHalamanRiwayatRekap + ')</span>' +
-                '<div class="paginasi-kontrol">' +
-                '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="muatRiwayatRekap(' + (halamanRiwayatRekap - 1) + ')"' + (halamanRiwayatRekap <= 1 ? ' disabled' : '') + '>Sebelumnya</button>' +
-                tombolAngka +
-                '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="muatRiwayatRekap(' + (halamanRiwayatRekap + 1) + ')"' + (halamanRiwayatRekap >= totalHalamanRiwayatRekap ? ' disabled' : '') + '>Berikutnya</button>' +
-                '</div>';
-            bar.classList.remove('disembunyikan');
+            renderPaginasi('paginasi-riwayat-rekap', halamanRiwayatRekap, totalHalamanRiwayatRekap, totalRiwayatRekap, PER_HALAMAN_RIWAYAT_REKAP, dataRiwayatRekap.length, 'muatRiwayatRekap');
         }
 
-        function renderRiwayatRekap(list) {
-            const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            $('info-jumlah-riwayat-rekap').textContent = totalRiwayatRekap + ' data';
-            const tb = $('tbody-riwayat-rekap');
-            if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Belum ada riwayat rekapitulasi.</td></tr>';
+        function renderRiwayatRekap() {
+            if ($('info-jumlah-riwayat-rekap')) {
+                $('info-jumlah-riwayat-rekap').textContent = totalRiwayatRekap + ' data';
+            }
+            const tbody = $('tbody-riwayat-rekap');
+            if (!dataRiwayatRekap.length) {
+                tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Belum ada riwayat rekapitulasi.</td></tr>';
                 renderPaginasiRiwayatRekap();
                 return;
             }
-            tb.innerHTML = list.map(r => {
-                const bolehHapus = bolehKelola && (sesiUser.role === 'Admin Utama' || r.status_periode === 'Dibuka');
-                const aksi = bolehHapus
-                    ? '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusDataRekap(\'' + esc(r.ID) + '\', this)">Hapus</button>'
-                    : '<span class="label-kecil">-</span>';
-                return '<tr>' +
-                    '<td data-label="Periode" class="mono-angka">' + esc(r.bulan + '/' + r.tahun) + '</td>' +
-                    '<td data-label="Pegawai"><strong>' + esc(r.nama_pegawai) + '</strong></td>' +
-                    '<td data-label="Bidang Induk">' + esc(r.nama_bidang_induk) + '</td>' +
-                    '<td data-label="Kegiatan">' + esc(r.nama_kegiatan) + '</td>' +
-                    '<td data-label="Bidang Penyelenggara">' + esc(r.nama_bidang_penyelenggara) + '</td>' +
-                    '<td data-label="Wajib" class="mono-angka">' + esc(r.wajib_hadir) + '</td>' +
-                    '<td data-label="Hadir" class="mono-angka">' + esc(r.hadir) + '</td>' +
-                    '<td data-label="Sakit" class="mono-angka">' + esc(r.sakit) + '</td>' +
-                    '<td data-label="Izin" class="mono-angka">' + esc(r.izin) + '</td>' +
-                    '<td data-label="Tugas" class="mono-angka">' + esc(r.tugas) + '</td>' +
-                    '<td data-label="Alpha" class="mono-angka">' + esc(r.alpha) + '</td>' +
-                    '<td data-label="Efektif" class="mono-angka">' + esc(r.total_hadir_efektif) + '</td>' +
-                    '<td data-label="Persentase" class="mono-angka">' + esc(r.persentase_hadir) + '%</td>' +
-                    '<td data-label="Aksi" class="td-aksi">' + aksi + '</td>' +
-                    '</tr>';
-            }).join('');
+            const bolehHapus = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
+            tbody.innerHTML = dataRiwayatRekap.map(r =>
+                '<tr>' +
+                '<td data-label="Periode" class="mono-angka">' + esc(r.bulan + '/' + r.tahun) + '</td>' +
+                '<td data-label="Pegawai"><strong>' + esc(r.nama_pegawai) + '</strong></td>' +
+                '<td data-label="Bidang Induk">' + esc(r.nama_bidang_induk) + '</td>' +
+                '<td data-label="Kegiatan">' + esc(r.nama_kegiatan) + '</td>' +
+                '<td data-label="Bidang Penyelenggara">' + esc(r.nama_bidang_penyelenggara) + '</td>' +
+                '<td data-label="Wajib" class="mono-angka">' + esc(r.wajib_hadir) + '</td>' +
+                '<td data-label="Hadir" class="mono-angka">' + esc(r.hadir) + '</td>' +
+                '<td data-label="Sakit" class="mono-angka">' + esc(r.sakit) + '</td>' +
+                '<td data-label="Izin" class="mono-angka">' + esc(r.izin) + '</td>' +
+                '<td data-label="Tugas" class="mono-angka">' + esc(r.tugas) + '</td>' +
+                '<td data-label="Alpha" class="mono-angka">' + esc(r.alpha) + '</td>' +
+                '<td data-label="Efektif" class="mono-angka">' + esc(r.total_hadir_efektif) + '</td>' +
+                '<td data-label="Persentase" class="mono-angka">' + (Number(r.wajib_hadir) > 0 ? esc(r.persentase_hadir) + '%' : '-') + '</td>' +
+                '<td data-label="Aksi" class="td-aksi">' + (bolehHapus
+                    ? '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusItemRekap(\'' + esc(r.ID) + '\', this)">Hapus</button>'
+                    : '<span class="label-kecil">-</span>') + '</td>' +
+                '</tr>'
+            ).join('');
             renderPaginasiRiwayatRekap();
         }
 
-        async function hapusDataRekap(id, btn) {
-            if (!confirm('Hapus data rekapitulasi ini?')) return;
+        async function hapusItemRekap(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusRekap', token, id);
-                tampilkanToast('Data rekapitulasi dihapus.', 'sukses');
-                resetCacheRiwayatRekap();
                 await muatRiwayatRekap(halamanRiwayatRekap, true);
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
+                sudahDimuat.penilaian = false;
+                sudahDimuat.laporan = false;
+                tampilkanToast('Data rekapitulasi dihapus.', 'sukses');
             });
         }
+    </script>
+    <!-- ===== AKHIR BLOK: SCRIPT_PENUGASAN_REKAP ===== -->
 
+    <!-- ===== BLOK: SCRIPT_PENILAIAN_LAPORAN ===== -->
+    <script>
         async function muatDaftarPenilaian() {
-            const idPeriode = $('penilaian-pilih-periode').value;
-            if (!idPeriode) return;
-            const res = await panggil('ambilDaftarPenilaian', token, idPeriode);
+            const idPrd = $('penilaian-pilih-periode').value;
+            if (!idPrd) {
+                $('tbody-penilaian').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Pilih periode terlebih dahulu.</td></tr>';
+                return;
+            }
+            $('tbody-penilaian').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Memuat daftar penilaian...</td></tr>';
+            const res = await panggil('ambilDaftarPenilaian', token, idPrd);
             bisaNilaiPeriode = !!res.bisaNilai;
             dataPenilaian = res.daftar || [];
-            sudahDimuat.penilaian = true;
             renderDaftarPenilaian();
         }
 
         function renderDaftarPenilaian() {
             const q = teks($('cari-penilaian').value);
-            const list = dataPenilaian.filter(p => !q || teks(p.nama_pegawai).indexOf(q) !== -1);
-            const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            const tb = $('tbody-penilaian');
+            const list = dataPenilaian.filter(p => !q || teks(p.nama_pegawai).indexOf(q) !== -1 || teks(p.nama_bidang_induk).indexOf(q) !== -1);
+            const tbody = $('tbody-penilaian');
             if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Tidak ada data pegawai untuk dinilai.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Belum ada pegawai pada bidang induk untuk dinilai.</td></tr>';
                 return;
             }
-            tb.innerHTML = list.map(p => {
-                const predBadge = p.predikat
-                    ? '<span class="badge ' + (p.predikat === 'A' || p.predikat === 'B' ? 'badge-sukses' : (p.predikat === 'C' ? 'badge-peringatan' : 'badge-bahaya')) + '">' + esc(p.predikat) + '</span>'
-                    : '<span class="badge badge-netral">Belum Dinilai</span>';
-                const aksi = '<div class="aksi-baris">' +
-                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaDetailPegawai(\'' + esc(p.id_pegawai) + '\')">Rincian</button>' +
-                    (bolehKelola && bisaNilaiPeriode
-                      ? '<button type="button" class="tombol tombol-utama tombol-kecil" onclick="bukaFormPenilaian(\'' + esc(p.id_pegawai) + '\')">Nilai</button>'
-                      : '') +
-                    '</div>';
+            tbody.innerHTML = list.map((p, idx) => {
+                const ringkasKeg = (p.kegiatan || []).map(k => k.nama_kegiatan + ' (' + k.nama_bidang + ': ' + k.persentase_hadir + '%)').join(', ') || 'Belum ada rekap kegiatan';
+                const predBadge = p.predikat ? '<span class="badge badge-sukses">' + esc(p.predikat) + '</span>' : '<span class="badge badge-netral">Belum</span>';
                 return '<tr>' +
                     '<td data-label="Pegawai"><strong>' + esc(p.nama_pegawai) + '</strong></td>' +
                     '<td data-label="Bidang Induk">' + esc(p.nama_bidang_induk) + '</td>' +
-                    '<td data-label="Kegiatan Diikuti" class="mono-angka">' + esc((p.kegiatan || []).length) + '</td>' +
+                    '<td data-label="Kegiatan Diikuti">' + esc(ringkasKeg) + '</td>' +
                     '<td data-label="Total Wajib" class="mono-angka">' + esc(p.total_wajib) + '</td>' +
                     '<td data-label="Hadir Efektif" class="mono-angka">' + esc(p.total_efektif) + '</td>' +
                     '<td data-label="Alpha" class="mono-angka">' + esc(p.total_alpha) + '</td>' +
-                    '<td data-label="Persentase" class="mono-angka">' + esc(p.persentase_keseluruhan) + '%</td>' +
+                    '<td data-label="Persentase" class="mono-angka">' + (Number(p.total_wajib) > 0 ? esc(p.persentase_keseluruhan) + '%' : '-') + '</td>' +
                     '<td data-label="Predikat">' + predBadge + '</td>' +
                     '<td data-label="Catatan">' + esc(p.catatan || '-') + '</td>' +
-                    '<td data-label="Aksi" class="td-aksi">' + aksi + '</td>' +
+                    '<td data-label="Aksi" class="td-aksi"><button type="button" class="tombol tombol-utama tombol-kecil" onclick="bukaModalPenilaian(' + idx + ')">Nilai</button></td>' +
                     '</tr>';
             }).join('');
         }
 
-        function bukaFormPenilaian(idPegawai) {
-            const p = dataPenilaian.find(x => String(x.id_pegawai) === String(idPegawai));
+        function bukaModalPenilaian(idx) {
+            const p = dataPenilaian[idx];
             if (!p) return;
-            const rincian = (p.kegiatan || []).map(k =>
-                '<tr><td>' + esc(k.nama_kegiatan) + '</td><td>' + esc(k.nama_bidang) + '</td><td class="mono-angka">' + esc(k.wajib_hadir) + '</td><td class="mono-angka">' + esc(k.total_hadir_efektif) + '</td><td class="mono-angka">' + esc(k.alpha) + '</td><td class="mono-angka">' + esc(k.persentase_hadir) + '%</td></tr>'
-            ).join('');
-            const body =
-                '<p class="kartu-sub">Pegawai: <strong>' + esc(p.nama_pegawai) + '</strong> • Bidang Induk: <strong>' + esc(p.nama_bidang_induk) + '</strong> • Akumulasi Kehadiran: <strong>' + esc(p.persentase_keseluruhan) + '%</strong></p>' +
-                '<div class="pembungkus-tabel" style="margin-bottom:16px;"><table class="tabel-data"><thead><tr><th>Kegiatan</th><th>Bidang</th><th>Wajib</th><th>Efektif</th><th>Alpha</th><th>%</th></tr></thead><tbody>' +
-                (rincian || '<tr><td colspan="6" class="tabel-kosong">Belum ada rekap kegiatan pada periode ini.</td></tr>') +
-                '</tbody></table></div>' +
-                '<div class="form-grup"><label class="form-label">Predikat Kinerja</label><select id="f-nil-predikat" class="select-input">' +
-                ['A', 'B', 'C', 'D'].map(pr => '<option value="' + pr + '"' + (p.predikat === pr ? ' selected' : '') + '>Predikat ' + pr + '</option>').join('') +
-                '</select></div>' +
-                '<div class="form-grup"><label class="form-label">Catatan Penilaian</label><textarea id="f-nil-catatan" class="textarea-input" rows="3">' + esc(p.catatan || '') + '</textarea></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-nil" class="tombol tombol-utama" onclick="simpanDataPenilaian(\'' + esc(idPegawai) + '\', this)">Simpan Penilaian</button>';
-            bukaModal('Penilaian Kinerja — ' + p.nama_pegawai, body, footer, true);
+            const rincianHtml = (p.kegiatan || []).length
+                ? '<table class="tabel-data" style="margin-bottom:14px;"><thead><tr><th>Kegiatan</th><th>Bidang Penyelenggara</th><th>Wajib</th><th>Efektif</th><th>Alpha</th><th>Persentase</th></tr></thead><tbody>' +
+                p.kegiatan.map(k => '<tr><td>' + esc(k.nama_kegiatan) + '</td><td>' + esc(k.nama_bidang) + '</td><td class="mono-angka">' + esc(k.wajib_hadir) + '</td><td class="mono-angka">' + esc(k.total_hadir_efektif) + '</td><td class="mono-angka">' + esc(k.alpha) + '</td><td class="mono-angka">' + esc(k.persentase_hadir) + '%</td></tr>').join('') +
+                '</tbody></table>'
+                : '<p class="label-kecil" style="margin-bottom:14px;">Belum ada rincian kehadiran lintas bidang pada periode ini.</p>';
+
+            const disAttr = bisaNilaiPeriode ? '' : 'disabled';
+            const bodyHtml =
+                '<p><strong>Pegawai:</strong> ' + esc(p.nama_pegawai) + ' • <strong>Bidang Induk:</strong> ' + esc(p.nama_bidang_induk) + ' • <strong>Akumulasi:</strong> <span class="mono-angka">' + esc(p.persentase_keseluruhan) + '%</span></p>' +
+                rincianHtml +
+                '<form id="form-penilaian" onsubmit="submitPenilaian(event)">' +
+                '  <input type="hidden" id="pnl-id-pegawai" value="' + esc(p.id_pegawai) + '">' +
+                '  <div class="form-grup"><label for="pnl-predikat" class="form-label">Predikat Penilaian</label><select id="pnl-predikat" class="select-input" required ' + disAttr + '>' +
+                '    <option value="">Pilih Predikat</option>' +
+                '    <option value="A"' + (p.predikat === 'A' ? ' selected' : '') + '>A — Sangat Baik</option>' +
+                '    <option value="B"' + (p.predikat === 'B' ? ' selected' : '') + '>B — Baik</option>' +
+                '    <option value="C"' + (p.predikat === 'C' ? ' selected' : '') + '>C — Cukup</option>' +
+                '    <option value="D"' + (p.predikat === 'D' ? ' selected' : '') + '>D — Kurang</option>' +
+                '  </select></div>' +
+                '  <div class="form-grup"><label for="pnl-catatan" class="form-label">Catatan Penilaian (Opsional)</label><textarea id="pnl-catatan" class="textarea-input" rows="3" maxlength="500" ' + disAttr + '>' + esc(p.catatan || '') + '</textarea></div>' +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Tutup</button>' +
+                (bisaNilaiPeriode ? '<button type="submit" id="btn-simpan-penilaian" form="form-penilaian" class="tombol tombol-utama">Simpan Penilaian</button>' : '');
+            bukaModal('Penilaian Kinerja — ' + p.nama_pegawai, bodyHtml, footHtml, true);
         }
 
-        async function simpanDataPenilaian(idPegawai, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                await panggil('simpanPenilaian', token, {
-                    id_pegawai: idPegawai,
-                    id_periode: $('penilaian-pilih-periode').value,
-                    predikat: $('f-nil-predikat').value,
-                    catatan: $('f-nil-catatan').value
-                });
+        async function submitPenilaian(e) {
+            e.preventDefault();
+            const payload = {
+                id_pegawai: $('pnl-id-pegawai').value,
+                id_periode: $('penilaian-pilih-periode').value,
+                predikat: $('pnl-predikat').value,
+                catatan: $('pnl-catatan').value.trim()
+            };
+            await denganLoading($('btn-simpan-penilaian'), 'Menyimpan...', async () => {
+                await panggil('simpanPenilaian', token, payload);
+                await muatDaftarPenilaian();
+                sudahDimuat.dashboard = false;
+                sudahDimuat.laporan = false;
                 tutupModal();
                 tampilkanToast('Penilaian kinerja tersimpan.', 'sukses');
-                sudahDimuat.laporan = false;
-                await muatDaftarPenilaian();
             });
         }
-        /* ===== AKHIR BLOK: SCRIPT_REKAP_PENILAIAN ===== */
 
-        /* ===== BLOK: SCRIPT_LAPORAN_USER ===== */
         function gantiTabLaporan(tab) {
             tabLaporanAktif = tab;
             ['bidang', 'kegiatan', 'pegawai', 'email'].forEach(t => {
-                const btn = $('tab-lap-' + t);
-                const panel = $('panel-lap-' + t);
-                if (btn) btn.classList.toggle('aktif', t === tab);
-                if (panel) panel.classList.toggle('disembunyikan', t !== tab);
+                if ($('tab-lap-' + t)) $('tab-lap-' + t).classList.toggle('aktif', t === tab);
+                if ($('panel-lap-' + t)) $('panel-lap-' + t).classList.toggle('disembunyikan', t !== tab);
             });
             if (tab === 'email') muatRiwayatEmail();
+            else renderSubLaporan();
         }
 
         async function muatDataLaporan() {
@@ -3737,116 +3927,117 @@
                 id_kegiatan: $('lap-filter-kegiatan').value
             };
             dataLaporan = await panggil('ambilLaporanPSDM', token, filter);
-            sudahDimuat.laporan = true;
             renderSubLaporan();
         }
 
         function renderSubLaporan() {
             const q = teks($('lap-cari-nama').value);
 
-            const tbBdg = $('tbody-lap-bidang');
-            const listBdg = dataLaporan.perBidang || [];
-            tbBdg.innerHTML = listBdg.length ? listBdg.map(b =>
-                '<tr>' +
-                '<td data-label="Bidang"><strong>' + esc(b.nama_bidang) + '</strong></td>' +
-                '<td data-label="Pegawai Induk" class="mono-angka">' + esc(b.jumlah_pegawai_induk) + '</td>' +
-                '<td data-label="Kegiatan" class="mono-angka">' + esc(b.jumlah_kegiatan) + '</td>' +
-                '<td data-label="Peserta" class="mono-angka">' + esc(b.jumlah_peserta_kegiatan) + '</td>' +
-                '<td data-label="Wajib" class="mono-angka">' + esc(b.wajib_hadir) + '</td>' +
-                '<td data-label="Efektif" class="mono-angka">' + esc(b.total_hadir_efektif) + '</td>' +
-                '<td data-label="Alpha" class="mono-angka">' + esc(b.alpha) + '</td>' +
-                '<td data-label="Persentase" class="mono-angka">' + esc(b.persentase_hadir) + '%</td>' +
-                '<td data-label="Predikat (A / B / C / D)" class="mono-angka">' + esc(b.penilaian_a + ' / ' + b.penilaian_b + ' / ' + b.penilaian_c + ' / ' + b.penilaian_d) + '</td>' +
-                '</tr>'
-            ).join('') : '<tr><td colspan="9" class="tabel-kosong">Tidak ada data laporan bidang.</td></tr>';
+            const bList = (dataLaporan.perBidang || []).filter(x => !q || teks(x.nama_bidang).indexOf(q) !== -1);
+            $('tbody-lap-bidang').innerHTML = bList.length
+                ? bList.map(b => '<tr>' +
+                    '<td data-label="Bidang"><strong>' + esc(b.nama_bidang) + '</strong></td>' +
+                    '<td data-label="Pegawai Induk" class="mono-angka">' + esc(b.jumlah_pegawai_induk) + '</td>' +
+                    '<td data-label="Kegiatan" class="mono-angka">' + esc(b.jumlah_kegiatan) + '</td>' +
+                    '<td data-label="Peserta" class="mono-angka">' + esc(b.jumlah_peserta_kegiatan) + '</td>' +
+                    '<td data-label="Wajib" class="mono-angka">' + esc(b.wajib_hadir) + '</td>' +
+                    '<td data-label="Efektif" class="mono-angka">' + esc(b.total_hadir_efektif) + '</td>' +
+                    '<td data-label="Alpha" class="mono-angka">' + esc(b.alpha) + '</td>' +
+                    '<td data-label="Persentase" class="mono-angka">' + esc(b.persentase_hadir) + '%</td>' +
+                    '<td data-label="Predikat" class="mono-angka">' + esc(b.penilaian_a + ' / ' + b.penilaian_b + ' / ' + b.penilaian_c + ' / ' + b.penilaian_d) + '</td>' +
+                    '</tr>').join('')
+                : '<tr><td colspan="9" class="tabel-kosong">Belum ada data laporan bidang.</td></tr>';
 
-            const tbKeg = $('tbody-lap-kegiatan');
-            const listKeg = (dataLaporan.perKegiatan || []).filter(r => !q || teks(r.nama_pegawai).indexOf(q) !== -1 || teks(r.nama_kegiatan).indexOf(q) !== -1);
-            tbKeg.innerHTML = listKeg.length ? listKeg.map(r =>
-                '<tr>' +
-                '<td data-label="Periode" class="mono-angka">' + esc(r.periode_label) + '</td>' +
-                '<td data-label="Kegiatan">' + esc(r.nama_kegiatan) + '</td>' +
-                '<td data-label="Bidang Penyelenggara">' + esc(r.nama_bidang_penyelenggara) + '</td>' +
-                '<td data-label="Pegawai"><strong>' + esc(r.nama_pegawai) + '</strong></td>' +
-                '<td data-label="Bidang Induk">' + esc(r.nama_bidang_induk) + '</td>' +
-                '<td data-label="Wajib" class="mono-angka">' + esc(r.wajib_hadir) + '</td>' +
-                '<td data-label="Hadir" class="mono-angka">' + esc(r.hadir) + '</td>' +
-                '<td data-label="Sakit" class="mono-angka">' + esc(r.sakit) + '</td>' +
-                '<td data-label="Izin" class="mono-angka">' + esc(r.izin) + '</td>' +
-                '<td data-label="Tugas" class="mono-angka">' + esc(r.tugas) + '</td>' +
-                '<td data-label="Alpha" class="mono-angka">' + esc(r.alpha) + '</td>' +
-                '<td data-label="Persentase" class="mono-angka">' + esc(r.persentase_hadir) + '%</td>' +
-                '<td data-label="Predikat Induk"><span class="badge badge-netral">' + esc(r.predikat_induk) + '</span></td>' +
-                '</tr>'
-            ).join('') : '<tr><td colspan="13" class="tabel-kosong">Tidak ada data rekapitulasi kegiatan.</td></tr>';
+            const kList = (dataLaporan.perKegiatan || []).filter(x => !q || teks(x.nama_pegawai).indexOf(q) !== -1 || teks(x.nama_kegiatan).indexOf(q) !== -1);
+            $('tbody-lap-kegiatan').innerHTML = kList.length
+                ? kList.map(k => '<tr>' +
+                    '<td data-label="Periode" class="mono-angka">' + esc(k.periode_label) + '</td>' +
+                    '<td data-label="Kegiatan"><strong>' + esc(k.nama_kegiatan) + '</strong></td>' +
+                    '<td data-label="Bidang Penyelenggara">' + esc(k.nama_bidang_penyelenggara) + '</td>' +
+                    '<td data-label="Pegawai">' + esc(k.nama_pegawai) + '</td>' +
+                    '<td data-label="Bidang Induk">' + esc(k.nama_bidang_induk) + '</td>' +
+                    '<td data-label="Wajib" class="mono-angka">' + esc(k.wajib_hadir) + '</td>' +
+                    '<td data-label="Hadir" class="mono-angka">' + esc(k.hadir) + '</td>' +
+                    '<td data-label="Sakit" class="mono-angka">' + esc(k.sakit) + '</td>' +
+                    '<td data-label="Izin" class="mono-angka">' + esc(k.izin) + '</td>' +
+                    '<td data-label="Tugas" class="mono-angka">' + esc(k.tugas) + '</td>' +
+                    '<td data-label="Alpha" class="mono-angka">' + esc(k.alpha) + '</td>' +
+                    '<td data-label="Persentase" class="mono-angka">' + esc(k.persentase_hadir) + '%</td>' +
+                    '<td data-label="Predikat Induk"><span class="badge badge-sukses">' + esc(k.predikat_induk) + '</span></td>' +
+                    '</tr>').join('')
+                : '<tr><td colspan="13" class="tabel-kosong">Belum ada data laporan kegiatan.</td></tr>';
 
-            const tbPeg = $('tbody-lap-pegawai');
-            const listPeg = (dataLaporan.perPegawai || []).filter(p => !q || teks(p.nama_pegawai).indexOf(q) !== -1);
-            tbPeg.innerHTML = listPeg.length ? listPeg.map(p =>
-                '<tr>' +
-                '<td data-label="Pegawai"><strong>' + esc(p.nama_pegawai) + '</strong></td>' +
-                '<td data-label="Bidang Induk">' + esc(p.nama_bidang_induk) + '</td>' +
-                '<td data-label="Bidang Penyelenggara">' + esc(p.bidang_penyelenggara) + '</td>' +
-                '<td data-label="Jumlah Kegiatan" class="mono-angka">' + esc(p.jumlah_kegiatan) + '</td>' +
-                '<td data-label="Total Wajib" class="mono-angka">' + esc(p.wajib_hadir) + '</td>' +
-                '<td data-label="Efektif" class="mono-angka">' + esc(p.total_hadir_efektif) + '</td>' +
-                '<td data-label="Alpha" class="mono-angka">' + esc(p.alpha) + '</td>' +
-                '<td data-label="Persentase" class="mono-angka">' + esc(p.persentase_hadir) + '%</td>' +
-                '<td data-label="Predikat"><span class="badge badge-netral">' + esc(p.predikat) + '</span></td>' +
-                '<td data-label="Aksi" class="td-aksi"><button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaDetailPegawai(\'' + esc(p.id_pegawai) + '\')">Detail</button></td>' +
-                '</tr>'
-            ).join('') : '<tr><td colspan="10" class="tabel-kosong">Tidak ada data pegawai.</td></tr>';
+            const pList = (dataLaporan.perPegawai || []).filter(x => !q || teks(x.nama_pegawai).indexOf(q) !== -1 || teks(x.nama_bidang_induk).indexOf(q) !== -1);
+            $('tbody-lap-pegawai').innerHTML = pList.length
+                ? pList.map(p => {
+                    const idxAsli = (dataLaporan.perPegawai || []).indexOf(p);
+                    return '<tr>' +
+                        '<td data-label="Pegawai"><strong>' + esc(p.nama_pegawai) + '</strong></td>' +
+                        '<td data-label="Bidang Induk">' + esc(p.nama_bidang_induk) + '</td>' +
+                        '<td data-label="Bidang Penyelenggara">' + esc(p.bidang_penyelenggara) + '</td>' +
+                        '<td data-label="Jumlah Kegiatan" class="mono-angka">' + esc(p.jumlah_kegiatan) + '</td>' +
+                        '<td data-label="Total Wajib" class="mono-angka">' + esc(p.wajib_hadir) + '</td>' +
+                        '<td data-label="Efektif" class="mono-angka">' + esc(p.total_hadir_efektif) + '</td>' +
+                        '<td data-label="Alpha" class="mono-angka">' + esc(p.alpha) + '</td>' +
+                        '<td data-label="Persentase" class="mono-angka">' + esc(p.persentase_hadir) + '%</td>' +
+                        '<td data-label="Predikat"><span class="badge badge-sukses">' + esc(p.predikat) + '</span></td>' +
+                        '<td data-label="Aksi" class="td-aksi"><button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaDetailPegawaiLaporan(' + idxAsli + ')">Detail</button></td>' +
+                        '</tr>';
+                }).join('')
+                : '<tr><td colspan="10" class="tabel-kosong">Belum ada data rekapitulasi pegawai.</td></tr>';
         }
 
-        function bukaDetailPegawai(idPegawai) {
-            let p = (dataLaporan.perPegawai || []).find(x => String(x.id_pegawai) === String(idPegawai));
-            if (!p) {
-                const dariPen = dataPenilaian.find(x => String(x.id_pegawai) === String(idPegawai));
-                if (dariPen) {
-                    p = Object.assign({}, dariPen, {
-                        bidang_penyelenggara: '-',
-                        wajib_hadir: dariPen.total_wajib,
-                        total_hadir_efektif: dariPen.total_efektif,
-                        alpha: dariPen.total_alpha,
-                        persentase_hadir: dariPen.persentase_keseluruhan,
-                        predikat: dariPen.predikat || '-',
-                        catatan_penilaian: dariPen.catatan || '',
-                        detail_kegiatan: (dariPen.kegiatan || []).map(k => Object.assign({}, k, { periode_label: '-', bidang_penyelenggara: k.nama_bidang }))
-                    });
-                }
-            }
+        function bukaDetailPegawaiLaporan(idx) {
+            const p = (dataLaporan.perPegawai || [])[idx];
             if (!p) return;
             const rows = (p.detail_kegiatan || []).map(d =>
-                '<tr><td>' + esc(d.periode_label || '-') + '</td><td>' + esc(d.nama_kegiatan) + '</td><td>' + esc(d.nama_bidang_penyelenggara || d.bidang_penyelenggara || '-') + '</td><td class="mono-angka">' + esc(d.wajib_hadir) + '</td><td class="mono-angka">' + esc(d.total_hadir_efektif) + '</td><td class="mono-angka">' + esc(d.alpha) + '</td><td class="mono-angka">' + esc(d.persentase_hadir) + '%</td></tr>'
+                '<tr><td>' + esc(d.periode_label) + '</td><td>' + esc(d.nama_kegiatan) + '</td><td>' + esc(d.nama_bidang_penyelenggara) + '</td><td class="mono-angka">' + esc(d.wajib_hadir) + '</td><td class="mono-angka">' + esc(d.total_hadir_efektif) + '</td><td class="mono-angka">' + esc(d.alpha) + '</td><td class="mono-angka">' + esc(d.persentase_hadir) + '%</td></tr>'
             ).join('');
-            const body =
-                '<p class="kartu-sub">Bidang Induk: <strong>' + esc(p.nama_bidang_induk) + '</strong> • Predikat: <strong>' + esc(p.predikat) + '</strong> • Akumulasi: <strong>' + esc(p.persentase_hadir) + '%</strong></p>' +
-                (p.catatan_penilaian ? '<p class="kartu-sub">Catatan Penilaian: ' + esc(p.catatan_penilaian) + '</p>' : '') +
-                '<div class="pembungkus-tabel"><table class="tabel-data"><thead><tr><th>Periode</th><th>Kegiatan</th><th>Bidang Penyelenggara</th><th>Wajib</th><th>Efektif</th><th>Alpha</th><th>%</th></tr></thead><tbody>' +
-                (rows || '<tr><td colspan="7" class="tabel-kosong">Belum ada rincian kegiatan.</td></tr>') +
+            const bodyHtml =
+                '<p><strong>Nama:</strong> ' + esc(p.nama_pegawai) + ' • <strong>Bidang Induk:</strong> ' + esc(p.nama_bidang_induk) + ' • <strong>Predikat:</strong> ' + esc(p.predikat) + '</p>' +
+                '<p><strong>Akumulasi Kehadiran:</strong> Total Wajib <span class="mono-angka">' + esc(p.wajib_hadir) + '</span>, Efektif <span class="mono-angka">' + esc(p.total_hadir_efektif) + '</span>, Persentase <span class="mono-angka">' + esc(p.persentase_hadir) + '%</span></p>' +
+                '<div class="pembungkus-tabel"><table class="tabel-data"><thead><tr><th>Periode</th><th>Kegiatan</th><th>Bidang Penyelenggara</th><th>Wajib</th><th>Efektif</th><th>Alpha</th><th>Persentase</th></tr></thead><tbody>' +
+                (rows || '<tr><td colspan="7" class="tabel-kosong">Tidak ada rincian kegiatan.</td></tr>') +
                 '</tbody></table></div>';
-            bukaModal('Rincian Kehadiran — ' + p.nama_pegawai, body, '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Tutup</button>', true);
+            bukaModal('Detail Kinerja Pegawai', bodyHtml, '<button type="button" class="tombol tombol-utama" onclick="tutupModal()">Tutup</button>', true);
+        }
+
+        function selCsvAman_(val) {
+            const s = String(val === null || val === undefined ? '' : val);
+            const cegahFormula = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+            return '"' + cegahFormula.replace(/"/g, '""') + '"';
         }
 
         function eksporCsvLaporan() {
-            const baris = [['Periode', 'Kegiatan', 'Bidang Penyelenggara', 'Pegawai', 'Bidang Induk', 'Wajib Hadir', 'Hadir', 'Sakit', 'Izin', 'Tugas', 'Alpha', 'Hadir Efektif', 'Persentase', 'Predikat Induk']];
-            (dataLaporan.perKegiatan || []).forEach(r => {
-                baris.push([r.periode_label, r.nama_kegiatan, r.nama_bidang_penyelenggara, r.nama_pegawai, r.nama_bidang_induk, r.wajib_hadir, r.hadir, r.sakit, r.izin, r.tugas, r.alpha, r.total_hadir_efektif, r.persentase_hadir, r.predikat_induk]);
-            });
-            const csv = baris.map(r => r.map(v => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+            const rows = [];
+            if (tabLaporanAktif === 'kegiatan') {
+                rows.push(['Periode', 'Kegiatan', 'Bidang Penyelenggara', 'Pegawai', 'Bidang Induk', 'Wajib', 'Hadir', 'Sakit', 'Izin', 'Tugas', 'Alpha', 'Persentase', 'Predikat']);
+                (dataLaporan.perKegiatan || []).forEach(k => rows.push([k.periode_label, k.nama_kegiatan, k.nama_bidang_penyelenggara, k.nama_pegawai, k.nama_bidang_induk, k.wajib_hadir, k.hadir, k.sakit, k.izin, k.tugas, k.alpha, k.persentase_hadir + '%', k.predikat_induk]));
+            } else if (tabLaporanAktif === 'pegawai') {
+                rows.push(['Pegawai', 'Bidang Induk', 'Bidang Penyelenggara', 'Jumlah Kegiatan', 'Total Wajib', 'Efektif', 'Alpha', 'Persentase', 'Predikat']);
+                (dataLaporan.perPegawai || []).forEach(p => rows.push([p.nama_pegawai, p.nama_bidang_induk, p.bidang_penyelenggara, p.jumlah_kegiatan, p.wajib_hadir, p.total_hadir_efektif, p.alpha, p.persentase_hadir + '%', p.predikat]));
+            } else {
+                rows.push(['Bidang', 'Pegawai Induk', 'Kegiatan', 'Peserta', 'Wajib', 'Efektif', 'Alpha', 'Persentase', 'A', 'B', 'C', 'D']);
+                (dataLaporan.perBidang || []).forEach(b => rows.push([b.nama_bidang, b.jumlah_pegawai_induk, b.jumlah_kegiatan, b.jumlah_peserta_kegiatan, b.wajib_hadir, b.total_hadir_efektif, b.alpha, b.persentase_hadir + '%', b.penilaian_a, b.penilaian_b, b.penilaian_c, b.penilaian_d]));
+            }
+            const csv = rows.map(r => r.map(selCsvAman_).join(',')).join('\n');
             const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Laporan_SIREKAP.csv';
+            a.download = 'Laporan_SIREKAP_' + tabLaporanAktif + '.csv';
             a.click();
             URL.revokeObjectURL(url);
         }
 
         async function muatRiwayatEmail() {
             dataRiwayatEmail = await panggil('ambilRiwayatEmail', token);
-            const tb = $('tbody-riwayat-email');
-            tb.innerHTML = dataRiwayatEmail.length ? dataRiwayatEmail.map(e =>
+            const tbody = $('tbody-riwayat-email');
+            if (!dataRiwayatEmail.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="tabel-kosong">Belum ada riwayat pengiriman email.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = dataRiwayatEmail.map(e =>
                 '<tr>' +
                 '<td data-label="Tanggal Kirim" class="mono-angka">' + esc(e.tanggal_kirim) + '</td>' +
                 '<td data-label="Pegawai"><strong>' + esc(e.nama_pegawai) + '</strong></td>' +
@@ -3855,188 +4046,176 @@
                 '<td data-label="Status"><span class="badge ' + (e.status_kirim === 'Terkirim' ? 'badge-sukses' : 'badge-bahaya') + '">' + esc(e.status_kirim) + '</span></td>' +
                 '<td data-label="Keterangan">' + esc(e.keterangan) + '</td>' +
                 '</tr>'
-            ).join('') : '<tr><td colspan="6" class="tabel-kosong">Belum ada riwayat pengiriman email.</td></tr>';
+            ).join('');
         }
 
         async function kirimEmailLaporanPegawai(btn) {
-            const idPegawai = $('email-pilih-pegawai').value;
-            const idPeriode = $('email-pilih-periode').value;
-            if (!idPegawai || !idPeriode) {
+            const idPeg = $('email-pilih-pegawai').value;
+            const idPrd = $('email-pilih-periode').value;
+            if (!idPeg || !idPrd) {
                 tampilkanToast('Pilih pegawai dan periode terlebih dahulu.', 'error');
                 return;
             }
             await denganLoading(btn, 'Mengirim PDF...', async () => {
-                const res = await panggil('kirimEmailLaporan', token, idPegawai, idPeriode);
-                tampilkanToast(res.keterangan || 'Email terkirim.', 'sukses');
+                const res = await panggil('kirimEmailLaporan', token, idPeg, idPrd);
                 await muatRiwayatEmail();
+                tampilkanToast(res.keterangan || 'Laporan PDF terkirim.', 'sukses');
             });
         }
+    </script>
+    <!-- ===== AKHIR BLOK: SCRIPT_PENILAIAN_LAPORAN ===== -->
 
+    <!-- ===== BLOK: SCRIPT_PENGGUNA ===== -->
+    <script>
         async function muatDataPengguna() {
+            $('tbody-pengguna').innerHTML = '<tr><td colspan="7" class="tabel-kosong">Memuat data pengguna...</td></tr>';
             dataPengguna = await panggil('ambilPengguna', token);
-            sudahDimuat.pengguna = true;
-            renderTabelPengguna(dataPengguna);
+            renderTabelPengguna();
         }
 
-        function renderTabelPengguna(list) {
-            const tb = $('tbody-pengguna');
-            if (!list.length) {
-                tb.innerHTML = '<tr><td colspan="7" class="tabel-kosong">Belum ada akun pengguna.</td></tr>';
+        function renderTabelPengguna() {
+            const tbody = $('tbody-pengguna');
+            if (!dataPengguna.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="tabel-kosong">Belum ada akun pengguna.</td></tr>';
                 return;
             }
-            tb.innerHTML = list.map(u => {
-                const st = u.Status || 'Aktif';
-                const badgeSt = st === 'Aktif' ? '<span class="badge badge-sukses">Aktif</span>' : '<span class="badge badge-bahaya">Nonaktif</span>';
-                const toggleSt = st === 'Aktif' ? 'Nonaktif' : 'Aktif';
+            tbody.innerHTML = dataPengguna.map(u => {
+                const stBadge = (u.Status || 'Aktif') === 'Aktif' ? 'badge-sukses' : 'badge-bahaya';
+                const statusBaru = (u.Status || 'Aktif') === 'Aktif' ? 'Nonaktif' : 'Aktif';
                 return '<tr>' +
                     '<td data-label="Username" class="mono-angka"><strong>' + esc(u.Username) + '</strong></td>' +
                     '<td data-label="Nama Lengkap">' + esc(u.NamaLengkap) + '</td>' +
                     '<td data-label="Role"><span class="badge badge-netral">' + esc(u.Role) + '</span></td>' +
                     '<td data-label="Bidang Kewenangan">' + esc(u.nama_bidang) + '</td>' +
                     '<td data-label="Relasi Pegawai">' + esc(u.nama_pegawai) + '</td>' +
-                    '<td data-label="Status">' + badgeSt + '</td>' +
+                    '<td data-label="Status"><span class="badge ' + stBadge + '">' + esc(u.Status || 'Aktif') + '</span></td>' +
                     '<td data-label="Aksi" class="td-aksi"><div class="aksi-baris">' +
                     '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormPengguna(\'' + esc(u.ID) + '\')">Ubah</button>' +
-                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaModalResetPassword(\'' + esc(u.ID) + '\', \'' + esc(u.Username) + '\')">Reset Sandi</button>' +
-                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="ubahStatusAkun(\'' + esc(u.ID) + '\', \'' + toggleSt + '\', this)">' + (st === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan') + '</button>' +
+                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaModalResetPw(\'' + esc(u.ID) + '\',\'' + esc(u.Username) + '\')">Reset Sandi</button>' +
+                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="gantiStatusAkun(\'' + esc(u.ID) + '\',\'' + statusBaru + '\', this)">' + statusBaru + '</button>' +
                     '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusAkunPengguna(\'' + esc(u.ID) + '\', this)">Hapus</button>' +
                     '</div></td>' +
                     '</tr>';
             }).join('');
         }
 
-        function bukaFormPengguna(id) {
-            const u = id ? dataPengguna.find(x => String(x.ID) === String(id)) : null;
-            const roleVal = u ? u.Role : 'Admin Bidang';
-            const opsiBidang = (master.bidang || []).map(b =>
+        function bukaFormPengguna(idEdit) {
+            const u = idEdit ? dataPengguna.find(x => String(x.ID) === String(idEdit)) : null;
+            const opsiB = master.bidang.map(b =>
                 '<option value="' + esc(b.ID) + '"' + (u && String(u.id_bidang) === String(b.ID) ? ' selected' : '') + '>' + esc(b.nama_bidang) + '</option>'
             ).join('');
-            const opsiPeg = '<option value="">-- Tidak terhubung pegawai --</option>' + (master.pegawai || []).map(p =>
+            const opsiP = master.pegawai.map(p =>
                 '<option value="' + esc(p.ID) + '"' + (u && String(u.id_pegawai) === String(p.ID) ? ' selected' : '') + '>' + esc(p.nama_pegawai) + '</option>'
             ).join('');
 
-            const body =
+            const sandiHtml = u ? '' :
                 '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Username</label><input type="text" id="f-usr-username" class="input-teks" value="' + esc(u ? u.Username : '') + '"></div>' +
-                '<div class="form-grup"><label class="form-label">Nama Lengkap</label><input type="text" id="f-usr-nama" class="input-teks" value="' + esc(u ? u.NamaLengkap : '') + '"></div>' +
-                '</div>' +
-                (!u
-                  ? '<div class="form-grup"><label class="form-label">Password Awal</label>' +
-                    '<div class="wadah-input-password"><input type="password" id="f-usr-password" class="input-teks" autocomplete="new-password">' +
-                    '<button type="button" class="btn-intip-password" onclick="togglePassword(\'f-usr-password\', this)" aria-label="Lihat password"><svg class="ikon-svg ikon-sm"><use href="#icon-eye"></use></svg></button></div>' +
-                    '<span class="petunjuk-sandi">Minimal 8 karakter, memuat huruf dan angka, serta tidak sama dengan username.</span></div>'
-                  : '') +
-                '<div class="grid-form-2">' +
-                '<div class="form-grup"><label class="form-label">Role</label><select id="f-usr-role" class="select-input" onchange="toggleBidangUserForm()">' +
-                ['Admin Utama', 'Admin Bidang', 'Admin PSDM'].map(r => '<option value="' + r + '"' + (roleVal === r ? ' selected' : '') + '>' + r + '</option>').join('') +
-                '</select></div>' +
-                '<div class="form-grup"><label class="form-label">Status</label><select id="f-usr-status" class="select-input">' +
-                ['Aktif', 'Nonaktif'].map(s => '<option value="' + s + '"' + ((u ? u.Status : 'Aktif') === s ? ' selected' : '') + '>' + s + '</option>').join('') +
-                '</select></div>' +
-                '</div>' +
-                '<div class="form-grup" id="grup-usr-bidang"><label class="form-label">Bidang Kewenangan (Wajib untuk Admin Bidang)</label><select id="f-usr-bidang" class="select-input">' + opsiBidang + '</select></div>' +
-                '<div class="form-grup"><label class="form-label">Relasi Pegawai (Opsional)</label><select id="f-usr-pegawai" class="select-input">' + opsiPeg + '</select></div>';
+                '  <div class="form-grup"><label for="usr-pw" class="form-label">Password Awal</label><input type="password" id="usr-pw" class="input-teks" required minlength="8" maxlength="100"><span class="petunjuk-sandi">Minimal 8 karakter, memuat huruf dan angka.</span></div>' +
+                '  <div class="form-grup"><label for="usr-pw-ulang" class="form-label">Ulangi Password Awal</label><input type="password" id="usr-pw-ulang" class="input-teks" required minlength="8" maxlength="100"></div>' +
+                '</div>';
 
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-usr" class="tombol tombol-utama" onclick="simpanDataPengguna(\'' + esc(id || '') + '\', this)">Simpan</button>';
-            bukaModal(u ? 'Ubah Akun Pengguna' : 'Tambah Akun Pengguna', body, footer, false);
-            toggleBidangUserForm();
+            const bodyHtml =
+                '<form id="form-pengguna" onsubmit="submitPengguna(event)">' +
+                '  <input type="hidden" id="usr-id" value="' + esc(u ? u.ID : '') + '">' +
+                '  <div class="grid-form-2">' +
+                '    <div class="form-grup"><label for="usr-username" class="form-label">Username</label><input type="text" id="usr-username" class="input-teks" required maxlength="50" value="' + esc(u ? u.Username : '') + '"></div>' +
+                '    <div class="form-grup"><label for="usr-nama" class="form-label">Nama Lengkap</label><input type="text" id="usr-nama" class="input-teks" required maxlength="120" value="' + esc(u ? u.NamaLengkap : '') + '"></div>' +
+                '    <div class="form-grup"><label for="usr-role" class="form-label">Role</label><select id="usr-role" class="select-input" required>' +
+                '      <option value="Admin Utama"' + (u && u.Role === 'Admin Utama' ? ' selected' : '') + '>Admin Utama</option>' +
+                '      <option value="Admin Bidang"' + (u && u.Role === 'Admin Bidang' ? ' selected' : '') + '>Admin Bidang</option>' +
+                '      <option value="Admin PSDM"' + (u && u.Role === 'Admin PSDM' ? ' selected' : '') + '>Admin PSDM</option>' +
+                '    </select></div>' +
+                '    <div class="form-grup"><label for="usr-bidang" class="form-label">Bidang Kewenangan (Admin Bidang)</label><select id="usr-bidang" class="select-input"><option value="">Tidak Ada / Semua</option>' + opsiB + '</select></div>' +
+                '    <div class="form-grup"><label for="usr-pegawai" class="form-label">Relasi Pegawai (Opsional)</label><select id="usr-pegawai" class="select-input"><option value="">Tidak Terhubung</option>' + opsiP + '</select></div>' +
+                '    <div class="form-grup"><label for="usr-status" class="form-label">Status Akun</label><select id="usr-status" class="select-input" required>' +
+                '      <option value="Aktif"' + ((!u || u.Status === 'Aktif') ? ' selected' : '') + '>Aktif</option>' +
+                '      <option value="Nonaktif"' + (u && u.Status === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option>' +
+                '    </select></div>' +
+                '  </div>' +
+                sandiHtml +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="submit" id="btn-simpan-pengguna" form="form-pengguna" class="tombol tombol-utama">Simpan Akun</button>';
+            bukaModal(u ? 'Ubah Akun Pengguna' : 'Tambah Akun Pengguna', bodyHtml, footHtml, true);
         }
 
-        function toggleBidangUserForm() {
-            const role = $('f-usr-role').value;
-            $('grup-usr-bidang').classList.toggle('disembunyikan', role !== 'Admin Bidang');
-        }
-
-        async function simpanDataPengguna(id, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                const payload = {
-                    ID: id || '',
-                    Username: $('f-usr-username').value,
-                    NamaLengkap: $('f-usr-nama').value,
-                    Role: $('f-usr-role').value,
-                    Status: $('f-usr-status').value,
-                    id_bidang: $('f-usr-role').value === 'Admin Bidang' ? $('f-usr-bidang').value : '',
-                    id_pegawai: $('f-usr-pegawai').value
-                };
-                if (!id && $('f-usr-password')) payload.Password = $('f-usr-password').value;
+        async function submitPengguna(e) {
+            e.preventDefault();
+            const idEdit = $('usr-id').value;
+            const payload = {
+                ID: idEdit,
+                Username: $('usr-username').value.trim(),
+                NamaLengkap: $('usr-nama').value.trim(),
+                Role: $('usr-role').value,
+                id_bidang: $('usr-bidang').value,
+                id_pegawai: $('usr-pegawai').value,
+                Status: $('usr-status').value
+            };
+            if (!idEdit) {
+                const pw1 = $('usr-pw').value;
+                const pw2 = $('usr-pw-ulang').value;
+                if (pw1 !== pw2) {
+                    tampilkanToast('Konfirmasi password awal tidak sama.', 'error');
+                    return;
+                }
+                payload.Password = pw1;
+            }
+            await denganLoading($('btn-simpan-pengguna'), 'Menyimpan...', async () => {
                 await panggil('simpanPengguna', token, payload);
-                tutupModal();
-                tampilkanToast('Akun pengguna tersimpan.', 'sukses');
                 await muatDataPengguna();
-            });
-        }
-
-        function bukaModalResetPassword(id, username) {
-            const body =
-                '<p class="kartu-sub">Reset password untuk akun <strong>' + esc(username) + '</strong>.</p>' +
-                '<div class="form-grup"><label class="form-label">Password Baru</label>' +
-                '<div class="wadah-input-password"><input type="password" id="f-reset-pw" class="input-teks" autocomplete="new-password">' +
-                '<button type="button" class="btn-intip-password" onclick="togglePassword(\'f-reset-pw\', this)" aria-label="Lihat password"><svg class="ikon-svg ikon-sm"><use href="#icon-eye"></use></svg></button></div>' +
-                '<span class="petunjuk-sandi">Minimal 8 karakter, memuat huruf dan angka.</span></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-konfirm-reset-pw" class="tombol tombol-utama" onclick="konfirmasiResetPassword(\'' + esc(id) + '\', this)">Simpan Password</button>';
-            bukaModal('Reset Password', body, footer, false);
-        }
-
-        async function konfirmasiResetPassword(id, btn) {
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                await panggil('resetPasswordPengguna', token, id, $('f-reset-pw').value);
                 tutupModal();
-                tampilkanToast('Password berhasil direset.', 'sukses');
+                tampilkanToast('Akun pengguna berhasil disimpan.', 'sukses');
             });
         }
 
-        async function ubahStatusAkun(id, statusBaru, btn) {
+        function bukaModalResetPw(id, uname) {
+            const bodyHtml =
+                '<form id="form-reset-pw" onsubmit="submitResetPw(event)">' +
+                '  <input type="hidden" id="rst-id" value="' + esc(id) + '">' +
+                '  <p>Reset password untuk akun <strong>' + esc(uname) + '</strong>.</p>' +
+                '  <div class="form-grup"><label for="rst-pw1" class="form-label">Password Baru</label><input type="password" id="rst-pw1" class="input-teks" required minlength="8" maxlength="100"><span class="petunjuk-sandi">Minimal 8 karakter, memuat huruf dan angka.</span></div>' +
+                '  <div class="form-grup"><label for="rst-pw2" class="form-label">Ulangi Password Baru</label><input type="password" id="rst-pw2" class="input-teks" required minlength="8" maxlength="100"></div>' +
+                '</form>';
+            const footHtml =
+                '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
+                '<button type="submit" id="btn-simpan-reset" form="form-reset-pw" class="tombol tombol-utama">Reset Password</button>';
+            bukaModal('Reset Password Pengguna', bodyHtml, footHtml, false);
+        }
+
+        async function submitResetPw(e) {
+            e.preventDefault();
+            const id = $('rst-id').value;
+            const p1 = $('rst-pw1').value;
+            const p2 = $('rst-pw2').value;
+            if (p1 !== p2) {
+                tampilkanToast('Password baru dan konfirmasi tidak sama.', 'error');
+                return;
+            }
+            await denganLoading($('btn-simpan-reset'), 'Menyimpan...', async () => {
+                await panggil('resetPasswordPengguna', token, id, p1);
+                tutupModal();
+                tampilkanToast('Password akun berhasil direset.', 'sukses');
+            });
+        }
+
+        async function gantiStatusAkun(id, statusBaru, btn) {
             await denganLoading(btn, 'Memproses...', async () => {
                 await panggil('ubahStatusPengguna', token, id, statusBaru);
-                tampilkanToast('Status akun diperbarui.', 'sukses');
                 await muatDataPengguna();
+                tampilkanToast('Status akun diperbarui menjadi ' + statusBaru + '.', 'sukses');
             });
         }
 
         async function hapusAkunPengguna(id, btn) {
-            if (!confirm('Hapus akun pengguna ini?')) return;
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusPengguna', token, id);
-                tampilkanToast('Akun dihapus.', 'sukses');
                 await muatDataPengguna();
+                tampilkanToast('Akun pengguna dihapus.', 'sukses');
             });
         }
-
-        function bukaModalGantiPassword() {
-            const body =
-                '<div class="form-grup"><label class="form-label">Password Lama</label>' +
-                '<div class="wadah-input-password"><input type="password" id="f-ganti-lama" class="input-teks" autocomplete="current-password">' +
-                '<button type="button" class="btn-intip-password" onclick="togglePassword(\'f-ganti-lama\', this)" aria-label="Lihat password"><svg class="ikon-svg ikon-sm"><use href="#icon-eye"></use></svg></button></div></div>' +
-                '<div class="form-grup"><label class="form-label">Password Baru</label>' +
-                '<div class="wadah-input-password"><input type="password" id="f-ganti-baru" class="input-teks" autocomplete="new-password">' +
-                '<button type="button" class="btn-intip-password" onclick="togglePassword(\'f-ganti-baru\', this)" aria-label="Lihat password"><svg class="ikon-svg ikon-sm"><use href="#icon-eye"></use></svg></button></div>' +
-                '<span class="petunjuk-sandi">Minimal 8 karakter, memuat huruf dan angka, berbeda dari password lama.</span></div>' +
-                '<div class="form-grup"><label class="form-label">Konfirmasi Password Baru</label>' +
-                '<div class="wadah-input-password"><input type="password" id="f-ganti-konfirm" class="input-teks" autocomplete="new-password">' +
-                '<button type="button" class="btn-intip-password" onclick="togglePassword(\'f-ganti-konfirm\', this)" aria-label="Lihat password"><svg class="ikon-svg ikon-sm"><use href="#icon-eye"></use></svg></button></div></div>';
-            const footer = '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="button" id="btn-simpan-ganti-pw" class="tombol tombol-utama" onclick="simpanGantiPasswordSaya(this)">Simpan Password</button>';
-            bukaModal('Ganti Password Saya', body, footer, false);
-        }
-
-        async function simpanGantiPasswordSaya(btn) {
-            const lama = $('f-ganti-lama').value;
-            const baru = $('f-ganti-baru').value;
-            const konfirm = $('f-ganti-konfirm').value;
-            if (baru !== konfirm) {
-                tampilkanToast('Konfirmasi password baru tidak cocok.', 'error');
-                return;
-            }
-            await denganLoading(btn, 'Menyimpan...', async () => {
-                await panggil('gantiPasswordSaya', token, lama, baru);
-                tutupModal();
-                tampilkanToast('Password berhasil diganti.', 'sukses');
-            });
-        }
-        /* ===== AKHIR BLOK: SCRIPT_LAPORAN_USER ===== */
     </script>
+    <!-- ===== AKHIR BLOK: SCRIPT_PENGGUNA ===== -->
 </body>
 
 </html>
