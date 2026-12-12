@@ -1243,28 +1243,18 @@
             <path d="M6 10v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"></path>
             <path d="M12 12v2"></path>
         </symbol>
-        <symbol id="icon-clipboard-list" viewBox="0 0 24 24">
-            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
-            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
-            <path d="M9 12h6M9 16h6"></path>
-        </symbol>
         <symbol id="icon-calendar" viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="18" rx="2"></rect>
             <path d="M16 2v4M8 2v4M3 10h18"></path>
         </symbol>
-        <symbol id="icon-briefcase" viewBox="0 0 24 24">
-            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
-            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-            <path d="M2 13h20"></path>
+        <symbol id="icon-assignment" viewBox="0 0 24 24">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 12h6M9 16h4"></path>
         </symbol>
-        <symbol id="icon-edit-check" viewBox="0 0 24 24">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-            <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-        </symbol>
-        <symbol id="icon-history" viewBox="0 0 24 24">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-            <path d="M3 3v5h5"></path>
-            <path d="M12 7v5l3.5 2"></path>
+        <symbol id="icon-rekap" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6M8 13h8M8 17h5"></path>
         </symbol>
         <symbol id="icon-star" viewBox="0 0 24 24">
             <polygon
@@ -1274,12 +1264,6 @@
         <symbol id="icon-report" viewBox="0 0 24 24">
             <path d="M3 3v18h18"></path>
             <path d="M7 16l4-4 3 3 5-6"></path>
-        </symbol>
-        <symbol id="icon-user-cog" viewBox="0 0 24 24">
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M3 21v-2a4 4 0 0 1 4-4h4"></path>
-            <circle cx="17.5" cy="17.5" r="2.5"></circle>
-            <path d="M17.5 13.5v1.5M17.5 20v1.5M14 17.5h1.5M19.5 17.5H21"></path>
         </symbol>
         <symbol id="icon-key" viewBox="0 0 24 24">
             <circle cx="7.5" cy="15.5" r="4.5"></circle>
@@ -1341,7 +1325,7 @@
                 <ul class="daftar-keunggulan">
                     <li class="item-keunggulan">
                         <span class="ikon-keunggulan"><svg class="ikon-svg ikon-sm">
-                                <use href="#icon-users"></use>
+                                <use href="#icon-assignment"></use>
                             </svg></span>
                         <div>
                             <span class="judul-keunggulan">Rekapitulasi Lintas Bidang Terstruktur</span>
@@ -1461,7 +1445,7 @@
                     <button type="button" class="nav-item" data-menu="kegiatan" id="nav-kegiatan"
                         onclick="bukaMenu('kegiatan')">
                         <svg class="ikon-svg">
-                            <use href="#icon-clipboard-list"></use>
+                            <use href="#icon-assignment"></use>
                         </svg>
                         <span>Master Kegiatan</span>
                     </button>
@@ -1475,21 +1459,21 @@
                     <button type="button" class="nav-item" data-menu="penugasan" id="nav-penugasan"
                         onclick="bukaMenu('penugasan')">
                         <svg class="ikon-svg">
-                            <use href="#icon-briefcase"></use>
+                            <use href="#icon-assignment"></use>
                         </svg>
                         <span>Penugasan Pegawai</span>
                     </button>
                     <button type="button" class="nav-item" data-menu="input-kehadiran" id="nav-input-kehadiran"
                         onclick="bukaMenu('input-kehadiran')">
                         <svg class="ikon-svg">
-                            <use href="#icon-edit-check"></use>
+                            <use href="#icon-rekap"></use>
                         </svg>
                         <span>Input Kehadiran</span>
                     </button>
                     <button type="button" class="nav-item" data-menu="riwayat-rekap" id="nav-riwayat-rekap"
                         onclick="bukaMenu('riwayat-rekap')">
                         <svg class="ikon-svg">
-                            <use href="#icon-history"></use>
+                            <use href="#icon-rekap"></use>
                         </svg>
                         <span>Riwayat Rekapitulasi</span>
                     </button>
@@ -1510,7 +1494,7 @@
                     <button type="button" class="nav-item" data-menu="pengguna" id="nav-pengguna"
                         onclick="bukaMenu('pengguna')">
                         <svg class="ikon-svg">
-                            <use href="#icon-user-cog"></use>
+                            <use href="#icon-users"></use>
                         </svg>
                         <span>Manajemen User</span>
                     </button>
@@ -1879,7 +1863,7 @@
                             <tbody id="tbody-penugasan"></tbody>
                         </table>
                     </div>
-                    <div id="lazy-penugasan" class="lazy-bar disembunyikan" data-kosongkan></div>
+                    <div id="paginasi-penugasan" class="paginasi-bar disembunyikan" data-kosongkan></div>
                 </div>
             </section>
 
@@ -1912,8 +1896,6 @@
                     <div class="toolbar">
                         <button type="button" id="btn-muat-form-rekap" class="tombol tombol-sekunder"
                             onclick="muatDaftarInputRekap(this)">Muat Daftar Pegawai</button>
-                        <input type="search" id="cari-input-rekap" class="input-teks input-pendek"
-                            placeholder="Cari nama pegawai..." oninput="renderTabelInputRekap()">
                         <div class="kelompok-filter" style="flex:0 1 auto;">
                             <input type="number" id="massal-wajib" class="input-teks" style="width:120px;" min="0"
                                 max="366" placeholder="Wajib hadir">
@@ -2004,7 +1986,7 @@
                 </div>
             </section>
 
-            <!-- MENU 9: PENILAIAN KINERJA -->
+            <!-- MENU 8: PENILAIAN KINERJA -->
             <section id="menu-penilaian" class="bagian-menu disembunyikan">
                 <div class="header-halaman">
                     <div>
@@ -2052,7 +2034,7 @@
                 </div>
             </section>
 
-            <!-- MENU 10: LAPORAN & EMAIL -->
+            <!-- MENU 9: LAPORAN & EMAIL -->
             <section id="menu-laporan" class="bagian-menu disembunyikan">
                 <div class="header-halaman">
                     <div>
@@ -2197,7 +2179,7 @@
                 </div>
             </section>
 
-            <!-- MENU 11: MANAJEMEN USER -->
+            <!-- MENU 10: MANAJEMEN USER -->
             <section id="menu-pengguna" class="bagian-menu disembunyikan">
                 <div class="header-halaman">
                     <div>
@@ -2248,13 +2230,13 @@
         </button>
         <button type="button" class="tab-item-hp" data-hp-menu="penugasan" onclick="bukaMenu('penugasan')">
             <svg class="ikon-svg ikon-sm">
-                <use href="#icon-briefcase"></use>
+                <use href="#icon-assignment"></use>
             </svg>
             <span>Penugasan</span>
         </button>
         <button type="button" id="hp-tab-rekap" class="tab-item-hp" data-hp-menu="input-kehadiran" onclick="bukaMenu('input-kehadiran')">
             <svg class="ikon-svg ikon-sm">
-                <use href="#icon-edit-check"></use>
+                <use href="#icon-rekap"></use>
             </svg>
             <span>Input</span>
         </button>
@@ -2310,9 +2292,8 @@
         let dataBidang = [];
         let dataKegiatan = [];
         let dataPeriode = [];
-        const PER_HALAMAN_PENUGASAN = 20;
+        const PER_HALAMAN_PENUGASAN = 10;
         let dataPenugasan = [];
-        let itemsPenugasanLazy = [];
         let halamanPenugasan = 1;
         let totalPenugasan = 0;
         let totalHalamanPenugasan = 1;
@@ -2618,8 +2599,7 @@
             if (!tokenSesi || !sesiUser) return null;
             const opsi = {
                 id_periode: $('rekap-pilih-periode') ? $('rekap-pilih-periode').value : ($('penilaian-pilih-periode') ? $('penilaian-pilih-periode').value : ''),
-                id_kegiatan: $('rekap-pilih-kegiatan') ? $('rekap-pilih-kegiatan').value : '',
-                perHalamanPenugasan: PER_HALAMAN_PENUGASAN
+                id_kegiatan: $('rekap-pilih-kegiatan') ? $('rekap-pilih-kegiatan').value : ''
             };
 
             const proses = panggilGas('muatDataSemuaMenu', [tokenSesi, opsi])
@@ -2653,7 +2633,7 @@
                             sudahDimuat.periode = true;
                         }
                         if (d.penugasan && !sudahDimuat.penugasan) {
-                            terapkanHasilPenugasan(d.penugasan, '||||', true);
+                            terapkanHasilPenugasan(d.penugasan, '||||');
                             sudahDimuat.penugasan = true;
                         }
                         if (d.formRekap && !sudahDimuat['input-kehadiran']) {
@@ -2725,7 +2705,6 @@
             dataKegiatan = [];
             dataPeriode = [];
             dataPenugasan = [];
-            itemsPenugasanLazy = [];
             halamanPenugasan = 1;
             totalPenugasan = 0;
             totalHalamanPenugasan = 1;
@@ -3500,518 +3479,470 @@
     </script>
     <!-- ===== AKHIR BLOK: SCRIPT_MASTER ===== -->
 
- <!-- ===== BLOK: SCRIPT_PENUGASAN_REKAP ===== -->
+    <!-- ===== BLOK: SCRIPT_PENUGASAN_REKAP ===== -->
     <script>
-        let janjiPrefetchPenugasan = {};
-
-        function kunciFilterPenugasan() {
-            const fBidang = $('filter-bidang-penugasan') ? $('filter-bidang-penugasan').value : '';
-            const fKeg = $('filter-kegiatan-penugasan') ? $('filter-kegiatan-penugasan').value : '';
-            const fCari = $('cari-penugasan') ? $('cari-penugasan').value.trim() : '';
-            return [fBidang, fKeg, fCari].join('||');
+        function cariPenugasanDebounced() {
+            if (timerCariPenugasan) clearTimeout(timerCariPenugasan);
+            timerCariPenugasan = setTimeout(() => {
+                muatDataPenugasan(1, true);
+            }, 350);
         }
 
-        function ambilOpsiFilterPenugasan(halaman, perHalaman) {
-            return {
-                halaman: halaman || 1,
-                perHalaman: perHalaman || PER_HALAMAN_PENUGASAN,
-                id_bidang: $('filter-bidang-penugasan') ? $('filter-bidang-penugasan').value : '',
-                id_kegiatan: $('filter-kegiatan-penugasan') ? $('filter-kegiatan-penugasan').value : '',
-                cari: $('cari-penugasan') ? $('cari-penugasan').value.trim() : ''
-            };
-        }
-
-        function simpanKeCachePenugasan(kunci, res) {
-            if (!res || !Array.isArray(res.daftar)) return;
-            if (!cacheHalamanPenugasan[kunci]) cacheHalamanPenugasan[kunci] = {};
-            const hal = Number(res.halaman) || 1;
-            cacheHalamanPenugasan[kunci][hal] = {
-                daftar: res.daftar.slice(),
-                totalData: Number(res.totalData) || 0,
-                totalHalaman: Number(res.totalHalaman) || 1
-            };
-        }
-
-        function prefetchHalamanPenugasanBerikutnya(kunci, halamanBerikutnya, totalHal) {
-            if (!token || !sesiUser) return;
-            const targetHal = Number(halamanBerikutnya) || 1;
-            const maksHal = Number(totalHal) || 1;
-            if (targetHal < 2 || targetHal > maksHal) return;
-            if (cacheHalamanPenugasan[kunci] && cacheHalamanPenugasan[kunci][targetHal]) return;
-            if (janjiPrefetchPenugasan[kunci + '::' + targetHal]) return;
-
-            const kunciReq = kunci + '::' + targetHal;
-            const opts = ambilOpsiFilterPenugasan(targetHal, PER_HALAMAN_PENUGASAN);
-            const janji = panggilGas('ambilPenugasan', [token, opts])
-                .then(res => {
-                    if (res && res.ok && res.data && kunciFilterPenugasan() === kunci) {
-                        simpanKeCachePenugasan(kunci, res.data);
-                    }
-                })
-                .catch(() => {})
-                .finally(() => {
-                    delete janjiPrefetchPenugasan[kunciReq];
-                });
-
-            janjiPrefetchPenugasan[kunciReq] = janji;
-        }
-
-        function gabungkanItemPenugasan(sampaiHalaman, kunci) {
-            const cacheKunci = cacheHalamanPenugasan[kunci] || {};
-            const gabungan = [];
-            const lihatId = {};
-            const maksHal = Math.max(1, Number(sampaiHalaman) || 1);
-
-            for (let h = 1; h <= maksHal; h++) {
-                const halObj = cacheKunci[h];
-                if (!halObj || !Array.isArray(halObj.daftar)) continue;
-                halObj.daftar.forEach(item => {
-                    const idUnik = String(item.ID || '');
-                    if (idUnik) {
-                        if (lihatId[idUnik]) return;
-                        lihatId[idUnik] = true;
-                    }
-                    gabungan.push(item);
-                });
+        function terapkanHasilPenugasan(res, kunciFilter) {
+            if (cacheHalamanPenugasan.kunci !== kunciFilter) {
+                cacheHalamanPenugasan = { kunci: kunciFilter, halaman: {} };
             }
-            return gabungan;
-        }
-
-        function terapkanHasilPenugasan(res, kunci, modeAppend) {
-            const daftarBaru = (res && Array.isArray(res.daftar)) ? res.daftar : [];
-            const hal = Number(res && res.halaman) || 1;
-            const totalData = Number(res && res.totalData) || daftarBaru.length;
-            const totalHal = Number(res && res.totalHalaman) || 1;
-
-            simpanKeCachePenugasan(kunci, {
-                daftar: daftarBaru,
-                halaman: hal,
-                totalData: totalData,
-                totalHalaman: totalHal
-            });
-
-            halamanPenugasan = hal;
-            totalPenugasan = totalData;
-            totalHalamanPenugasan = totalHal;
-
-            if (modeAppend) {
-                itemsPenugasanLazy = gabungkanItemPenugasan(hal, kunci);
-            } else {
-                itemsPenugasanLazy = daftarBaru.slice();
-            }
-
-            dataPenugasan = itemsPenugasanLazy.slice();
+            const hasil = {
+                items: Array.isArray(res && res.items) ? res.items : [],
+                halaman: Number((res && res.halaman) || 1),
+                total: Number((res && res.total) || 0),
+                totalHalaman: Number((res && res.totalHalaman) || 1)
+            };
+            cacheHalamanPenugasan.halaman[hasil.halaman] = hasil;
+            dataPenugasan = hasil.items;
+            halamanPenugasan = hasil.halaman;
+            totalPenugasan = hasil.total;
+            totalHalamanPenugasan = hasil.totalHalaman;
             renderTabelPenugasan();
-            prefetchHalamanPenugasanBerikutnya(kunci, hal + 1, totalHal);
         }
 
-        async function muatDataPenugasan(halaman, paksaMuatUlang) {
-            const kunci = kunciFilterPenugasan();
-            const hal = Number(halaman) || 1;
+        async function muatDataPenugasan(halaman, paksaMuat) {
+            const targetHal = Math.max(1, Number(halaman || 1));
+            const thn = $('filter-tahun-penugasan') ? $('filter-tahun-penugasan').value.trim() : '';
+            const bdg = $('filter-bidang-penugasan') ? $('filter-bidang-penugasan').value : '';
+            const kgt = $('filter-kegiatan-penugasan') ? $('filter-kegiatan-penugasan').value : '';
+            const st = $('filter-status-penugasan') ? $('filter-status-penugasan').value : '';
+            const cari = $('cari-penugasan') ? $('cari-penugasan').value.trim() : '';
+            const kunciFilter = [thn, bdg, kgt, st, cari.toLowerCase()].join('|');
 
-            if (!paksaMuatUlang && cacheHalamanPenugasan[kunci] && cacheHalamanPenugasan[kunci][hal]) {
-                const cached = cacheHalamanPenugasan[kunci][hal];
-                terapkanHasilPenugasan({
-                    daftar: cached.daftar,
-                    halaman: hal,
-                    totalData: cached.totalData,
-                    totalHalaman: cached.totalHalaman
-                }, kunci, false);
+            if (paksaMuat || cacheHalamanPenugasan.kunci !== kunciFilter) {
+                cacheHalamanPenugasan = { kunci: kunciFilter, halaman: {} };
+            }
+
+            if (!paksaMuat && cacheHalamanPenugasan.halaman[targetHal]) {
+                const cached = cacheHalamanPenugasan.halaman[targetHal];
+                dataPenugasan = cached.items;
+                halamanPenugasan = cached.halaman;
+                totalPenugasan = cached.total;
+                totalHalamanPenugasan = cached.totalHalaman;
+                renderTabelPenugasan();
                 return;
             }
 
-            const idReq = ++reqIdPenugasan;
-            if ($('tbody-penugasan')) {
-                $('tbody-penugasan').innerHTML = '<tr><td colspan="9" class="tabel-kosong">Memuat data penugasan...</td></tr>';
+            const reqId = ++reqIdPenugasan;
+            const tbody = $('tbody-penugasan');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Memuat data penugasan halaman ' + targetHal + '...</td></tr>';
             }
 
-            try {
-                const res = await panggil('ambilPenugasan', token, ambilOpsiFilterPenugasan(hal, PER_HALAMAN_PENUGASAN));
-                if (idReq !== reqIdPenugasan) return;
-                terapkanHasilPenugasan(res, kunci, false);
-            } catch (e) {
-                if (idReq !== reqIdPenugasan) return;
-                itemsPenugasanLazy = [];
-                dataPenugasan = [];
-                halamanPenugasan = 1;
-                totalPenugasan = 0;
-                totalHalamanPenugasan = 1;
-                if ($('tbody-penugasan')) {
-                    $('tbody-penugasan').innerHTML = '<tr><td colspan="9" class="tabel-kosong">Gagal memuat data penugasan.</td></tr>';
-                }
-                renderInfoPaginasiPenugasan();
-            }
-        }
+            const filter = {
+                tahun: thn,
+                id_bidang: bdg,
+                id_kegiatan: kgt,
+                status: st,
+                cari: cari,
+                halaman: targetHal,
+                perHalaman: PER_HALAMAN_PENUGASAN
+            };
+            const res = await panggil('ambilPenugasan', token, filter);
+            if (reqId !== reqIdPenugasan) return;
 
-        async function tambahMuatPenugasan(jumlahHalaman) {
-            if (halamanPenugasan >= totalHalamanPenugasan) return;
-            const kunci = kunciFilterPenugasan();
-            const tambahan = Math.max(1, Number(jumlahHalaman) || 1);
-            const targetHal = Math.min(totalHalamanPenugasan, halamanPenugasan + tambahan);
-            const idReq = ++reqIdPenugasan;
-
-            const adaCacheTarget = !!(cacheHalamanPenugasan[kunci] && cacheHalamanPenugasan[kunci][targetHal]);
-            if (!adaCacheTarget && $('tbody-penugasan')) {
-                const barisLama = $('tbody-penugasan').querySelectorAll('tr[data-baris-penugasan="1"]');
-                if (barisLama.length > 0 && !$('tr-memuat-penugasan')) {
-                    const trLoading = document.createElement('tr');
-                    trLoading.id = 'tr-memuat-penugasan';
-                    trLoading.innerHTML = '<td colspan="9" class="tabel-kosong">Memuat data penugasan berikutnya...</td>';
-                    $('tbody-penugasan').appendChild(trLoading);
-                }
-            }
-
-            try {
-                let daftarTerakhir = [];
-                for (let h = halamanPenugasan + 1; h <= targetHal; h++) {
-                    if (idReq !== reqIdPenugasan) return;
-                    let resHal = null;
-
-                    if (cacheHalamanPenugasan[kunci] && cacheHalamanPenugasan[kunci][h]) {
-                        resHal = cacheHalamanPenugasan[kunci][h];
-                    } else if (janjiPrefetchPenugasan[kunci + '::' + h]) {
-                        await janjiPrefetchPenugasan[kunci + '::' + h];
-                        if (cacheHalamanPenugasan[kunci] && cacheHalamanPenugasan[kunci][h]) {
-                            resHal = cacheHalamanPenugasan[kunci][h];
-                        }
-                    }
-
-                    if (!resHal) {
-                        resHal = await panggil('ambilPenugasan', token, ambilOpsiFilterPenugasan(h, PER_HALAMAN_PENUGASAN));
-                        if (idReq !== reqIdPenugasan) return;
-                        simpanKeCachePenugasan(kunci, {
-                            daftar: resHal.daftar || [],
-                            halaman: h,
-                            totalData: resHal.totalData || totalPenugasan,
-                            totalHalaman: resHal.totalHalaman || totalHalamanPenugasan
-                        });
-                    }
-
-                    daftarTerakhir = Array.isArray(resHal.daftar) ? resHal.daftar : [];
-                    totalPenugasan = Number(resHal.totalData) || totalPenugasan;
-                    totalHalamanPenugasan = Number(resHal.totalHalaman) || totalHalamanPenugasan;
-                }
-
-                if (idReq !== reqIdPenugasan) return;
-                terapkanHasilPenugasan({
-                    daftar: daftarTerakhir,
-                    halaman: targetHal,
-                    totalData: totalPenugasan,
-                    totalHalaman: totalHalamanPenugasan
-                }, kunci, true);
-            } catch (e) {
-                const trLoading = $('tr-memuat-penugasan');
-                if (trLoading && trLoading.parentNode) trLoading.parentNode.removeChild(trLoading);
-            }
-        }
-
-        function renderInfoPaginasiPenugasan() {
-            const infoEl = $('info-paginasi-penugasan');
-            const btnEl = $('btn-muat-lagi-penugasan');
-            if (!infoEl || !btnEl) return;
-
-            const tampil = itemsPenugasanLazy.length;
-            const total = totalPenugasan;
-            if (total === 0) {
-                infoEl.textContent = 'Menampilkan 0 dari 0 data penugasan';
-            } else {
-                infoEl.textContent = 'Menampilkan ' + tampil + ' dari ' + total + ' data penugasan (halaman ' + halamanPenugasan + ' / ' + totalHalamanPenugasan + ')';
-            }
-
-            const masihAda = halamanPenugasan < totalHalamanPenugasan && tampil < total;
-            btnEl.classList.toggle('disembunyikan', !masihAda);
-            btnEl.disabled = !masihAda;
-            if (masihAda) {
-                const sisa = total - tampil;
-                const jumlahBerikutnya = Math.min(PER_HALAMAN_PENUGASAN, sisa);
-                btnEl.textContent = 'Muat ' + jumlahBerikutnya + ' lagi';
-            }
-        }
-
-        function filterTabelPenugasan() {
-            cacheHalamanPenugasan = {};
-            janjiPrefetchPenugasan = {};
-            halamanPenugasan = 1;
-            muatDataPenugasan(1, true);
+            terapkanHasilPenugasan(res, kunciFilter);
         }
 
         function renderTabelPenugasan() {
+            if ($('info-jumlah-penugasan')) {
+                $('info-jumlah-penugasan').textContent = totalPenugasan + ' data';
+            }
             const tbody = $('tbody-penugasan');
-            if (!tbody) return;
-            const bisaKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-
-            if (!itemsPenugasanLazy.length) {
-                tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Tidak ada data penugasan yang cocok.</td></tr>';
-                renderInfoPaginasiPenugasan();
+            if (!dataPenugasan.length) {
+                tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Belum ada data penugasan.</td></tr>';
+                renderPaginasi('paginasi-penugasan', halamanPenugasan, totalHalamanPenugasan, totalPenugasan, PER_HALAMAN_PENUGASAN, 0, 'muatDataPenugasan');
                 return;
             }
 
-            tbody.innerHTML = itemsPenugasanLazy.map((item, idx) => {
-                const statusBadge = item.status_aktif === 'Aktif'
-                    ? '<span class="badge badge-aktif">Aktif</span>'
-                    : '<span class="badge badge-nonaktif">Nonaktif</span>';
-                const aksiHtml = bisaKelola
-                    ? '<div class="aksi-grup">' +
-                        '<button type="button" class="tombol tombol-kecil tombol-sekunder" onclick="bukaFormPenugasan(\'' + esc(item.ID) + '\')">Edit</button>' +
-                        '<button type="button" class="tombol tombol-kecil tombol-bahaya" onclick="hapusPenugasan(\'' + esc(item.ID) + '\')">Hapus</button>' +
-                      '</div>'
-                    : '<span class="teks-muted">-</span>';
+            const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
+            tbody.innerHTML = dataPenugasan.map(pn => {
+                const badgeSt = pn.status === 'Aktif' ? 'badge-sukses' : 'badge-bahaya';
+                const lintasTag = pn.lintas_bidang ? ' <span class="badge badge-peringatan">Lintas Bidang</span>' : '';
+                const aksiHtml = bolehKelola
+                    ? '<div class="aksi-baris">' +
+                    (pn.status === 'Aktif'
+                        ? '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="batalkanPenugasanItem(\'' + esc(pn.ID) + '\', this)">Batalkan</button>'
+                        : '') +
+                    '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusPenugasanItem(\'' + esc(pn.ID) + '\', this)">Hapus</button>' +
+                    '</div>'
+                    : '<span class="label-kecil">Baca saja</span>';
 
-                return '<tr data-baris-penugasan="1">' +
-                    '<td>' + (idx + 1) + '</td>' +
-                    '<td>' + esc(item.nama_pegawai) + '</td>' +
-                    '<td>' + esc(item.nip) + '</td>' +
-                    '<td>' + esc(item.nama_bidang) + '</td>' +
-                    '<td>' + esc(item.nama_kegiatan) + '</td>' +
-                    '<td>' + esc(item.peran_dalam_kegiatan) + '</td>' +
-                    '<td>' + formatTanggalIndo(item.tanggal_mulai_tugas) + ' s/d ' + formatTanggalIndo(item.tanggal_selesai_tugas) + '</td>' +
-                    '<td>' + statusBadge + '</td>' +
-                    '<td>' + aksiHtml + '</td>' +
-                '</tr>';
+                return '<tr>' +
+                    '<td data-label="Tahun" class="mono-angka">' + esc(pn.tahun_penugasan) + '</td>' +
+                    '<td data-label="Pegawai"><strong>' + esc(pn.nama_pegawai) + '</strong></td>' +
+                    '<td data-label="Bidang Induk">' + esc(pn.nama_bidang_induk) + '</td>' +
+                    '<td data-label="Kegiatan">' + esc(pn.nama_kegiatan) + lintasTag + '</td>' +
+                    '<td data-label="Bidang Penyelenggara">' + esc(pn.nama_bidang_penugasan) + '</td>' +
+                    '<td data-label="Mulai" class="mono-angka">' + esc(formatTanggalIndo(pn.tanggal_mulai)) + '</td>' +
+                    '<td data-label="Selesai" class="mono-angka">' + esc(formatTanggalIndo(pn.tanggal_selesai)) + '</td>' +
+                    '<td data-label="Status"><span class="badge ' + badgeSt + '">' + esc(pn.status) + '</span></td>' +
+                    '<td data-label="Aksi" class="td-aksi">' + aksiHtml + '</td>' +
+                    '</tr>';
             }).join('');
-
-            renderInfoPaginasiPenugasan();
+            renderPaginasi('paginasi-penugasan', halamanPenugasan, totalHalamanPenugasan, totalPenugasan, PER_HALAMAN_PENUGASAN, dataPenugasan.length, 'muatDataPenugasan');
         }
 
-        function bukaFormPenugasan(idEdit) {
-            const item = idEdit ? itemsPenugasanLazy.find(x => x.ID === idEdit) : null;
-            const opsiPegawai = master.pegawai.map(p =>
-                '<option value="' + esc(p.ID) + '"' + (item && item.id_pegawai === p.ID ? ' selected' : '') + '>' +
-                esc(p.nama_pegawai) + ' (' + esc(p.nip) + ')</option>'
+        function bukaFormPenugasan() {
+            const thnDef = periodeAktifServer ? periodeAktifServer.tahun : (hariIniServer ? hariIniServer.slice(0, 4) : '2026');
+            const tglDef = hariIniServer || '';
+            const opsiKgt = master.kegiatan.map(k =>
+                '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan) + ' (' + esc(k.nama_bidang) + ')</option>'
             ).join('');
-            const opsiKegiatan = master.kegiatan.map(k =>
-                '<option value="' + esc(k.ID) + '"' + (item && item.id_kegiatan === k.ID ? ' selected' : '') + '>' +
-                esc(k.nama_kegiatan) + ' (' + esc(k.nama_bidang) + ')</option>'
+            const daftarChk = master.pegawai.map(p =>
+                '<label style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--border-soft);cursor:pointer;">' +
+                '  <input type="checkbox" class="chk-pegawai-tugas" value="' + esc(p.ID) + '">' +
+                '  <span><strong>' + esc(p.nama_pegawai) + '</strong> <span class="label-kecil">(' + esc(p.nama_bidang_induk) + ')</span></span>' +
+                '</label>'
             ).join('');
-            const peranDefault = item ? item.peran_dalam_kegiatan : 'Anggota';
-            const tglMulai = item ? item.tanggal_mulai_tugas : hariIniServer;
-            const tglSelesai = item ? item.tanggal_selesai_tugas : hariIniServer;
-            const statusDefault = item ? item.status_aktif : 'Aktif';
 
             const bodyHtml =
-                '<form id="form-penugasan" onsubmit="simpanPenugasan(event, \'' + esc(idEdit || '') + '\')">' +
-                '  <div class="form-grup">' +
-                '    <label for="pen-pegawai" class="form-label">Pegawai</label>' +
-                '    <select id="pen-pegawai" class="pilih-select" required>' +
-                '      <option value="">-- Pilih Pegawai --</option>' + opsiPegawai +
-                '    </select>' +
+                '<form id="form-penugasan" onsubmit="submitPenugasan(event)">' +
+                '  <div class="grid-form-2">' +
+                '    <div class="form-grup"><label for="png-tahun" class="form-label">Tahun Penugasan</label><input type="number" id="png-tahun" class="input-teks" required min="2020" max="2100" value="' + esc(thnDef) + '"></div>' +
+                '    <div class="form-grup"><label for="png-kegiatan" class="form-label">Kegiatan</label><select id="png-kegiatan" class="select-input" required><option value="">Pilih Kegiatan</option>' + opsiKgt + '</select></div>' +
+                '    <div class="form-grup"><label for="png-mulai" class="form-label">Tanggal Mulai</label><input type="date" id="png-mulai" class="input-teks" required value="' + esc(tglDef) + '"></div>' +
+                '    <div class="form-grup"><label for="png-selesai" class="form-label">Tanggal Selesai (Opsional)</label><input type="date" id="png-selesai" class="input-teks"></div>' +
                 '  </div>' +
                 '  <div class="form-grup">' +
-                '    <label for="pen-kegiatan" class="form-label">Kegiatan</label>' +
-                '    <select id="pen-kegiatan" class="pilih-select" required>' +
-                '      <option value="">-- Pilih Kegiatan --</option>' + opsiKegiatan +
-                '    </select>' +
-                '  </div>' +
-                '  <div class="form-grup">' +
-                '    <label for="pen-peran" class="form-label">Peran dalam Kegiatan</label>' +
-                '    <input type="text" id="pen-peran" class="input-teks" value="' + esc(peranDefault) + '" required placeholder="Contoh: Ketua Tim / Koordinator / Anggota">' +
-                '  </div>' +
-                '  <div class="form-baris-2">' +
-                '    <div class="form-grup">' +
-                '      <label for="pen-mulai" class="form-label">Tanggal Mulai Tugas</label>' +
-                '      <input type="date" id="pen-mulai" class="input-teks" value="' + esc(tglMulai) + '" required>' +
-                '    </div>' +
-                '    <div class="form-grup">' +
-                '      <label for="pen-selesai" class="form-label">Tanggal Selesai Tugas</label>' +
-                '      <input type="date" id="pen-selesai" class="input-teks" value="' + esc(tglSelesai) + '" required>' +
-                '    </div>' +
-                '  </div>' +
-                '  <div class="form-grup">' +
-                '    <label for="pen-status" class="form-label">Status Penugasan</label>' +
-                '    <select id="pen-status" class="pilih-select">' +
-                '      <option value="Aktif"' + (statusDefault === 'Aktif' ? ' selected' : '') + '>Aktif</option>' +
-                '      <option value="Nonaktif"' + (statusDefault === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option>' +
-                '    </select>' +
+                '    <label class="form-label">Pilih Pegawai (Dapat Memilih Lebih dari Satu)</label>' +
+                '    <input type="search" id="cari-chk-pegawai" class="input-teks" style="margin-bottom:8px;" placeholder="Cari nama pegawai..." oninput="filterChecklistPegawai()">' +
+                '    <div id="wadah-chk-pegawai" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;">' + (daftarChk || '<span class="label-kecil">Belum ada pegawai.</span>') + '</div>' +
                 '  </div>' +
                 '</form>';
             const footHtml =
                 '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
-                '<button type="submit" id="btn-simpan-penugasan" form="form-penugasan" class="tombol tombol-utama">Simpan</button>';
-            bukaModal(idEdit ? 'Edit Penugasan Pegawai' : 'Tambah Penugasan Pegawai', bodyHtml, footHtml, false);
+                '<button type="submit" id="btn-simpan-penugasan" form="form-penugasan" class="tombol tombol-utama">Simpan Penugasan</button>';
+            bukaModal('Tambah Penugasan Pegawai', bodyHtml, footHtml, true);
         }
 
-        async function simpanPenugasan(e, idEdit) {
+        function filterChecklistPegawai() {
+            const q = teks($('cari-chk-pegawai').value);
+            document.querySelectorAll('#wadah-chk-pegawai label').forEach(lbl => {
+                lbl.style.display = (!q || teks(lbl.textContent).indexOf(q) !== -1) ? 'flex' : 'none';
+            });
+        }
+
+        async function submitPenugasan(e) {
             e.preventDefault();
+            const terpilih = Array.from(document.querySelectorAll('.chk-pegawai-tugas:checked')).map(c => c.value);
+            if (!terpilih.length) {
+                tampilkanToast('Pilih minimal satu pegawai.', 'error');
+                return;
+            }
             const payload = {
-                ID: idEdit || '',
-                id_pegawai: $('pen-pegawai').value,
-                id_kegiatan: $('pen-kegiatan').value,
-                peran_dalam_kegiatan: $('pen-peran').value.trim(),
-                tanggal_mulai_tugas: $('pen-mulai').value,
-                tanggal_selesai_tugas: $('pen-selesai').value,
-                status_aktif: $('pen-status').value
+                tahun_penugasan: Number($('png-tahun').value),
+                id_kegiatan: $('png-kegiatan').value,
+                tanggal_mulai: $('png-mulai').value,
+                tanggal_selesai: $('png-selesai').value,
+                id_pegawai_list: terpilih
             };
             await denganLoading($('btn-simpan-penugasan'), 'Menyimpan...', async () => {
                 await panggil('simpanPenugasan', token, payload);
-                tutupModal();
-                cacheHalamanPenugasan = {};
-                janjiPrefetchPenugasan = {};
-                tampilkanToast('Penugasan berhasil disimpan.', 'sukses');
                 await muatDataPenugasan(1, true);
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
+                tutupModal();
+                tampilkanToast('Penugasan pegawai disimpan.', 'sukses');
             });
         }
 
-        async function hapusPenugasan(idPenugasan) {
-            if (!confirm('Hapus data penugasan ini?')) return;
-            await panggil('hapusPenugasan', token, idPenugasan);
-            cacheHalamanPenugasan = {};
-            janjiPrefetchPenugasan = {};
-            tampilkanToast('Penugasan dihapus.', 'sukses');
-            await muatDataPenugasan(1, true);
+        async function batalkanPenugasanItem(id, btn) {
+            await denganLoading(btn, 'Membatalkan...', async () => {
+                await panggil('ubahStatusPenugasan', token, id, 'batalkan', { tanggal_selesai: hariIniServer || '' });
+                await muatDataPenugasan(halamanPenugasan, true);
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
+                tampilkanToast('Penugasan dibatalkan. Riwayat kehadiran sebelumnya tetap tersimpan.', 'sukses');
+            });
         }
 
-        function kunciFilterRiwayatRekap() {
-            const fPer = $('filter-periode-riwayat') ? $('filter-periode-riwayat').value : '';
-            const fKeg = $('filter-kegiatan-riwayat') ? $('filter-kegiatan-riwayat').value : '';
-            return [fPer, fKeg].join('||');
+        async function hapusPenugasanItem(id, btn) {
+            await denganLoading(btn, 'Menghapus...', async () => {
+                await panggil('ubahStatusPenugasan', token, id, 'hapus', {});
+                await muatDataPenugasan(halamanPenugasan, true);
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
+                tampilkanToast('Penugasan dihapus.', 'sukses');
+            });
         }
 
-        function ambilOpsiFilterRiwayatRekap(halaman, perHalaman) {
-            return {
-                halaman: halaman || 1,
-                perHalaman: perHalaman || PER_HALAMAN_RIWAYAT_REKAP,
-                id_periode: $('filter-periode-riwayat') ? $('filter-periode-riwayat').value : '',
-                id_kegiatan: $('filter-kegiatan-riwayat') ? $('filter-kegiatan-riwayat').value : ''
-            };
-        }
-
-        function terapkanHasilRiwayatRekap(res, kunci) {
-            const daftarBaru = (res && Array.isArray(res.daftar)) ? res.daftar : [];
-            const hal = Number(res && res.halaman) || 1;
-            const totalData = Number(res && res.totalData) || daftarBaru.length;
-            const totalHal = Number(res && res.totalHalaman) || 1;
-
-            if (!cacheHalamanRiwayatRekap[kunci]) cacheHalamanRiwayatRekap[kunci] = {};
-            cacheHalamanRiwayatRekap[kunci][hal] = {
-                daftar: daftarBaru,
-                totalData: totalData,
-                totalHalaman: totalHal
-            };
-
-            halamanRiwayatRekap = hal;
-            totalRiwayatRekap = totalData;
-            totalHalamanRiwayatRekap = totalHal;
-            dataRiwayatRekap = daftarBaru;
-            renderTabelRiwayatRekap();
-        }
-
-        async function muatRiwayatRekap(halaman, paksaMuatUlang) {
-            const kunci = kunciFilterRiwayatRekap();
-            const hal = Number(halaman) || 1;
-
-            if (!paksaMuatUlang && cacheHalamanRiwayatRekap[kunci] && cacheHalamanRiwayatRekap[kunci][hal]) {
-                const cached = cacheHalamanRiwayatRekap[kunci][hal];
-                terapkanHasilRiwayatRekap({
-                    daftar: cached.daftar,
-                    halaman: hal,
-                    totalData: cached.totalData,
-                    totalHalaman: cached.totalHalaman
-                }, kunci);
+        async function muatDaftarInputRekap(btn) {
+            const idPrd = $('rekap-pilih-periode').value;
+            const idKgt = $('rekap-pilih-kegiatan').value;
+            if (!idPrd || !idKgt) {
+                $('tbody-input-rekap').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Pilih periode dan kegiatan terlebih dahulu.</td></tr>';
                 return;
             }
+            const jalankan = async () => {
+                const res = await panggil('ambilFormRekap', token, idPrd, idKgt);
+                bisaEditRekap = !!res.bisaEdit;
+                dataFormRekap = res.daftar || [];
+                renderTabelInputRekap();
+            };
+            if (btn) await denganLoading(btn, 'Memuat...', jalankan);
+            else await jalankan();
+        }
 
-            const idReq = ++reqIdRiwayatRekap;
-            if ($('tbody-riwayat-rekap')) {
-                $('tbody-riwayat-rekap').innerHTML = '<tr><td colspan="14" class="tabel-kosong">Memuat riwayat rekap...</td></tr>';
+        function hitungBarisRekap(idx) {
+            const item = dataFormRekap[idx];
+            if (!item) return;
+            const w = Math.max(0, Number(item.wajib_hadir || 0));
+            const h = Math.max(0, Number(item.hadir || 0));
+            const s = Math.max(0, Number(item.sakit || 0));
+            const iz = Math.max(0, Number(item.izin || 0));
+            const tg = Math.max(0, Number(item.tugas || 0));
+
+            const totalKet = h + s + iz + tg;
+            const melebihi = totalKet > w;
+            item.alpha = melebihi ? 0 : (w - totalKet);
+            item.total_hadir_efektif = h + tg;
+            item.persentase_hadir = w > 0 ? Number(((item.total_hadir_efektif / w) * 100).toFixed(1)) : 0;
+
+            const rowEl = document.querySelector('#tbody-input-rekap tr[data-idx="' + idx + '"]');
+            if (rowEl) {
+                const aEl = rowEl.querySelector('.cell-alpha');
+                const eEl = rowEl.querySelector('.cell-efektif');
+                const pEl = rowEl.querySelector('.cell-persen');
+                if (aEl) aEl.textContent = melebihi ? 'Lebih' : String(item.alpha);
+                if (eEl) eEl.textContent = String(item.total_hadir_efektif);
+                if (pEl) pEl.textContent = w > 0 ? (item.persentase_hadir + '%') : '-';
             }
+        }
 
-            try {
-                const res = await panggil('ambilRiwayatRekap', token, ambilOpsiFilterRiwayatRekap(hal, PER_HALAMAN_RIWAYAT_REKAP));
-                if (idReq !== reqIdRiwayatRekap) return;
-                terapkanHasilRiwayatRekap(res, kunci);
-            } catch (e) {
-                if (idReq !== reqIdRiwayatRekap) return;
-                dataRiwayatRekap = [];
-                halamanRiwayatRekap = 1;
-                totalRiwayatRekap = 0;
-                totalHalamanRiwayatRekap = 1;
-                if ($('tbody-riwayat-rekap')) {
-                    $('tbody-riwayat-rekap').innerHTML = '<tr><td colspan="14" class="tabel-kosong">Gagal memuat riwayat rekap.</td></tr>';
+        function ubahNilaiRekap(idx, field, val) {
+            if (!dataFormRekap[idx]) return;
+            dataFormRekap[idx][field] = Number(val || 0);
+            hitungBarisRekap(idx);
+        }
+
+        function terapkanMassal(field) {
+            const inputEl = field === 'wajib_hadir' ? $('massal-wajib') : $('massal-hadir');
+            const nilai = Number(inputEl.value);
+            if (!Number.isInteger(nilai) || nilai < 0 || nilai > 366) {
+                tampilkanToast('Masukkan angka bulat 0 sampai 366 untuk pengisian massal.', 'error');
+                return;
+            }
+            dataFormRekap.forEach((item, idx) => {
+                item[field] = nilai;
+                hitungBarisRekap(idx);
+            });
+            renderTabelInputRekap();
+            tampilkanToast('Nilai massal diterapkan. Anda tetap dapat mengedit per pegawai.', 'sukses');
+        }
+
+        function renderTabelInputRekap() {
+            const tbody = $('tbody-input-rekap');
+            if (!dataFormRekap.length) {
+                tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Tidak ada pegawai dengan penugasan aktif pada tahun periode ini.</td></tr>';
+                return;
+            }
+            const dis = bisaEditRekap ? '' : 'disabled';
+            tbody.innerHTML = dataFormRekap.map((item, idx) => {
+                const stTag = item.status_penugasan !== 'Aktif' ? ' <span class="badge badge-peringatan">Arsip</span>' : '';
+                return '<tr data-idx="' + idx + '">' +
+                    '<td data-label="Pegawai"><strong>' + esc(item.nama_pegawai) + '</strong>' + stTag + '</td>' +
+                    '<td data-label="Bidang Induk"><span class="badge badge-sukses">' + esc(item.nama_bidang_induk) + '</span></td>' +
+                    '<td data-label="Wajib Hadir"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.wajib_hadir) + '" onchange="ubahNilaiRekap(' + idx + ',\'wajib_hadir\',this.value)"></td>' +
+                    '<td data-label="Hadir"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.hadir) + '" onchange="ubahNilaiRekap(' + idx + ',\'hadir\',this.value)"></td>' +
+                    '<td data-label="Sakit"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.sakit) + '" onchange="ubahNilaiRekap(' + idx + ',\'sakit\',this.value)"></td>' +
+                    '<td data-label="Izin"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.izin) + '" onchange="ubahNilaiRekap(' + idx + ',\'izin\',this.value)"></td>' +
+                    '<td data-label="Tugas"><input type="number" class="input-angka-tabel" min="0" max="366" ' + dis + ' value="' + esc(item.tugas) + '" onchange="ubahNilaiRekap(' + idx + ',\'tugas\',this.value)"></td>' +
+                    '<td data-label="Alpha" class="mono-angka cell-alpha">' + esc(item.alpha) + '</td>' +
+                    '<td data-label="Hadir Efektif" class="mono-angka cell-efektif">' + esc(item.total_hadir_efektif) + '</td>' +
+                    '<td data-label="Persentase" class="mono-angka cell-persen">' + (Number(item.wajib_hadir) > 0 ? esc(item.persentase_hadir) + '%' : '-') + '</td>' +
+                    '</tr>';
+            }).join('');
+        }
+
+        async function simpanSemuaRekap(btn) {
+            const idPrd = $('rekap-pilih-periode').value;
+            const idKgt = $('rekap-pilih-kegiatan').value;
+            if (!idPrd || !idKgt || !dataFormRekap.length) {
+                tampilkanToast('Tidak ada data rekap untuk disimpan.', 'error');
+                return;
+            }
+            for (let i = 0; i < dataFormRekap.length; i++) {
+                const it = dataFormRekap[i];
+                if (Number(it.hadir) + Number(it.sakit) + Number(it.izin) + Number(it.tugas) > Number(it.wajib_hadir)) {
+                    tampilkanToast('Baris ' + it.nama_pegawai + ': jumlah hadir + sakit + izin + tugas melebihi wajib hadir.', 'error');
+                    return;
                 }
-                renderInfoPaginasiRiwayatRekap();
             }
-        }
-
-        function renderInfoPaginasiRiwayatRekap() {
-            const infoEl = $('info-paginasi-riwayat-rekap');
-            const btnPrev = $('btn-prev-riwayat-rekap');
-            const btnNext = $('btn-next-riwayat-rekap');
-            if (!infoEl || !btnPrev || !btnNext) return;
-
-            const total = totalRiwayatRekap;
-            if (total === 0) {
-                infoEl.textContent = 'Menampilkan 0 data riwayat rekap';
-            } else {
-                const mulai = (halamanRiwayatRekap - 1) * PER_HALAMAN_RIWAYAT_REKAP + 1;
-                const sampai = Math.min(total, mulai + dataRiwayatRekap.length - 1);
-                infoEl.textContent = 'Menampilkan ' + mulai + '–' + sampai + ' dari ' + total + ' data (halaman ' + halamanRiwayatRekap + ' / ' + totalHalamanRiwayatRekap + ')';
-            }
-
-            btnPrev.disabled = halamanRiwayatRekap <= 1;
-            btnNext.disabled = halamanRiwayatRekap >= totalHalamanRiwayatRekap;
-        }
-
-        function filterTabelRiwayatRekap() {
-            cacheHalamanRiwayatRekap = {};
-            halamanRiwayatRekap = 1;
-            muatRiwayatRekap(1, true);
-        }
-
-        function renderTabelRiwayatRekap() {
-            const tbody = $('tbody-riwayat-rekap');
-            if (!tbody) return;
-            const fCari = teks($('cari-riwayat-rekap') ? $('cari-riwayat-rekap').value : '');
-            const list = dataRiwayatRekap.filter(r => {
-                if (!fCari) return true;
-                return teks(r.nama_pegawai).indexOf(fCari) !== -1 || teks(r.nip).indexOf(fCari) !== -1;
+            await denganLoading(btn, 'Menyimpan...', async () => {
+                const res = await panggil('simpanRekapKegiatan', token, idPrd, idKgt, dataFormRekap);
+                sudahDimuat['riwayat-rekap'] = false;
+                sudahDimuat.dashboard = false;
+                sudahDimuat.penilaian = false;
+                sudahDimuat.laporan = false;
+                tampilkanToast('Berhasil menyimpan ' + res.tersimpan + ' data rekapitulasi.', 'sukses');
             });
+        }
 
-            if (!list.length) {
-                tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Tidak ada data riwayat rekap yang sesuai.</td></tr>';
-                renderInfoPaginasiRiwayatRekap();
+        function buatDaftarHalaman(halamanAktif, totalHal) {
+            if (totalHal <= 7) {
+                const arr = [];
+                for (let i = 1; i <= totalHal; i++) arr.push(i);
+                return arr;
+            }
+            const hasil = [1];
+            const awal = Math.max(2, halamanAktif - 1);
+            const akhir = Math.min(totalHal - 1, halamanAktif + 1);
+            if (awal > 2) hasil.push('...');
+            for (let i = awal; i <= akhir; i++) hasil.push(i);
+            if (akhir < totalHal - 1) hasil.push('...');
+            hasil.push(totalHal);
+            return hasil;
+        }
+
+        function cariRiwayatRekapDebounced() {
+            if (timerCariRiwayatRekap) clearTimeout(timerCariRiwayatRekap);
+            timerCariRiwayatRekap = setTimeout(() => {
+                muatRiwayatRekap(1, true);
+            }, 350);
+        }
+
+        function terapkanHasilRiwayatRekap(res, kunciFilter) {
+            if (cacheHalamanRiwayatRekap.kunci !== kunciFilter) {
+                cacheHalamanRiwayatRekap = { kunci: kunciFilter, halaman: {} };
+            }
+            const hasil = {
+                items: Array.isArray(res && res.items) ? res.items : [],
+                halaman: Number((res && res.halaman) || 1),
+                total: Number((res && res.total) || 0),
+                totalHalaman: Number((res && res.totalHalaman) || 1)
+            };
+            cacheHalamanRiwayatRekap.halaman[hasil.halaman] = hasil;
+            dataRiwayatRekap = hasil.items;
+            halamanRiwayatRekap = hasil.halaman;
+            totalRiwayatRekap = hasil.total;
+            totalHalamanRiwayatRekap = hasil.totalHalaman;
+            renderRiwayatRekap();
+        }
+
+        async function muatRiwayatRekap(halaman, paksaMuat) {
+            const targetHal = Math.max(1, Number(halaman || 1));
+            const idPrd = $('filter-periode-riwayat') ? $('filter-periode-riwayat').value : '';
+            const idKgt = $('filter-kegiatan-riwayat') ? $('filter-kegiatan-riwayat').value : '';
+            const cari = $('cari-riwayat-rekap') ? $('cari-riwayat-rekap').value.trim() : '';
+            const kunciFilter = [idPrd, idKgt, cari.toLowerCase()].join('|');
+
+            if (paksaMuat || cacheHalamanRiwayatRekap.kunci !== kunciFilter) {
+                cacheHalamanRiwayatRekap = { kunci: kunciFilter, halaman: {} };
+            }
+
+            if (!paksaMuat && cacheHalamanRiwayatRekap.halaman[targetHal]) {
+                const cached = cacheHalamanRiwayatRekap.halaman[targetHal];
+                dataRiwayatRekap = cached.items;
+                halamanRiwayatRekap = cached.halaman;
+                totalRiwayatRekap = cached.total;
+                totalHalamanRiwayatRekap = cached.totalHalaman;
+                renderRiwayatRekap();
                 return;
             }
 
-            const mulaiNomor = (halamanRiwayatRekap - 1) * PER_HALAMAN_RIWAYAT_REKAP;
-            tbody.innerHTML = list.map((r, idx) => {
-                const badgeKunci = r.status_kunci === 'Terkunci'
-                    ? '<span class="badge badge-terkunci">Terkunci</span>'
-                    : '<span class="badge badge-terbuka">Terbuka</span>';
-                return '<tr>' +
-                    '<td>' + (mulaiNomor + idx + 1) + '</td>' +
-                    '<td>' + namaBulan(r.bulan) + ' ' + esc(r.tahun) + '</td>' +
-                    '<td>' + esc(r.nama_kegiatan) + '</td>' +
-                    '<td>' + esc(r.nama_bidang) + '</td>' +
-                    '<td>' + esc(r.nama_pegawai) + '</td>' +
-                    '<td>' + esc(r.nip) + '</td>' +
-                    '<td>' + esc(r.jumlah_wajib) + '</td>' +
-                    '<td>' + esc(r.jumlah_hadir) + '</td>' +
-                    '<td>' + esc(r.jumlah_izin) + '</td>' +
-                    '<td>' + esc(r.jumlah_sakit) + '</td>' +
-                    '<td>' + esc(r.jumlah_alpa) + '</td>' +
-                    '<td><strong>' + esc(r.persentase_kehadiran) + '%</strong></td>' +
-                    '<td>' + badgeKunci + '</td>' +
-                    '<td>' + esc(r.diinput_oleh) + '</td>' +
-                '</tr>';
+            const reqId = ++reqIdRiwayatRekap;
+            const tbody = $('tbody-riwayat-rekap');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Memuat data halaman ' + targetHal + '...</td></tr>';
+            }
+
+            const filter = {
+                id_periode: idPrd,
+                id_kegiatan: idKgt,
+                cari: cari,
+                halaman: targetHal,
+                perHalaman: PER_HALAMAN_RIWAYAT_REKAP
+            };
+            const res = await panggil('ambilRiwayatRekap', token, filter);
+            if (reqId !== reqIdRiwayatRekap) return;
+
+            terapkanHasilRiwayatRekap(res, kunciFilter);
+        }
+
+        function renderPaginasi(idWadah, halaman, totalHal, totalData, perHalaman, jmlTampil, namaFn) {
+            const wadah = $(idWadah);
+            if (!wadah) return;
+            if (totalData === 0) {
+                wadah.innerHTML = '';
+                wadah.classList.add('disembunyikan');
+                return;
+            }
+            wadah.classList.remove('disembunyikan');
+            const mulai = (halaman - 1) * perHalaman + 1;
+            const akhir = Math.min(totalData, mulai + jmlTampil - 1);
+            const daftarHal = buatDaftarHalaman(halaman, totalHal);
+
+            const tombolHal = daftarHal.map(h => {
+                if (h === '...') return '<span class="paginasi-ellipsis">...</span>';
+                const aktif = h === halaman;
+                return '<button type="button" class="tombol tombol-kecil ' + (aktif ? 'tombol-utama' : 'tombol-sekunder') + '" ' +
+                    (aktif ? 'aria-current="page" disabled' : 'onclick="' + namaFn + '(' + h + ')"') + '>' + h + '</button>';
             }).join('');
 
-            renderInfoPaginasiRiwayatRekap();
+            wadah.innerHTML =
+                '<span class="paginasi-info tabular">Menampilkan ' + mulai + '–' + akhir + ' dari ' + totalData + ' data (Halaman ' + halaman + ' / ' + totalHal + ')</span>' +
+                '<div class="paginasi-kontrol">' +
+                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman <= 1 ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman - 1) + ')"') + '>Sebelumnya</button>' +
+                tombolHal +
+                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman >= totalHal ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman + 1) + ')"') + '>Berikutnya</button>' +
+                '</div>';
         }
 
-        async function muatDaftarInputRekap() {
-            const idPeriode = $('rekap-pilih-periode') ? $('rekap-pilih-periode').value : '';
-            const idKegiatan = $('rekap-pilih-kegiatan') ? $('rekap-pilih-kegiatan').value : '';
-            const tbody = $('tbody-input-rekap');
-            if (!idPeriode || !idKegiatan) {
-                dataFormRekap = [];
-                if (tbody) tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Pilih periode dan kegiatan terlebih dahulu.</td></tr>';
+        function renderPaginasiRiwayatRekap() {
+            renderPaginasi('paginasi-riwayat-rekap', halamanRiwayatRekap, totalHalamanRiwayatRekap, totalRiwayatRekap, PER_HALAMAN_RIWAYAT_REKAP, dataRiwayatRekap.length, 'muatRiwayatRekap');
+        }
+
+        function renderRiwayatRekap() {
+            if ($('info-jumlah-riwayat-rekap')) {
+                $('info-jumlah-riwayat-rekap').textContent = totalRiwayatRekap + ' data';
+            }
+            const tbody = $('tbody-riwayat-rekap');
+            if (!dataRiwayatRekap.length) {
+                tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Belum ada riwayat rekapitulasi.</td></tr>';
+                renderPaginasiRiwayatRekap();
                 return;
             }
-            if (tbody) tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Memuat daftar penugasan...</td></tr>';
-            const res = await panggil('ambilDaftarInputRekap', token, idPeriode, idKegiatan);
-            bisaEditRekap = !!(res && res.bisaEdit);
-            dataFormRekap = (res && res.daftar) ? res.daftar : [];
-            renderTabelInputRekap();
+            const bolehHapus = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
+            tbody.innerHTML = dataRiwayatRekap.map(r =>
+                '<tr>' +
+                '<td data-label="Periode" class="mono-angka">' + esc(r.bulan + '/' + r.tahun) + '</td>' +
+                '<td data-label="Pegawai"><strong>' + esc(r.nama_pegawai) + '</strong></td>' +
+                '<td data-label="Bidang Induk">' + esc(r.nama_bidang_induk) + '</td>' +
+                '<td data-label="Kegiatan">' + esc(r.nama_kegiatan) + '</td>' +
+                '<td data-label="Bidang Penyelenggara">' + esc(r.nama_bidang_penyelenggara) + '</td>' +
+                '<td data-label="Wajib" class="mono-angka">' + esc(r.wajib_hadir) + '</td>' +
+                '<td data-label="Hadir" class="mono-angka">' + esc(r.hadir) + '</td>' +
+                '<td data-label="Sakit" class="mono-angka">' + esc(r.sakit) + '</td>' +
+                '<td data-label="Izin" class="mono-angka">' + esc(r.izin) + '</td>' +
+                '<td data-label="Tugas" class="mono-angka">' + esc(r.tugas) + '</td>' +
+                '<td data-label="Alpha" class="mono-angka">' + esc(r.alpha) + '</td>' +
+                '<td data-label="Efektif" class="mono-angka">' + esc(r.total_hadir_efektif) + '</td>' +
+                '<td data-label="Persentase" class="mono-angka">' + (Number(r.wajib_hadir) > 0 ? esc(r.persentase_hadir) + '%' : '-') + '</td>' +
+                '<td data-label="Aksi" class="td-aksi">' + (bolehHapus
+                    ? '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="hapusItemRekap(\'' + esc(r.ID) + '\', this)">Hapus</button>'
+                    : '<span class="label-kecil">-</span>') + '</td>' +
+                '</tr>'
+            ).join('');
+            renderPaginasiRiwayatRekap();
+        }
+
+        async function hapusItemRekap(id, btn) {
+            await denganLoading(btn, 'Menghapus...', async () => {
+                await panggil('hapusRekap', token, id);
+                await muatRiwayatRekap(halamanRiwayatRekap, true);
+                sudahDimuat.dashboard = false;
+                sudahDimuat['input-kehadiran'] = false;
+                sudahDimuat.penilaian = false;
+                sudahDimuat.laporan = false;
+                tampilkanToast('Data rekapitulasi dihapus.', 'sukses');
+            });
         }
     </script>
     <!-- ===== AKHIR BLOK: SCRIPT_PENUGASAN_REKAP ===== -->
