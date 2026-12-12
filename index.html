@@ -2618,7 +2618,8 @@
             if (!tokenSesi || !sesiUser) return null;
             const opsi = {
                 id_periode: $('rekap-pilih-periode') ? $('rekap-pilih-periode').value : ($('penilaian-pilih-periode') ? $('penilaian-pilih-periode').value : ''),
-                id_kegiatan: $('rekap-pilih-kegiatan') ? $('rekap-pilih-kegiatan').value : ''
+                id_kegiatan: $('rekap-pilih-kegiatan') ? $('rekap-pilih-kegiatan').value : '',
+                perHalamanPenugasan: PER_HALAMAN_PENUGASAN
             };
 
             const proses = panggilGas('muatDataSemuaMenu', [tokenSesi, opsi])
