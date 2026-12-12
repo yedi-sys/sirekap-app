@@ -9,25 +9,6 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-    <!-- Tambahkan di <head> Index.html -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-      window.SIREKAP_CONFIG = {
-    // Isi URL & anon key (publishable key) dari Supabase Dashboard -> Project Settings
-    SUPABASE_URL: '',
-    SUPABASE_ANON_KEY: ''
-  };
-  (function () {
-    const cfg = window.SIREKAP_CONFIG || {};
-    if (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase) {
-      window.SIREKAP_SB = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
-        auth: { persistSession: false, autoRefreshToken: false }
-      });
-    } else {
-      window.SIREKAP_SB = null;
-    }
-  })();
-</script>
     <style>
         /* ===== BLOK: VARIABEL_TEMA ===== */
         :root {
