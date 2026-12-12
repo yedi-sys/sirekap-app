@@ -42,8 +42,8 @@
         }
 
         /* ===== AKHIR BLOK: VARIABEL_TEMA ===== */
-
-        /* ===== BLOK: KOMPONEN_UI ===== */
+		
+		/* ===== BLOK: KOMPONEN_UI ===== */
         *,
         *::before,
         *::after {
@@ -503,6 +503,30 @@
             text-align: right;
         }
 
+        .select-tabel-mini {
+            min-height: 34px;
+            padding: 4px 8px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background-color: var(--surface);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .input-tabel-mini {
+            min-width: 140px;
+            min-height: 34px;
+            padding: 4px 8px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background-color: var(--surface);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 13px;
+        }
+
         .wadah-input-password {
             position: relative;
             display: flex;
@@ -684,7 +708,7 @@
             font-size: 13px;
         }
 
-        /* Paginasi */
+        /* Paginasi & Lazy Loading */
         .paginasi-bar {
             display: flex;
             align-items: center;
@@ -712,6 +736,17 @@
             padding: 0 4px;
             font-size: 12px;
             color: var(--text-muted);
+        }
+
+        .lazy-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-soft);
         }
 
         /* Sub-tabs Laporan */
@@ -1356,7 +1391,7 @@
     </section>
     <!-- ===== AKHIR BLOK: HALAMAN_LOGIN ===== -->
 
-    <!-- ===== BLOK: HALAMAN_UTAMA ===== -->
+	<!-- ===== BLOK: HALAMAN_UTAMA ===== -->
     <div id="halaman-utama" class="halaman-utama disembunyikan">
         <header class="bilah-atas-hp">
             <div class="bilah-hp-kiri">
@@ -1609,9 +1644,9 @@
                     <div class="toolbar">
                         <div class="kelompok-filter">
                             <input type="search" id="cari-pegawai" class="input-teks input-pendek"
-                                placeholder="Cari nama atau jabatan..." oninput="filterTabelPegawai()">
+                                placeholder="Cari nama atau jabatan..." oninput="filterTabelPegawai(1)">
                             <select id="filter-bidang-pegawai" class="select-input input-pendek"
-                                onchange="filterTabelPegawai()">
+                                onchange="filterTabelPegawai(1)">
                                 <option value="">Semua Bidang Induk</option>
                             </select>
                         </div>
@@ -1635,6 +1670,7 @@
                             <tbody id="tbody-pegawai"></tbody>
                         </table>
                     </div>
+                    <div id="paginasi-pegawai" class="paginasi-bar disembunyikan" data-kosongkan></div>
                 </div>
             </section>
 
@@ -1660,7 +1696,8 @@
                 <div class="kartu">
                     <div class="toolbar">
                         <input type="search" id="cari-bidang" class="input-teks input-pendek"
-                            placeholder="Cari nama bidang..." oninput="filterTabelBidang()">
+                            placeholder="Cari nama bidang..." oninput="filterTabelBidang(1)">
+                        <span id="info-jumlah-bidang" class="label-kecil tabular" data-kosongkan>0 bidang</span>
                     </div>
                     <div class="pembungkus-tabel">
                         <table class="tabel-data" id="tabel-bidang">
@@ -1676,6 +1713,7 @@
                             <tbody id="tbody-bidang"></tbody>
                         </table>
                     </div>
+                    <div id="paginasi-bidang" class="paginasi-bar disembunyikan" data-kosongkan></div>
                 </div>
             </section>
 
@@ -1701,12 +1739,13 @@
                     <div class="toolbar">
                         <div class="kelompok-filter">
                             <input type="search" id="cari-kegiatan" class="input-teks input-pendek"
-                                placeholder="Cari nama kegiatan..." oninput="filterTabelKegiatan()">
+                                placeholder="Cari nama kegiatan..." oninput="filterTabelKegiatan(1)">
                             <select id="filter-bidang-kegiatan" class="select-input input-pendek"
-                                onchange="filterTabelKegiatan()">
+                                onchange="filterTabelKegiatan(1)">
                                 <option value="">Semua Bidang Penyelenggara</option>
                             </select>
                         </div>
+                        <span id="info-jumlah-kegiatan" class="label-kecil tabular" data-kosongkan>0 kegiatan</span>
                     </div>
                     <div class="pembungkus-tabel">
                         <table class="tabel-data" id="tabel-kegiatan">
@@ -1722,6 +1761,7 @@
                             <tbody id="tbody-kegiatan"></tbody>
                         </table>
                     </div>
+                    <div id="paginasi-kegiatan" class="paginasi-bar disembunyikan" data-kosongkan></div>
                 </div>
             </section>
 
@@ -1952,7 +1992,11 @@
                     <div>
                         <h1 class="judul-halaman">Penilaian Kinerja Pegawai</h1>
                         <p class="subjudul-halaman">Penilaian predikat A, B, C, atau D oleh Kepala Bidang induk
-                            berdasarkan akumulasi kehadiran.</p>
+                            berdasarkan akumulasi kehadiran. Simpan masal dilakukan sekali kirim.</p>
+                    </div>
+                    <div class="aksi-header">
+                        <button type="button" id="btn-simpan-penilaian-massal" class="tombol tombol-utama"
+                            onclick="simpanPenilaianMasal(this)">Simpan Penilaian Masal</button>
                     </div>
                 </div>
 
@@ -1962,8 +2006,9 @@
                             <select id="penilaian-pilih-periode" class="select-input input-pendek"
                                 onchange="muatDaftarPenilaian()"></select>
                             <input type="search" id="cari-penilaian" class="input-teks input-pendek"
-                                placeholder="Cari nama pegawai..." oninput="renderDaftarPenilaian()">
+                                placeholder="Cari nama pegawai..." oninput="renderDaftarPenilaian(20)">
                         </div>
+                        <span id="info-jumlah-penilaian" class="label-kecil tabular" data-kosongkan>0 pegawai</span>
                     </div>
 
                     <div class="pembungkus-tabel">
@@ -1985,6 +2030,7 @@
                             <tbody id="tbody-penilaian"></tbody>
                         </table>
                     </div>
+                    <div id="lazy-penilaian" class="lazy-bar disembunyikan" data-kosongkan></div>
                 </div>
             </section>
 
@@ -2018,7 +2064,7 @@
                                 <option value="">Semua Kegiatan</option>
                             </select>
                             <input type="search" id="lap-cari-nama" class="input-teks input-pendek"
-                                placeholder="Cari nama pegawai..." oninput="renderSubLaporan()">
+                                placeholder="Cari nama pegawai..." oninput="renderSubLaporan(20)">
                         </div>
                     </div>
 
@@ -2050,6 +2096,7 @@
                             </thead>
                             <tbody id="tbody-lap-bidang"></tbody>
                         </table>
+                        <div id="lazy-lap-bidang" class="lazy-bar disembunyikan" data-kosongkan></div>
                     </div>
 
                     <div id="panel-lap-kegiatan" class="pembungkus-tabel disembunyikan">
@@ -2073,6 +2120,7 @@
                             </thead>
                             <tbody id="tbody-lap-kegiatan"></tbody>
                         </table>
+                        <div id="lazy-lap-kegiatan" class="lazy-bar disembunyikan" data-kosongkan></div>
                     </div>
 
                     <div id="panel-lap-pegawai" class="pembungkus-tabel disembunyikan">
@@ -2093,6 +2141,7 @@
                             </thead>
                             <tbody id="tbody-lap-pegawai"></tbody>
                         </table>
+                        <div id="lazy-lap-pegawai" class="lazy-bar disembunyikan" data-kosongkan></div>
                     </div>
 
                     <div id="panel-lap-email" class="disembunyikan">
@@ -2125,6 +2174,7 @@
                                 <tbody id="tbody-riwayat-email"></tbody>
                             </table>
                         </div>
+                        <div id="lazy-riwayat-email" class="lazy-bar disembunyikan" data-kosongkan></div>
                     </div>
                 </div>
             </section>
@@ -2961,15 +3011,61 @@
     </script>
     <!-- ===== AKHIR BLOK: SCRIPT_DASHBOARD ===== -->
 
-    <!-- ===== BLOK: SCRIPT_MASTER ===== -->
+	<!-- ===== BLOK: SCRIPT_MASTER ===== -->
     <script>
+        const PER_HALAMAN_MASTER = 10;
+        let halamanPegawai = 1;
+        let halamanBidang = 1;
+        let halamanKegiatan = 1;
+
+        function renderPaginasiLokal(idWadah, halaman, totalHal, totalData, perHalaman, jmlTampil, namaFn) {
+            const wadah = $(idWadah);
+            if (!wadah) return;
+            if (totalData === 0) {
+                wadah.innerHTML = '';
+                wadah.classList.add('disembunyikan');
+                return;
+            }
+            wadah.classList.remove('disembunyikan');
+            const mulai = (halaman - 1) * perHalaman + 1;
+            const akhir = Math.min(totalData, mulai + jmlTampil - 1);
+            const daftarHal = buatDaftarHalaman(halaman, totalHal);
+
+            const tombolHal = daftarHal.map(h => {
+                if (h === '...') return '<span class="paginasi-ellipsis">...</span>';
+                const aktif = h === halaman;
+                return '<button type="button" class="tombol tombol-kecil ' + (aktif ? 'tombol-utama' : 'tombol-sekunder') + '" ' +
+                    (aktif ? 'aria-current="page" disabled' : 'onclick="' + namaFn + '(' + h + ')"') + '>' + h + '</button>';
+            }).join('');
+
+            wadah.innerHTML =
+                '<span class="paginasi-info tabular">Menampilkan ' + mulai + '–' + akhir + ' dari ' + totalData + ' data (Halaman ' + halaman + ' / ' + totalHal + ')</span>' +
+                '<div class="paginasi-kontrol">' +
+                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman <= 1 ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman - 1) + ')"') + '>Sebelumnya</button>' +
+                tombolHal +
+                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman >= totalHal ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman + 1) + ')"') + '>Berikutnya</button>' +
+                '</div>';
+        }
+
+        function pindahHalamanPegawai(hal) {
+            filterTabelPegawai(hal);
+        }
+
+        function pindahHalamanBidang(hal) {
+            filterTabelBidang(hal);
+        }
+
+        function pindahHalamanKegiatan(hal) {
+            filterTabelKegiatan(hal);
+        }
+
         async function muatDataPegawai() {
             $('tbody-pegawai').innerHTML = '<tr><td colspan="8" class="tabel-kosong">Memuat data pegawai...</td></tr>';
             dataPegawai = await panggil('ambilPegawai', token);
-            filterTabelPegawai();
+            filterTabelPegawai(1);
         }
 
-        function filterTabelPegawai() {
+        function filterTabelPegawai(halTarget) {
             const q = teks($('cari-pegawai').value);
             const b = $('filter-bidang-pegawai').value;
             const filtered = dataPegawai.filter(p => {
@@ -2984,12 +3080,19 @@
 
             const tbody = $('tbody-pegawai');
             if (!filtered.length) {
+                halamanPegawai = 1;
                 tbody.innerHTML = '<tr><td colspan="8" class="tabel-kosong">Belum ada data pegawai yang sesuai.</td></tr>';
+                renderPaginasiLokal('paginasi-pegawai', 1, 1, 0, PER_HALAMAN_MASTER, 0, 'pindahHalamanPegawai');
                 return;
             }
 
+            const totalHal = Math.max(1, Math.ceil(filtered.length / PER_HALAMAN_MASTER));
+            halamanPegawai = Math.min(Math.max(1, Number(halTarget || halamanPegawai || 1)), totalHal);
+            const mulai = (halamanPegawai - 1) * PER_HALAMAN_MASTER;
+            const pageItems = filtered.slice(mulai, mulai + PER_HALAMAN_MASTER);
+
             const bolehEdit = sesiUser && sesiUser.role === 'Admin Utama';
-            tbody.innerHTML = filtered.map(p => {
+            tbody.innerHTML = pageItems.map(p => {
                 const aksiHtml = bolehEdit
                     ? '<div class="aksi-baris">' +
                     '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormPegawai(\'' + esc(p.ID) + '\')">Ubah</button>' +
@@ -3007,6 +3110,7 @@
                     '<td data-label="Aksi" class="td-aksi">' + aksiHtml + '</td>' +
                     '</tr>';
             }).join('');
+            renderPaginasiLokal('paginasi-pegawai', halamanPegawai, totalHal, filtered.length, PER_HALAMAN_MASTER, pageItems.length, 'pindahHalamanPegawai');
         }
 
         function bukaFormPegawai(idEdit) {
@@ -3092,18 +3196,28 @@
         async function muatDataBidang() {
             $('tbody-bidang').innerHTML = '<tr><td colspan="5" class="tabel-kosong">Memuat data bidang...</td></tr>';
             dataBidang = await panggil('ambilBidang', token);
-            filterTabelBidang();
+            filterTabelBidang(1);
         }
 
-        function filterTabelBidang() {
+        function filterTabelBidang(halTarget) {
             const q = teks($('cari-bidang').value);
             const filtered = dataBidang.filter(b => !q || teks(b.nama_bidang).indexOf(q) !== -1 || teks(b.ID).indexOf(q) !== -1);
+            if ($('info-jumlah-bidang')) {
+                $('info-jumlah-bidang').textContent = filtered.length + ' dari ' + dataBidang.length + ' bidang';
+            }
             const tbody = $('tbody-bidang');
             if (!filtered.length) {
+                halamanBidang = 1;
                 tbody.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Belum ada data bidang.</td></tr>';
+                renderPaginasiLokal('paginasi-bidang', 1, 1, 0, PER_HALAMAN_MASTER, 0, 'pindahHalamanBidang');
                 return;
             }
-            tbody.innerHTML = filtered.map(b =>
+            const totalHal = Math.max(1, Math.ceil(filtered.length / PER_HALAMAN_MASTER));
+            halamanBidang = Math.min(Math.max(1, Number(halTarget || halamanBidang || 1)), totalHal);
+            const mulai = (halamanBidang - 1) * PER_HALAMAN_MASTER;
+            const pageItems = filtered.slice(mulai, mulai + PER_HALAMAN_MASTER);
+
+            tbody.innerHTML = pageItems.map(b =>
                 '<tr>' +
                 '<td data-label="ID Bidang" class="mono-angka">' + esc(b.ID) + '</td>' +
                 '<td data-label="Nama Bidang"><strong>' + esc(b.nama_bidang) + '</strong></td>' +
@@ -3115,6 +3229,7 @@
                 '</div></td>' +
                 '</tr>'
             ).join('');
+            renderPaginasiLokal('paginasi-bidang', halamanBidang, totalHal, filtered.length, PER_HALAMAN_MASTER, pageItems.length, 'pindahHalamanBidang');
         }
 
         function bukaFormBidang(idEdit) {
@@ -3166,10 +3281,10 @@
         async function muatDataKegiatan() {
             $('tbody-kegiatan').innerHTML = '<tr><td colspan="5" class="tabel-kosong">Memuat data kegiatan...</td></tr>';
             dataKegiatan = await panggil('ambilKegiatan', token);
-            filterTabelKegiatan();
+            filterTabelKegiatan(1);
         }
 
-        function filterTabelKegiatan() {
+        function filterTabelKegiatan(halTarget) {
             const q = teks($('cari-kegiatan').value);
             const b = $('filter-bidang-kegiatan').value;
             const filtered = dataKegiatan.filter(k => {
@@ -3177,13 +3292,23 @@
                 const cocokQ = !q || teks(k.nama_kegiatan).indexOf(q) !== -1 || teks(k.nama_bidang).indexOf(q) !== -1;
                 return cocokB && cocokQ;
             });
+            if ($('info-jumlah-kegiatan')) {
+                $('info-jumlah-kegiatan').textContent = filtered.length + ' dari ' + dataKegiatan.length + ' kegiatan';
+            }
             const tbody = $('tbody-kegiatan');
             if (!filtered.length) {
+                halamanKegiatan = 1;
                 tbody.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Belum ada data kegiatan.</td></tr>';
+                renderPaginasiLokal('paginasi-kegiatan', 1, 1, 0, PER_HALAMAN_MASTER, 0, 'pindahHalamanKegiatan');
                 return;
             }
+            const totalHal = Math.max(1, Math.ceil(filtered.length / PER_HALAMAN_MASTER));
+            halamanKegiatan = Math.min(Math.max(1, Number(halTarget || halamanKegiatan || 1)), totalHal);
+            const mulai = (halamanKegiatan - 1) * PER_HALAMAN_MASTER;
+            const pageItems = filtered.slice(mulai, mulai + PER_HALAMAN_MASTER);
+
             const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            tbody.innerHTML = filtered.map(k =>
+            tbody.innerHTML = pageItems.map(k =>
                 '<tr>' +
                 '<td data-label="ID Kegiatan" class="mono-angka">' + esc(k.ID) + '</td>' +
                 '<td data-label="Nama Kegiatan"><strong>' + esc(k.nama_kegiatan) + '</strong></td>' +
@@ -3197,6 +3322,7 @@
                     : '<span class="label-kecil">Baca saja</span>') + '</td>' +
                 '</tr>'
             ).join('');
+            renderPaginasiLokal('paginasi-kegiatan', halamanKegiatan, totalHal, filtered.length, PER_HALAMAN_MASTER, pageItems.length, 'pindahHalamanKegiatan');
         }
 
         function bukaFormKegiatan(idEdit) {
@@ -3823,30 +3949,110 @@
 
     <!-- ===== BLOK: SCRIPT_PENILAIAN_LAPORAN ===== -->
     <script>
+        const UKURAN_LAZY = 20;
+        let batasLazyPenilaian = UKURAN_LAZY;
+        let batasLazyLapBidang = UKURAN_LAZY;
+        let batasLazyLapKegiatan = UKURAN_LAZY;
+        let batasLazyLapPegawai = UKURAN_LAZY;
+        let batasLazyEmail = UKURAN_LAZY;
+
+        function renderKontrolLazy(idWadah, tampil, total, namaFn) {
+            const wadah = $(idWadah);
+            if (!wadah) return;
+            if (total === 0) {
+                wadah.innerHTML = '';
+                wadah.classList.add('disembunyikan');
+                return;
+            }
+            wadah.classList.remove('disembunyikan');
+            const sisa = Math.max(0, total - tampil);
+            wadah.innerHTML =
+                '<span class="paginasi-info tabular">Menampilkan ' + tampil + ' dari ' + total + ' data</span>' +
+                (sisa > 0
+                    ? '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="' + namaFn + '()">Muat 20 lagi (' + sisa + ' tersisa)</button>'
+                    : '<span class="label-kecil">Semua data dimuat</span>');
+        }
+
+        function muatLebihPenilaian() {
+            batasLazyPenilaian += UKURAN_LAZY;
+            renderDaftarPenilaian(batasLazyPenilaian, true);
+        }
+
+        function muatLebihLapBidang() {
+            batasLazyLapBidang += UKURAN_LAZY;
+            renderSubLaporan(batasLazyLapBidang, true);
+        }
+
+        function muatLebihLapKegiatan() {
+            batasLazyLapKegiatan += UKURAN_LAZY;
+            renderSubLaporan(batasLazyLapKegiatan, true);
+        }
+
+        function muatLebihLapPegawai() {
+            batasLazyLapPegawai += UKURAN_LAZY;
+            renderSubLaporan(batasLazyLapPegawai, true);
+        }
+
+        function muatLebihEmail() {
+            batasLazyEmail += UKURAN_LAZY;
+            renderRiwayatEmail(batasLazyEmail, true);
+        }
+
         async function muatDaftarPenilaian() {
             const idPrd = $('penilaian-pilih-periode').value;
             if (!idPrd) {
                 $('tbody-penilaian').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Pilih periode terlebih dahulu.</td></tr>';
+                renderKontrolLazy('lazy-penilaian', 0, 0, 'muatLebihPenilaian');
                 return;
             }
             $('tbody-penilaian').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Memuat daftar penilaian...</td></tr>';
             const res = await panggil('ambilDaftarPenilaian', token, idPrd);
             bisaNilaiPeriode = !!res.bisaNilai;
             dataPenilaian = res.daftar || [];
-            renderDaftarPenilaian();
+            batasLazyPenilaian = UKURAN_LAZY;
+            renderDaftarPenilaian(batasLazyPenilaian, true);
         }
 
-        function renderDaftarPenilaian() {
+        function ubahPredikatBaris(idxAsli, val) {
+            if (!dataPenilaian[idxAsli]) return;
+            dataPenilaian[idxAsli].predikat = String(val || '').trim().toUpperCase();
+        }
+
+        function ubahCatatanBaris(idxAsli, val) {
+            if (!dataPenilaian[idxAsli]) return;
+            dataPenilaian[idxAsli].catatan = String(val || '');
+        }
+
+        function renderDaftarPenilaian(batasBaru, pertahankanBatas) {
+            if (!pertahankanBatas) {
+                batasLazyPenilaian = Number(batasBaru || UKURAN_LAZY);
+            } else if (batasBaru) {
+                batasLazyPenilaian = Number(batasBaru);
+            }
             const q = teks($('cari-penilaian').value);
             const list = dataPenilaian.filter(p => !q || teks(p.nama_pegawai).indexOf(q) !== -1 || teks(p.nama_bidang_induk).indexOf(q) !== -1);
+            if ($('info-jumlah-penilaian')) {
+                $('info-jumlah-penilaian').textContent = list.length + ' dari ' + dataPenilaian.length + ' pegawai';
+            }
             const tbody = $('tbody-penilaian');
             if (!list.length) {
                 tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Belum ada pegawai pada bidang induk untuk dinilai.</td></tr>';
+                renderKontrolLazy('lazy-penilaian', 0, 0, 'muatLebihPenilaian');
                 return;
             }
-            tbody.innerHTML = list.map((p, idx) => {
+            const tampil = list.slice(0, batasLazyPenilaian);
+            const disAttr = bisaNilaiPeriode ? '' : 'disabled';
+            tbody.innerHTML = tampil.map(p => {
+                const idxAsli = dataPenilaian.indexOf(p);
                 const ringkasKeg = (p.kegiatan || []).map(k => k.nama_kegiatan + ' (' + k.nama_bidang + ': ' + k.persentase_hadir + '%)').join(', ') || 'Belum ada rekap kegiatan';
-                const predBadge = p.predikat ? '<span class="badge badge-sukses">' + esc(p.predikat) + '</span>' : '<span class="badge badge-netral">Belum</span>';
+                const selPred = '<select class="select-tabel-mini" ' + disAttr + ' onchange="ubahPredikatBaris(' + idxAsli + ',this.value)">' +
+                    '<option value=""' + (!p.predikat ? ' selected' : '') + '>-</option>' +
+                    '<option value="A"' + (p.predikat === 'A' ? ' selected' : '') + '>A</option>' +
+                    '<option value="B"' + (p.predikat === 'B' ? ' selected' : '') + '>B</option>' +
+                    '<option value="C"' + (p.predikat === 'C' ? ' selected' : '') + '>C</option>' +
+                    '<option value="D"' + (p.predikat === 'D' ? ' selected' : '') + '>D</option>' +
+                    '</select>';
+                const inpCat = '<input type="text" class="input-tabel-mini" maxlength="500" placeholder="Catatan..." ' + disAttr + ' value="' + esc(p.catatan || '') + '" oninput="ubahCatatanBaris(' + idxAsli + ',this.value)">';
                 return '<tr>' +
                     '<td data-label="Pegawai"><strong>' + esc(p.nama_pegawai) + '</strong></td>' +
                     '<td data-label="Bidang Induk">' + esc(p.nama_bidang_induk) + '</td>' +
@@ -3855,11 +4061,38 @@
                     '<td data-label="Hadir Efektif" class="mono-angka">' + esc(p.total_efektif) + '</td>' +
                     '<td data-label="Alpha" class="mono-angka">' + esc(p.total_alpha) + '</td>' +
                     '<td data-label="Persentase" class="mono-angka">' + (Number(p.total_wajib) > 0 ? esc(p.persentase_keseluruhan) + '%' : '-') + '</td>' +
-                    '<td data-label="Predikat">' + predBadge + '</td>' +
-                    '<td data-label="Catatan">' + esc(p.catatan || '-') + '</td>' +
-                    '<td data-label="Aksi" class="td-aksi"><button type="button" class="tombol tombol-utama tombol-kecil" onclick="bukaModalPenilaian(' + idx + ')">Nilai</button></td>' +
+                    '<td data-label="Predikat">' + selPred + '</td>' +
+                    '<td data-label="Catatan">' + inpCat + '</td>' +
+                    '<td data-label="Aksi" class="td-aksi"><button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaModalPenilaian(' + idxAsli + ')">Rincian</button></td>' +
                     '</tr>';
             }).join('');
+            renderKontrolLazy('lazy-penilaian', tampil.length, list.length, 'muatLebihPenilaian');
+        }
+
+        async function simpanPenilaianMasal(btn) {
+            const idPrd = $('penilaian-pilih-periode').value;
+            if (!idPrd) {
+                tampilkanToast('Pilih periode terlebih dahulu.', 'error');
+                return;
+            }
+            const items = dataPenilaian
+                .filter(p => p && ['A', 'B', 'C', 'D'].indexOf(String(p.predikat || '').toUpperCase()) !== -1)
+                .map(p => ({
+                    id_pegawai: p.id_pegawai,
+                    predikat: String(p.predikat).toUpperCase(),
+                    catatan: String(p.catatan || '').trim()
+                }));
+            if (!items.length) {
+                tampilkanToast('Pilih predikat (A, B, C, atau D) minimal pada satu pegawai sebelum menyimpan masal.', 'error');
+                return;
+            }
+            await denganLoading(btn, 'Menyimpan masal...', async () => {
+                const res = await panggil('simpanPenilaianMassal', token, idPrd, items);
+                await muatDaftarPenilaian();
+                sudahDimuat.dashboard = false;
+                sudahDimuat.laporan = false;
+                tampilkanToast('Berhasil menyimpan ' + res.tersimpan + ' data penilaian secara masal.', 'sukses');
+            });
         }
 
         function bukaModalPenilaian(idx) {
@@ -3917,7 +4150,7 @@
                 if ($('panel-lap-' + t)) $('panel-lap-' + t).classList.toggle('disembunyikan', t !== tab);
             });
             if (tab === 'email') muatRiwayatEmail();
-            else renderSubLaporan();
+            else renderSubLaporan(UKURAN_LAZY, false);
         }
 
         async function muatDataLaporan() {
@@ -3927,15 +4160,30 @@
                 id_kegiatan: $('lap-filter-kegiatan').value
             };
             dataLaporan = await panggil('ambilLaporanPSDM', token, filter);
-            renderSubLaporan();
+            batasLazyLapBidang = UKURAN_LAZY;
+            batasLazyLapKegiatan = UKURAN_LAZY;
+            batasLazyLapPegawai = UKURAN_LAZY;
+            renderSubLaporan(UKURAN_LAZY, false);
         }
 
-        function renderSubLaporan() {
+        function renderSubLaporan(batasBaru, pertahankanBatas) {
+            if (!pertahankanBatas) {
+                const b = Number(batasBaru || UKURAN_LAZY);
+                batasLazyLapBidang = b;
+                batasLazyLapKegiatan = b;
+                batasLazyLapPegawai = b;
+            } else if (batasBaru) {
+                if (tabLaporanAktif === 'bidang') batasLazyLapBidang = Number(batasBaru);
+                else if (tabLaporanAktif === 'kegiatan') batasLazyLapKegiatan = Number(batasBaru);
+                else if (tabLaporanAktif === 'pegawai') batasLazyLapPegawai = Number(batasBaru);
+            }
+
             const q = teks($('lap-cari-nama').value);
 
             const bList = (dataLaporan.perBidang || []).filter(x => !q || teks(x.nama_bidang).indexOf(q) !== -1);
-            $('tbody-lap-bidang').innerHTML = bList.length
-                ? bList.map(b => '<tr>' +
+            const bTampil = bList.slice(0, batasLazyLapBidang);
+            $('tbody-lap-bidang').innerHTML = bTampil.length
+                ? bTampil.map(b => '<tr>' +
                     '<td data-label="Bidang"><strong>' + esc(b.nama_bidang) + '</strong></td>' +
                     '<td data-label="Pegawai Induk" class="mono-angka">' + esc(b.jumlah_pegawai_induk) + '</td>' +
                     '<td data-label="Kegiatan" class="mono-angka">' + esc(b.jumlah_kegiatan) + '</td>' +
@@ -3947,10 +4195,12 @@
                     '<td data-label="Predikat" class="mono-angka">' + esc(b.penilaian_a + ' / ' + b.penilaian_b + ' / ' + b.penilaian_c + ' / ' + b.penilaian_d) + '</td>' +
                     '</tr>').join('')
                 : '<tr><td colspan="9" class="tabel-kosong">Belum ada data laporan bidang.</td></tr>';
+            renderKontrolLazy('lazy-lap-bidang', bTampil.length, bList.length, 'muatLebihLapBidang');
 
             const kList = (dataLaporan.perKegiatan || []).filter(x => !q || teks(x.nama_pegawai).indexOf(q) !== -1 || teks(x.nama_kegiatan).indexOf(q) !== -1);
-            $('tbody-lap-kegiatan').innerHTML = kList.length
-                ? kList.map(k => '<tr>' +
+            const kTampil = kList.slice(0, batasLazyLapKegiatan);
+            $('tbody-lap-kegiatan').innerHTML = kTampil.length
+                ? kTampil.map(k => '<tr>' +
                     '<td data-label="Periode" class="mono-angka">' + esc(k.periode_label) + '</td>' +
                     '<td data-label="Kegiatan"><strong>' + esc(k.nama_kegiatan) + '</strong></td>' +
                     '<td data-label="Bidang Penyelenggara">' + esc(k.nama_bidang_penyelenggara) + '</td>' +
@@ -3966,10 +4216,12 @@
                     '<td data-label="Predikat Induk"><span class="badge badge-sukses">' + esc(k.predikat_induk) + '</span></td>' +
                     '</tr>').join('')
                 : '<tr><td colspan="13" class="tabel-kosong">Belum ada data laporan kegiatan.</td></tr>';
+            renderKontrolLazy('lazy-lap-kegiatan', kTampil.length, kList.length, 'muatLebihLapKegiatan');
 
             const pList = (dataLaporan.perPegawai || []).filter(x => !q || teks(x.nama_pegawai).indexOf(q) !== -1 || teks(x.nama_bidang_induk).indexOf(q) !== -1);
-            $('tbody-lap-pegawai').innerHTML = pList.length
-                ? pList.map(p => {
+            const pTampil = pList.slice(0, batasLazyLapPegawai);
+            $('tbody-lap-pegawai').innerHTML = pTampil.length
+                ? pTampil.map(p => {
                     const idxAsli = (dataLaporan.perPegawai || []).indexOf(p);
                     return '<tr>' +
                         '<td data-label="Pegawai"><strong>' + esc(p.nama_pegawai) + '</strong></td>' +
@@ -3985,6 +4237,7 @@
                         '</tr>';
                 }).join('')
                 : '<tr><td colspan="10" class="tabel-kosong">Belum ada data rekapitulasi pegawai.</td></tr>';
+            renderKontrolLazy('lazy-lap-pegawai', pTampil.length, pList.length, 'muatLebihLapPegawai');
         }
 
         function bukaDetailPegawaiLaporan(idx) {
@@ -4030,14 +4283,18 @@
             URL.revokeObjectURL(url);
         }
 
-        async function muatRiwayatEmail() {
-            dataRiwayatEmail = await panggil('ambilRiwayatEmail', token);
+        function renderRiwayatEmail(batasBaru, pertahankanBatas) {
+            if (!pertahankanBatas) batasLazyEmail = Number(batasBaru || UKURAN_LAZY);
+            else if (batasBaru) batasLazyEmail = Number(batasBaru);
+
             const tbody = $('tbody-riwayat-email');
             if (!dataRiwayatEmail.length) {
                 tbody.innerHTML = '<tr><td colspan="6" class="tabel-kosong">Belum ada riwayat pengiriman email.</td></tr>';
+                renderKontrolLazy('lazy-riwayat-email', 0, 0, 'muatLebihEmail');
                 return;
             }
-            tbody.innerHTML = dataRiwayatEmail.map(e =>
+            const tampil = dataRiwayatEmail.slice(0, batasLazyEmail);
+            tbody.innerHTML = tampil.map(e =>
                 '<tr>' +
                 '<td data-label="Tanggal Kirim" class="mono-angka">' + esc(e.tanggal_kirim) + '</td>' +
                 '<td data-label="Pegawai"><strong>' + esc(e.nama_pegawai) + '</strong></td>' +
@@ -4047,6 +4304,13 @@
                 '<td data-label="Keterangan">' + esc(e.keterangan) + '</td>' +
                 '</tr>'
             ).join('');
+            renderKontrolLazy('lazy-riwayat-email', tampil.length, dataRiwayatEmail.length, 'muatLebihEmail');
+        }
+
+        async function muatRiwayatEmail() {
+            dataRiwayatEmail = await panggil('ambilRiwayatEmail', token);
+            batasLazyEmail = UKURAN_LAZY;
+            renderRiwayatEmail(batasLazyEmail, true);
         }
 
         async function kirimEmailLaporanPegawai(btn) {
