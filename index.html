@@ -42,8 +42,8 @@
         }
 
         /* ===== AKHIR BLOK: VARIABEL_TEMA ===== */
-		
-		/* ===== BLOK: KOMPONEN_UI ===== */
+
+        /* ===== BLOK: KOMPONEN_UI ===== */
         *,
         *::before,
         *::after {
@@ -99,36 +99,55 @@
         /* Login Layout */
         .halaman-login {
             min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px;
+            background:
+                radial-gradient(circle at 72% 16%, rgba(22, 163, 74, 0.42) 0%, rgba(16, 185, 129, 0.14) 30%, rgba(2, 14, 7, 0.96) 72%),
+                linear-gradient(135deg, #020b05 0%, #052e16 55%, #020b05 100%);
+        }
+
+        .login-shell {
+            width: 100%;
+            max-width: 920px;
+            background-color: var(--surface);
+            border-radius: 18px;
+            padding: 12px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.02fr 1fr;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
         }
 
         .panel-brand {
-            background-color: var(--secondary);
+            background: radial-gradient(circle at 90% 15%, #22c55e 0%, #15803d 42%, #064e3b 82%, #042f2e 100%);
             color: #FFFFFF;
-            padding: 56px;
+            border-radius: 12px;
+            padding: 40px 34px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 28px;
             position: relative;
             overflow: hidden;
         }
 
         .dekor-geometri {
             position: absolute;
-            right: -24px;
-            bottom: -24px;
-            width: 260px;
-            height: 260px;
-            color: var(--primary);
-            opacity: 0.16;
+            right: -28px;
+            bottom: -28px;
+            width: 240px;
+            height: 240px;
+            color: #BBF7D0;
+            opacity: 0.12;
             pointer-events: none;
         }
 
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             position: relative;
             z-index: 1;
         }
@@ -144,19 +163,28 @@
             justify-content: center;
         }
 
+        .panel-brand .brand-kotak-ikon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.94);
+            color: #064e3b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
         .brand-judul-utama {
-            font-size: 36px;
-            line-height: 44px;
-            letter-spacing: -0.5px;
+            font-size: 30px;
+            line-height: 36px;
+            letter-spacing: 0.4px;
             font-weight: 700;
-            margin: 0 0 12px 0;
+            margin: 0 0 8px 0;
         }
 
         .brand-sub {
-            font-size: 16px;
-            line-height: 24px;
-            margin: 0 0 28px 0;
-            color: #FFFFFF;
+            font-size: 13px;
+            line-height: 20px;
+            margin: 0 0 26px 0;
+            color: rgba(255, 255, 255, 0.88);
         }
 
         .daftar-keunggulan {
@@ -173,15 +201,15 @@
         .item-keunggulan {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 14px;
         }
 
         .ikon-keunggulan {
-            width: 32px;
-            height: 32px;
-            border-radius: var(--radius);
-            background-color: var(--primary);
-            color: #002109;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: #064e3b;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -191,45 +219,92 @@
 
         .judul-keunggulan {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             display: block;
             margin-bottom: 2px;
+            color: #FFFFFF;
         }
 
         .teks-keunggulan {
             font-size: 12px;
-            line-height: 16px;
+            line-height: 17px;
             display: block;
+            color: rgba(255, 255, 255, 0.82);
         }
 
         .panel-form-login {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 32px;
-            background-color: var(--bg);
+            padding: 40px 38px;
+            background-color: var(--surface);
         }
 
         .kartu-login {
             width: 100%;
-            max-width: 420px;
-            background-color: var(--surface);
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius);
-            padding: 32px;
-            box-shadow: var(--shadow-card);
+            max-width: 340px;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            box-shadow: none;
         }
 
         .kartu-login h2 {
-            margin: 0 0 6px 0;
-            font-size: 20px;
-            line-height: 28px;
-            font-weight: 600;
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            line-height: 30px;
+            font-weight: 700;
+            text-align: center;
+            color: #0f291e;
         }
 
-        .kartu-login p {
-            margin: 0 0 24px 0;
-            color: var(--text-sub);
+        .kartu-login .login-sub {
+            margin: 0 0 26px 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .kartu-login .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .kartu-login .input-teks {
+            background-color: #F1F5F2;
+            border: 1px solid #E2EBE4;
+            border-radius: 8px;
+            min-height: 42px;
+            font-size: 13px;
+            transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+        }
+
+        .kartu-login .input-teks:focus {
+            background-color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .btn-login-pill {
+            width: 100%;
+            margin-top: 10px;
+            min-height: 44px;
+            border-radius: 9999px;
+            background-color: #113829;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-login-pill:hover:not(:disabled) {
+            background-color: #0b261c;
+        }
+
+        .login-catatan {
+            margin: 18px 0 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
         }
 
         /* Main Workspace Layout */
@@ -911,23 +986,29 @@
         /* ===== BLOK: RESPONSIF_HP ===== */
         @media (max-width: 768px) {
             .halaman-login {
+                padding: 16px;
+            }
+
+            .login-shell {
                 grid-template-columns: 1fr;
+                padding: 8px;
+                border-radius: 14px;
             }
 
             .panel-brand {
                 padding: 24px 20px;
-                gap: 16px;
+                gap: 18px;
             }
 
             .brand-judul-utama {
-                font-size: 28px;
-                line-height: 34px;
+                font-size: 24px;
+                line-height: 30px;
             }
 
             .brand-sub {
-                font-size: 14px;
-                line-height: 20px;
-                margin-bottom: 12px;
+                font-size: 13px;
+                line-height: 19px;
+                margin-bottom: 16px;
             }
 
             .daftar-keunggulan {
@@ -935,12 +1016,11 @@
             }
 
             .panel-form-login {
-                padding: 20px 16px 36px 16px;
-                align-items: flex-start;
+                padding: 24px 16px 28px 16px;
             }
 
             .kartu-login {
-                padding: 20px;
+                max-width: 100%;
             }
 
             .sidebar {
@@ -1297,101 +1377,132 @@
             <polyline points="1 20 1 14 7 14"></polyline>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
         </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 12 12 17 22 12"></polyline>
+            <polyline points="2 17 12 22 22 17"></polyline>
+        </symbol>
+        <symbol id="icon-edit" viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </symbol>
+        <symbol id="icon-history" viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <polyline points="3 3 3 8 8 8"></polyline>
+            <polyline points="12 7 12 12 15 14"></polyline>
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+        </symbol>
+        <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+        </symbol>
     </svg>
     <!-- ===== AKHIR BLOK: SPRITE_SVG ===== -->
 
     <!-- ===== BLOK: HALAMAN_LOGIN ===== -->
     <section id="halaman-login" class="halaman-login">
-        <div class="panel-brand">
-            <svg class="dekor-geometri" viewBox="0 0 260 260" fill="none">
-                <rect x="90" y="20" width="140" height="140" rx="8" fill="currentColor"></rect>
-                <rect x="20" y="100" width="120" height="120" rx="8" stroke="currentColor" stroke-width="4"></rect>
-                <circle cx="190" cy="190" r="44" fill="currentColor"></circle>
-            </svg>
+        <div class="login-shell">
+            <div class="panel-brand">
+                <svg class="dekor-geometri" viewBox="0 0 260 260" fill="none">
+                    <rect x="90" y="20" width="140" height="140" rx="8" fill="currentColor"></rect>
+                    <rect x="20" y="100" width="120" height="120" rx="8" stroke="currentColor" stroke-width="4"></rect>
+                    <circle cx="190" cy="190" r="44" fill="currentColor"></circle>
+                </svg>
 
-            <div class="brand-logo">
-                <div class="brand-kotak-ikon">
-                    <svg class="ikon-svg">
-                        <use href="#icon-check-circle"></use>
-                    </svg>
+                <div class="brand-logo">
+                    <div class="brand-kotak-ikon">
+                        <svg class="ikon-svg">
+                            <use href="#icon-check-circle"></use>
+                        </svg>
+                    </div>
+                    <span style="font-size:18px;font-weight:700;letter-spacing:0.2px;">SIREKAP</span>
                 </div>
-                <span style="font-size:20px;font-weight:700;">SIREKAP</span>
+
+                <div style="position:relative;z-index:1;">
+                    <h1 class="brand-judul-utama">SELAMAT DATANG.</h1>
+                    <p class="brand-sub">Sistem terpadu rekapitulasi kehadiran dan penilaian kinerja pegawai
+                        antarbidang.</p>
+                    <ul class="daftar-keunggulan">
+                        <li class="item-keunggulan">
+                            <span class="ikon-keunggulan"><svg class="ikon-svg ikon-sm">
+                                    <use href="#icon-assignment"></use>
+                                </svg></span>
+                            <div>
+                                <span class="judul-keunggulan">Rekapitulasi Lintas Bidang</span>
+                                <span class="teks-keunggulan">Kehadiran dicatat per kegiatan oleh bidang penyelenggara
+                                    tanpa mengubah bidang induk pegawai.</span>
+                            </div>
+                        </li>
+                        <li class="item-keunggulan">
+                            <span class="ikon-keunggulan"><svg class="ikon-svg ikon-sm">
+                                    <use href="#icon-star"></use>
+                                </svg></span>
+                            <div>
+                                <span class="judul-keunggulan">Kewenangan Bidang Induk</span>
+                                <span class="teks-keunggulan">Kepala Bidang induk menilai kinerja pegawai berdasarkan
+                                    akumulasi kehadiran seluruh kegiatan.</span>
+                            </div>
+                        </li>
+                        <li class="item-keunggulan">
+                            <span class="ikon-keunggulan"><svg class="ikon-svg ikon-sm">
+                                    <use href="#icon-calendar"></use>
+                                </svg></span>
+                            <div>
+                                <span class="judul-keunggulan">Kontrol Periode Jelas</span>
+                                <span class="teks-keunggulan">Status periode Draft, Dibuka, dan Ditutup menjaga
+                                    integritas data rekapitulasi bulanan.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div style="font-size:12px;color:rgba(255,255,255,0.75);position:relative;z-index:1;">Portal
+                    Administrasi Kepegawaian</div>
             </div>
 
-            <div>
-                <h1 class="brand-judul-utama">SIREKAP</h1>
-                <p class="brand-sub">Sistem terpadu rekapitulasi kehadiran dan penilaian kinerja pegawai antarbidang.
-                </p>
-                <ul class="daftar-keunggulan">
-                    <li class="item-keunggulan">
-                        <span class="ikon-keunggulan"><svg class="ikon-svg ikon-sm">
-                                <use href="#icon-assignment"></use>
-                            </svg></span>
-                        <div>
-                            <span class="judul-keunggulan">Rekapitulasi Lintas Bidang Terstruktur</span>
-                            <span class="teks-keunggulan">Kehadiran dicatat per kegiatan oleh bidang penyelenggara tanpa
-                                mengubah bidang induk pegawai.</span>
+            <div class="panel-form-login">
+                <div class="kartu-login">
+                    <h2>Masuk ke<br>SIREKAP</h2>
+                    <p class="login-sub">Masukkan username dan password akun terdaftar.</p>
+                    <form id="form-login" novalidate>
+                        <div class="form-grup">
+                            <label for="input-username" class="form-label">Username</label>
+                            <input type="text" id="input-username" class="input-teks" required autocomplete="username"
+                                placeholder="Masukkan username Anda" maxlength="50">
                         </div>
-                    </li>
-                    <li class="item-keunggulan">
-                        <span class="ikon-keunggulan"><svg class="ikon-svg ikon-sm">
-                                <use href="#icon-star"></use>
-                            </svg></span>
-                        <div>
-                            <span class="judul-keunggulan">Kewenangan Penilaian Bidang Induk</span>
-                            <span class="teks-keunggulan">Kepala Bidang induk menilai kinerja pegawai berdasarkan
-                                akumulasi kehadiran seluruh kegiatan.</span>
+                        <div class="form-grup">
+                            <label for="input-password" class="form-label">Password</label>
+                            <div class="wadah-input-password">
+                                <input type="password" id="input-password" class="input-teks" required
+                                    autocomplete="current-password" placeholder="Masukkan password Anda"
+                                    maxlength="100">
+                                <button type="button" class="btn-intip-password"
+                                    onclick="togglePassword('input-password', this)" title="Lihat password"
+                                    aria-label="Lihat password">
+                                    <svg class="ikon-svg ikon-sm">
+                                        <use href="#icon-eye"></use>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
-                    </li>
-                    <li class="item-keunggulan">
-                        <span class="ikon-keunggulan"><svg class="ikon-svg ikon-sm">
-                                <use href="#icon-calendar"></use>
-                            </svg></span>
-                        <div>
-                            <span class="judul-keunggulan">Kontrol Periode yang Jelas</span>
-                            <span class="teks-keunggulan">Status periode Draft, Dibuka, dan Ditutup menjaga integritas
-                                data rekapitulasi bulanan.</span>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-
-            <div style="font-size:12px;position:relative;z-index:1;">Portal Administrasi Kepegawaian</div>
-        </div>
-
-        <div class="panel-form-login">
-            <div class="kartu-login">
-                <h2>Masuk ke SIREKAP</h2>
-                <p>Masukkan username dan password akun yang terdaftar.</p>
-                <form id="form-login" novalidate>
-                    <div class="form-grup">
-                        <label for="input-username" class="form-label">Username</label>
-                        <input type="text" id="input-username" class="input-teks" required autocomplete="username"
-                            maxlength="50">
-                    </div>
-                    <div class="form-grup">
-                        <label for="input-password" class="form-label">Password</label>
-                        <div class="wadah-input-password">
-                            <input type="password" id="input-password" class="input-teks" required
-                                autocomplete="current-password" maxlength="100">
-                            <button type="button" class="btn-intip-password"
-                                onclick="togglePassword('input-password', this)" title="Lihat password"
-                                aria-label="Lihat password">
-                                <svg class="ikon-svg ikon-sm">
-                                    <use href="#icon-eye"></use>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" id="btn-login" class="tombol tombol-utama"
-                        style="width:100%;margin-top:6px;">Masuk</button>
-                </form>
+                        <button type="submit" id="btn-login" class="tombol btn-login-pill">
+                            <span>Masuk</span>
+                            <svg class="ikon-svg ikon-sm">
+                                <use href="#icon-arrow-up-right"></use>
+                            </svg>
+                        </button>
+                    </form>
+                    <p class="login-catatan">Kendala akses? Hubungi Administrator Utama.</p>
+                </div>
             </div>
         </div>
     </section>
     <!-- ===== AKHIR BLOK: HALAMAN_LOGIN ===== -->
 
-	<!-- ===== BLOK: HALAMAN_UTAMA ===== -->
+    <!-- ===== BLOK: HALAMAN_UTAMA ===== -->
     <div id="halaman-utama" class="halaman-utama disembunyikan">
         <header class="bilah-atas-hp">
             <div class="bilah-hp-kiri">
@@ -1445,7 +1556,7 @@
                     <button type="button" class="nav-item" data-menu="kegiatan" id="nav-kegiatan"
                         onclick="bukaMenu('kegiatan')">
                         <svg class="ikon-svg">
-                            <use href="#icon-assignment"></use>
+                            <use href="#icon-layers"></use>
                         </svg>
                         <span>Master Kegiatan</span>
                     </button>
@@ -1466,14 +1577,14 @@
                     <button type="button" class="nav-item" data-menu="input-kehadiran" id="nav-input-kehadiran"
                         onclick="bukaMenu('input-kehadiran')">
                         <svg class="ikon-svg">
-                            <use href="#icon-rekap"></use>
+                            <use href="#icon-edit"></use>
                         </svg>
                         <span>Input Kehadiran</span>
                     </button>
                     <button type="button" class="nav-item" data-menu="riwayat-rekap" id="nav-riwayat-rekap"
                         onclick="bukaMenu('riwayat-rekap')">
                         <svg class="ikon-svg">
-                            <use href="#icon-rekap"></use>
+                            <use href="#icon-history"></use>
                         </svg>
                         <span>Riwayat Rekapitulasi</span>
                     </button>
@@ -1494,7 +1605,7 @@
                     <button type="button" class="nav-item" data-menu="pengguna" id="nav-pengguna"
                         onclick="bukaMenu('pengguna')">
                         <svg class="ikon-svg">
-                            <use href="#icon-users"></use>
+                            <use href="#icon-shield"></use>
                         </svg>
                         <span>Manajemen User</span>
                     </button>
@@ -1557,7 +1668,8 @@
                     <div class="kartu">
                         <span class="form-label">Penugasan Lintas Bidang</span>
                         <div class="angka-besar tabular" id="stat-lintas" data-kosongkan>0</div>
-                        <span class="label-kecil" id="stat-penugasan-ket" data-kosongkan>0 Penugasan tahun berjalan</span>
+                        <span class="label-kecil" id="stat-penugasan-ket" data-kosongkan>0 Penugasan tahun
+                            berjalan</span>
                     </div>
                     <div class="kartu">
                         <span class="form-label">Penilaian Terisi</span>
@@ -1568,7 +1680,8 @@
 
                 <div class="grid-2-kolom">
                     <div class="kartu">
-                        <h2 class="kartu-judul" id="judul-grafik-kehadiran">Kehadiran Efektif & Ketidakhadiran Per Bidang</h2>
+                        <h2 class="kartu-judul" id="judul-grafik-kehadiran">Kehadiran Efektif & Ketidakhadiran Per
+                            Bidang</h2>
                         <p class="kartu-sub">Akumulasi pada periode aktif</p>
                         <div class="wadah-grafik">
                             <canvas id="grafik-kehadiran" data-kosongkan></canvas>
@@ -1587,7 +1700,8 @@
                     <div class="toolbar" style="margin-bottom:12px;">
                         <div>
                             <h2 class="kartu-judul">Kehadiran Efektif & Ketidakhadiran Per Kegiatan</h2>
-                            <p class="kartu-sub" style="margin-bottom:0;">Akumulasi pada periode aktif per bidang penyelenggara</p>
+                            <p class="kartu-sub" style="margin-bottom:0;">Akumulasi pada periode aktif per bidang
+                                penyelenggara</p>
                         </div>
                         <select id="dash-filter-bidang-kegiatan" class="select-input input-pendek"
                             onchange="renderGrafikKegiatanAdmin()">
@@ -1826,15 +1940,15 @@
                             <input type="number" id="filter-tahun-penugasan" class="input-teks" style="max-width:130px;"
                                 placeholder="Tahun" oninput="cariPenugasanDebounced()">
                             <select id="filter-bidang-penugasan" class="select-input input-pendek"
-                                onchange="muatDataPenugasan(1, true)">
+                                onchange="filterTabelPenugasan(true)">
                                 <option value="">Semua Bidang</option>
                             </select>
                             <select id="filter-kegiatan-penugasan" class="select-input input-pendek"
-                                onchange="muatDataPenugasan(1, true)">
+                                onchange="filterTabelPenugasan(true)">
                                 <option value="">Semua Kegiatan</option>
                             </select>
                             <select id="filter-status-penugasan" class="select-input" style="max-width:160px;"
-                                onchange="muatDataPenugasan(1, true)">
+                                onchange="filterTabelPenugasan(true)">
                                 <option value="">Semua Status</option>
                                 <option value="Aktif">Aktif</option>
                                 <option value="Dibatalkan">Dibatalkan</option>
@@ -1863,7 +1977,7 @@
                             <tbody id="tbody-penugasan"></tbody>
                         </table>
                     </div>
-                    <div id="paginasi-penugasan" class="paginasi-bar disembunyikan" data-kosongkan></div>
+                    <div id="lazy-penugasan" class="lazy-bar disembunyikan" data-kosongkan></div>
                 </div>
             </section>
 
@@ -1894,8 +2008,12 @@
                     </div>
 
                     <div class="toolbar">
-                        <button type="button" id="btn-muat-form-rekap" class="tombol tombol-sekunder"
-                            onclick="muatDaftarInputRekap(this)">Muat Daftar Pegawai</button>
+                        <div class="kelompok-filter">
+                            <button type="button" id="btn-muat-form-rekap" class="tombol tombol-sekunder"
+                                onclick="muatDaftarInputRekap(this)">Muat Daftar Pegawai</button>
+                            <input type="search" id="cari-input-rekap" class="input-teks input-pendek"
+                                placeholder="Cari nama pegawai..." oninput="renderTabelInputRekap()">
+                        </div>
                         <div class="kelompok-filter" style="flex:0 1 auto;">
                             <input type="number" id="massal-wajib" class="input-teks" style="width:120px;" min="0"
                                 max="366" placeholder="Wajib hadir">
@@ -1947,11 +2065,11 @@
                     <div class="toolbar">
                         <div class="kelompok-filter">
                             <select id="filter-periode-riwayat" class="select-input input-pendek"
-                                onchange="muatRiwayatRekap(1, true)">
+                                onchange="filterTabelRiwayatRekap(1)">
                                 <option value="">Semua Periode</option>
                             </select>
                             <select id="filter-kegiatan-riwayat" class="select-input input-pendek"
-                                onchange="muatRiwayatRekap(1, true)">
+                                onchange="filterTabelRiwayatRekap(1)">
                                 <option value="">Semua Kegiatan</option>
                             </select>
                             <input type="search" id="cari-riwayat-rekap" class="input-teks input-pendek"
@@ -2234,7 +2352,8 @@
             </svg>
             <span>Penugasan</span>
         </button>
-        <button type="button" id="hp-tab-rekap" class="tab-item-hp" data-hp-menu="input-kehadiran" onclick="bukaMenu('input-kehadiran')">
+        <button type="button" id="hp-tab-rekap" class="tab-item-hp" data-hp-menu="input-kehadiran"
+            onclick="bukaMenu('input-kehadiran')">
             <svg class="ikon-svg ikon-sm">
                 <use href="#icon-rekap"></use>
             </svg>
@@ -2292,22 +2411,16 @@
         let dataBidang = [];
         let dataKegiatan = [];
         let dataPeriode = [];
-        const PER_HALAMAN_PENUGASAN = 10;
-        let dataPenugasan = [];
-        let halamanPenugasan = 1;
-        let totalPenugasan = 0;
-        let totalHalamanPenugasan = 1;
-        let cacheHalamanPenugasan = {};
+        const PER_HALAMAN_PENUGASAN = 20;
+        let dataPenugasanSemua = [];
+        let batasLazyPenugasan = PER_HALAMAN_PENUGASAN;
         let timerCariPenugasan = null;
         let reqIdPenugasan = 0;
         const PER_HALAMAN_RIWAYAT_REKAP = 20;
         let dataFormRekap = [];
         let bisaEditRekap = false;
-        let dataRiwayatRekap = [];
+        let dataRiwayatRekapSemua = [];
         let halamanRiwayatRekap = 1;
-        let totalRiwayatRekap = 0;
-        let totalHalamanRiwayatRekap = 1;
-        let cacheHalamanRiwayatRekap = {};
         let timerCariRiwayatRekap = null;
         let reqIdRiwayatRekap = 0;
         let dataPenilaian = [];
@@ -2584,9 +2697,9 @@
                 else if (namaMenu === 'bidang') await muatDataBidang();
                 else if (namaMenu === 'kegiatan') await muatDataKegiatan();
                 else if (namaMenu === 'periode') await muatDataPeriode();
-                else if (namaMenu === 'penugasan') await muatDataPenugasan(1, true);
+                else if (namaMenu === 'penugasan') await muatDataPenugasan();
                 else if (namaMenu === 'input-kehadiran') await muatDaftarInputRekap();
-                else if (namaMenu === 'riwayat-rekap') await muatRiwayatRekap(1, true);
+                else if (namaMenu === 'riwayat-rekap') await muatRiwayatRekap();
                 else if (namaMenu === 'penilaian') await muatDaftarPenilaian();
                 else if (namaMenu === 'laporan') await muatDataLaporan();
                 else if (namaMenu === 'pengguna') await muatDataPengguna();
@@ -2604,69 +2717,69 @@
 
             const proses = panggilGas('muatDataSemuaMenu', [tokenSesi, opsi])
                 .then(res => {
-                        if (!token || token !== tokenSesi || !sesiUser) return;
-                        if (res && res.sesiHabis) {
-                            keluarKeLogin(res.pesan);
-                            return;
-                        }
-                        if (!res || !res.ok || !res.data) return;
-                        const d = res.data;
+                    if (!token || token !== tokenSesi || !sesiUser) return;
+                    if (res && res.sesiHabis) {
+                        keluarKeLogin(res.pesan);
+                        return;
+                    }
+                    if (!res || !res.ok || !res.data) return;
+                    const d = res.data;
 
-                        if (Array.isArray(d.pegawai) && !sudahDimuat.pegawai) {
-                            dataPegawai = d.pegawai;
-                            filterTabelPegawai();
-                            sudahDimuat.pegawai = true;
-                        }
-                        if (Array.isArray(d.bidang) && !sudahDimuat.bidang) {
-                            dataBidang = d.bidang;
-                            filterTabelBidang();
-                            sudahDimuat.bidang = true;
-                        }
-                        if (Array.isArray(d.kegiatan) && !sudahDimuat.kegiatan) {
-                            dataKegiatan = d.kegiatan;
-                            filterTabelKegiatan();
-                            sudahDimuat.kegiatan = true;
-                        }
-                        if (Array.isArray(d.periode) && !sudahDimuat.periode) {
-                            dataPeriode = d.periode;
-                            renderTabelPeriode();
-                            sudahDimuat.periode = true;
-                        }
-                        if (d.penugasan && !sudahDimuat.penugasan) {
-                            terapkanHasilPenugasan(d.penugasan, '||||');
-                            sudahDimuat.penugasan = true;
-                        }
-                        if (d.formRekap && !sudahDimuat['input-kehadiran']) {
-                            bisaEditRekap = !!d.formRekap.bisaEdit;
-                            dataFormRekap = d.formRekap.daftar || [];
-                            renderTabelInputRekap();
-                            sudahDimuat['input-kehadiran'] = true;
-                        }
-                        if (d.riwayatRekap && !sudahDimuat['riwayat-rekap']) {
-                            terapkanHasilRiwayatRekap(d.riwayatRekap, '||');
-                            sudahDimuat['riwayat-rekap'] = true;
-                        }
-                        if (d.penilaian && !sudahDimuat.penilaian) {
-                            bisaNilaiPeriode = !!d.penilaian.bisaNilai;
-                            dataPenilaian = d.penilaian.daftar || [];
-                            renderDaftarPenilaian();
-                            sudahDimuat.penilaian = true;
-                        }
-                        if (d.laporan && !sudahDimuat.laporan) {
-                            dataLaporan = d.laporan;
-                            renderSubLaporan();
-                            sudahDimuat.laporan = true;
-                        }
-                        if (Array.isArray(d.pengguna) && !sudahDimuat.pengguna) {
-                            dataPengguna = d.pengguna;
-                            renderTabelPengguna();
-                            sudahDimuat.pengguna = true;
-                        }
-                    })
-                .catch(() => {})
+                    if (Array.isArray(d.pegawai) && !sudahDimuat.pegawai) {
+                        dataPegawai = d.pegawai;
+                        filterTabelPegawai();
+                        sudahDimuat.pegawai = true;
+                    }
+                    if (Array.isArray(d.bidang) && !sudahDimuat.bidang) {
+                        dataBidang = d.bidang;
+                        filterTabelBidang();
+                        sudahDimuat.bidang = true;
+                    }
+                    if (Array.isArray(d.kegiatan) && !sudahDimuat.kegiatan) {
+                        dataKegiatan = d.kegiatan;
+                        filterTabelKegiatan();
+                        sudahDimuat.kegiatan = true;
+                    }
+                    if (Array.isArray(d.periode) && !sudahDimuat.periode) {
+                        dataPeriode = d.periode;
+                        renderTabelPeriode();
+                        sudahDimuat.periode = true;
+                    }
+                    if (d.penugasan && !sudahDimuat.penugasan) {
+                        terapkanHasilPenugasan(d.penugasan);
+                        sudahDimuat.penugasan = true;
+                    }
+                    if (d.formRekap && !sudahDimuat['input-kehadiran']) {
+                        bisaEditRekap = !!d.formRekap.bisaEdit;
+                        dataFormRekap = d.formRekap.daftar || [];
+                        renderTabelInputRekap();
+                        sudahDimuat['input-kehadiran'] = true;
+                    }
+                    if (d.riwayatRekap && !sudahDimuat['riwayat-rekap']) {
+                        terapkanHasilRiwayatRekap(d.riwayatRekap);
+                        sudahDimuat['riwayat-rekap'] = true;
+                    }
+                    if (d.penilaian && !sudahDimuat.penilaian) {
+                        bisaNilaiPeriode = !!d.penilaian.bisaNilai;
+                        dataPenilaian = d.penilaian.daftar || [];
+                        renderDaftarPenilaian();
+                        sudahDimuat.penilaian = true;
+                    }
+                    if (d.laporan && !sudahDimuat.laporan) {
+                        dataLaporan = d.laporan;
+                        renderSubLaporan();
+                        sudahDimuat.laporan = true;
+                    }
+                    if (Array.isArray(d.pengguna) && !sudahDimuat.pengguna) {
+                        dataPengguna = d.pengguna;
+                        renderTabelPengguna();
+                        sudahDimuat.pengguna = true;
+                    }
+                })
+                .catch(() => { })
                 .finally(() => {
-                if (janjiPreload === proses) janjiPreload = null;
-            });
+                    if (janjiPreload === proses) janjiPreload = null;
+                });
 
             janjiPreload = proses;
             return proses;
@@ -2704,18 +2817,12 @@
             dataBidang = [];
             dataKegiatan = [];
             dataPeriode = [];
-            dataPenugasan = [];
-            halamanPenugasan = 1;
-            totalPenugasan = 0;
-            totalHalamanPenugasan = 1;
-            cacheHalamanPenugasan = {};
+            dataPenugasanSemua = [];
+            batasLazyPenugasan = PER_HALAMAN_PENUGASAN;
             if (timerCariPenugasan) { clearTimeout(timerCariPenugasan); timerCariPenugasan = null; }
             dataFormRekap = [];
-            dataRiwayatRekap = [];
+            dataRiwayatRekapSemua = [];
             halamanRiwayatRekap = 1;
-            totalRiwayatRekap = 0;
-            totalHalamanRiwayatRekap = 1;
-            cacheHalamanRiwayatRekap = {};
             if (timerCariRiwayatRekap) { clearTimeout(timerCariRiwayatRekap); timerCariRiwayatRekap = null; }
             dataPenilaian = [];
             dataLaporan = { perBidang: [], perKegiatan: [], perPegawai: [] };
@@ -2730,7 +2837,7 @@
 
             try { sessionStorage.removeItem(KUNCI_TOKEN); } catch (e) { }
             if (tLama) {
-                panggilGas('keluar', [tLama]).catch(() => {});
+                panggilGas('keluar', [tLama]).catch(() => { });
             }
 
             document.querySelectorAll('#halaman-utama tbody, [data-kosongkan]').forEach(el => {
@@ -3011,7 +3118,7 @@
     </script>
     <!-- ===== AKHIR BLOK: SCRIPT_DASHBOARD ===== -->
 
-	<!-- ===== BLOK: SCRIPT_MASTER ===== -->
+    <!-- ===== BLOK: SCRIPT_MASTER ===== -->
     <script>
         const PER_HALAMAN_MASTER = 15;
         let halamanPegawai = 1;
@@ -3484,85 +3591,93 @@
         function cariPenugasanDebounced() {
             if (timerCariPenugasan) clearTimeout(timerCariPenugasan);
             timerCariPenugasan = setTimeout(() => {
-                muatDataPenugasan(1, true);
-            }, 350);
+                filterTabelPenugasan(true);
+            }, 150);
         }
 
-        function terapkanHasilPenugasan(res, kunciFilter) {
-            if (cacheHalamanPenugasan.kunci !== kunciFilter) {
-                cacheHalamanPenugasan = { kunci: kunciFilter, halaman: {} };
+        async function muatSisaHalamanFallback_(fnName, resAwal, perHal) {
+            const totalHal = Number((resAwal && resAwal.totalHalaman) || 1);
+            if (totalHal <= 1) return Array.isArray(resAwal && resAwal.items) ? resAwal.items : [];
+            const semuaItems = (resAwal.items || []).slice();
+            const janji = [];
+            for (let h = 2; h <= totalHal; h++) {
+                janji.push(panggil(fnName, token, { halaman: h, perHalaman: perHal || 100 }));
             }
-            const hasil = {
-                items: Array.isArray(res && res.items) ? res.items : [],
-                halaman: Number((res && res.halaman) || 1),
-                total: Number((res && res.total) || 0),
-                totalHalaman: Number((res && res.totalHalaman) || 1)
-            };
-            cacheHalamanPenugasan.halaman[hasil.halaman] = hasil;
-            dataPenugasan = hasil.items;
-            halamanPenugasan = hasil.halaman;
-            totalPenugasan = hasil.total;
-            totalHalamanPenugasan = hasil.totalHalaman;
-            renderTabelPenugasan();
+            const hasilLain = await Promise.all(janji);
+            hasilLain.forEach(r => {
+                if (r && Array.isArray(r.items)) semuaItems.push(...r.items);
+            });
+            return semuaItems;
         }
 
-        async function muatDataPenugasan(halaman, paksaMuat) {
-            const targetHal = Math.max(1, Number(halaman || 1));
+        function terapkanHasilPenugasan(res) {
+            dataPenugasanSemua = Array.isArray(res && res.items) ? res.items.slice() : [];
+            batasLazyPenugasan = PER_HALAMAN_PENUGASAN;
+            filterTabelPenugasan(true);
+            if (res && Number(res.totalHalaman || 1) > 1) {
+                const reqIdSaatIni = reqIdPenugasan;
+                muatSisaHalamanFallback_('ambilPenugasan', res, Number(res.perHalaman || 10))
+                    .then(items => {
+                        if (reqIdSaatIni !== reqIdPenugasan || !token) return;
+                        dataPenugasanSemua = items;
+                        filterTabelPenugasan(false);
+                    })
+                    .catch(() => { });
+            }
+        }
+
+        async function muatDataPenugasan(paksaMuat) {
+            if (!paksaMuat && sudahDimuat.penugasan && dataPenugasanSemua.length) {
+                filterTabelPenugasan(false);
+                return;
+            }
+            const reqId = ++reqIdPenugasan;
+            const tbody = $('tbody-penugasan');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Memuat data penugasan...</td></tr>';
+            }
+            const res = await panggil('ambilPenugasan', token, { semua: true, perHalaman: 100 });
+            if (reqId !== reqIdPenugasan) return;
+            terapkanHasilPenugasan(res);
+        }
+
+        function muatLebihPenugasan() {
+            batasLazyPenugasan += PER_HALAMAN_PENUGASAN;
+            filterTabelPenugasan(false);
+        }
+
+        function filterTabelPenugasan(resetBatas) {
+            if (resetBatas !== false) {
+                batasLazyPenugasan = PER_HALAMAN_PENUGASAN;
+            }
             const thn = $('filter-tahun-penugasan') ? $('filter-tahun-penugasan').value.trim() : '';
             const bdg = $('filter-bidang-penugasan') ? $('filter-bidang-penugasan').value : '';
             const kgt = $('filter-kegiatan-penugasan') ? $('filter-kegiatan-penugasan').value : '';
             const st = $('filter-status-penugasan') ? $('filter-status-penugasan').value : '';
-            const cari = $('cari-penugasan') ? $('cari-penugasan').value.trim() : '';
-            const kunciFilter = [thn, bdg, kgt, st, cari.toLowerCase()].join('|');
+            const q = teks($('cari-penugasan') ? $('cari-penugasan').value.trim() : '');
 
-            if (paksaMuat || cacheHalamanPenugasan.kunci !== kunciFilter) {
-                cacheHalamanPenugasan = { kunci: kunciFilter, halaman: {} };
-            }
+            const filtered = dataPenugasanSemua.filter(pn => {
+                if (thn && Number(pn.tahun_penugasan) !== Number(thn)) return false;
+                if (bdg && String(pn.id_bidang_penugasan) !== String(bdg)) return false;
+                if (kgt && String(pn.id_kegiatan) !== String(kgt)) return false;
+                if (st && String(pn.status) !== String(st)) return false;
+                if (q && teks(pn.nama_pegawai).indexOf(q) === -1 && teks(pn.nama_kegiatan).indexOf(q) === -1) return false;
+                return true;
+            });
 
-            if (!paksaMuat && cacheHalamanPenugasan.halaman[targetHal]) {
-                const cached = cacheHalamanPenugasan.halaman[targetHal];
-                dataPenugasan = cached.items;
-                halamanPenugasan = cached.halaman;
-                totalPenugasan = cached.total;
-                totalHalamanPenugasan = cached.totalHalaman;
-                renderTabelPenugasan();
-                return;
-            }
-
-            const reqId = ++reqIdPenugasan;
-            const tbody = $('tbody-penugasan');
-            if (tbody) {
-                tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Memuat data penugasan halaman ' + targetHal + '...</td></tr>';
-            }
-
-            const filter = {
-                tahun: thn,
-                id_bidang: bdg,
-                id_kegiatan: kgt,
-                status: st,
-                cari: cari,
-                halaman: targetHal,
-                perHalaman: PER_HALAMAN_PENUGASAN
-            };
-            const res = await panggil('ambilPenugasan', token, filter);
-            if (reqId !== reqIdPenugasan) return;
-
-            terapkanHasilPenugasan(res, kunciFilter);
-        }
-
-        function renderTabelPenugasan() {
             if ($('info-jumlah-penugasan')) {
-                $('info-jumlah-penugasan').textContent = totalPenugasan + ' data';
+                $('info-jumlah-penugasan').textContent = filtered.length + ' data';
             }
             const tbody = $('tbody-penugasan');
-            if (!dataPenugasan.length) {
+            if (!filtered.length) {
                 tbody.innerHTML = '<tr><td colspan="9" class="tabel-kosong">Belum ada data penugasan.</td></tr>';
-                renderPaginasi('paginasi-penugasan', halamanPenugasan, totalHalamanPenugasan, totalPenugasan, PER_HALAMAN_PENUGASAN, 0, 'muatDataPenugasan');
+                renderKontrolLazy('lazy-penugasan', 0, 0, 'muatLebihPenugasan');
                 return;
             }
 
+            const tampil = filtered.slice(0, batasLazyPenugasan);
             const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            tbody.innerHTML = dataPenugasan.map(pn => {
+            tbody.innerHTML = tampil.map(pn => {
                 const badgeSt = pn.status === 'Aktif' ? 'badge-sukses' : 'badge-bahaya';
                 const lintasTag = pn.lintas_bidang ? ' <span class="badge badge-peringatan">Lintas Bidang</span>' : '';
                 const aksiHtml = bolehKelola
@@ -3586,7 +3701,7 @@
                     '<td data-label="Aksi" class="td-aksi">' + aksiHtml + '</td>' +
                     '</tr>';
             }).join('');
-            renderPaginasi('paginasi-penugasan', halamanPenugasan, totalHalamanPenugasan, totalPenugasan, PER_HALAMAN_PENUGASAN, dataPenugasan.length, 'muatDataPenugasan');
+            renderKontrolLazy('lazy-penugasan', tampil.length, filtered.length, 'muatLebihPenugasan');
         }
 
         function bukaFormPenugasan() {
@@ -3645,7 +3760,7 @@
             };
             await denganLoading($('btn-simpan-penugasan'), 'Menyimpan...', async () => {
                 await panggil('simpanPenugasan', token, payload);
-                await muatDataPenugasan(1, true);
+                await muatDataPenugasan(true);
                 sudahDimuat.dashboard = false;
                 sudahDimuat['input-kehadiran'] = false;
                 tutupModal();
@@ -3656,7 +3771,7 @@
         async function batalkanPenugasanItem(id, btn) {
             await denganLoading(btn, 'Membatalkan...', async () => {
                 await panggil('ubahStatusPenugasan', token, id, 'batalkan', { tanggal_selesai: hariIniServer || '' });
-                await muatDataPenugasan(halamanPenugasan, true);
+                await muatDataPenugasan(true);
                 sudahDimuat.dashboard = false;
                 sudahDimuat['input-kehadiran'] = false;
                 tampilkanToast('Penugasan dibatalkan. Riwayat kehadiran sebelumnya tetap tersimpan.', 'sukses');
@@ -3666,7 +3781,7 @@
         async function hapusPenugasanItem(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('ubahStatusPenugasan', token, id, 'hapus', {});
-                await muatDataPenugasan(halamanPenugasan, true);
+                await muatDataPenugasan(true);
                 sudahDimuat.dashboard = false;
                 sudahDimuat['input-kehadiran'] = false;
                 tampilkanToast('Penugasan dihapus.', 'sukses');
@@ -3743,8 +3858,17 @@
                 tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Tidak ada pegawai dengan penugasan aktif pada tahun periode ini.</td></tr>';
                 return;
             }
+            const q = teks($('cari-input-rekap') ? $('cari-input-rekap').value.trim() : '');
+            const list = q
+                ? dataFormRekap.filter(item => teks(item.nama_pegawai).indexOf(q) !== -1)
+                : dataFormRekap;
+            if (!list.length) {
+                tbody.innerHTML = '<tr><td colspan="10" class="tabel-kosong">Tidak ada pegawai yang sesuai dengan pencarian.</td></tr>';
+                return;
+            }
             const dis = bisaEditRekap ? '' : 'disabled';
-            tbody.innerHTML = dataFormRekap.map((item, idx) => {
+            tbody.innerHTML = list.map(item => {
+                const idx = dataFormRekap.indexOf(item);
                 const stTag = item.status_penugasan !== 'Aktif' ? ' <span class="badge badge-peringatan">Arsip</span>' : '';
                 return '<tr data-idx="' + idx + '">' +
                     '<td data-label="Pegawai"><strong>' + esc(item.nama_pegawai) + '</strong>' + stTag + '</td>' +
@@ -3804,113 +3928,74 @@
         function cariRiwayatRekapDebounced() {
             if (timerCariRiwayatRekap) clearTimeout(timerCariRiwayatRekap);
             timerCariRiwayatRekap = setTimeout(() => {
-                muatRiwayatRekap(1, true);
-            }, 350);
+                filterTabelRiwayatRekap(1);
+            }, 150);
         }
 
-        function terapkanHasilRiwayatRekap(res, kunciFilter) {
-            if (cacheHalamanRiwayatRekap.kunci !== kunciFilter) {
-                cacheHalamanRiwayatRekap = { kunci: kunciFilter, halaman: {} };
+        function terapkanHasilRiwayatRekap(res) {
+            dataRiwayatRekapSemua = Array.isArray(res && res.items) ? res.items.slice() : [];
+            filterTabelRiwayatRekap(1);
+            if (res && Number(res.totalHalaman || 1) > 1) {
+                const reqIdSaatIni = reqIdRiwayatRekap;
+                muatSisaHalamanFallback_('ambilRiwayatRekap', res, Number(res.perHalaman || 20))
+                    .then(items => {
+                        if (reqIdSaatIni !== reqIdRiwayatRekap || !token) return;
+                        dataRiwayatRekapSemua = items;
+                        filterTabelRiwayatRekap(halamanRiwayatRekap);
+                    })
+                    .catch(() => { });
             }
-            const hasil = {
-                items: Array.isArray(res && res.items) ? res.items : [],
-                halaman: Number((res && res.halaman) || 1),
-                total: Number((res && res.total) || 0),
-                totalHalaman: Number((res && res.totalHalaman) || 1)
-            };
-            cacheHalamanRiwayatRekap.halaman[hasil.halaman] = hasil;
-            dataRiwayatRekap = hasil.items;
-            halamanRiwayatRekap = hasil.halaman;
-            totalRiwayatRekap = hasil.total;
-            totalHalamanRiwayatRekap = hasil.totalHalaman;
-            renderRiwayatRekap();
         }
 
-        async function muatRiwayatRekap(halaman, paksaMuat) {
-            const targetHal = Math.max(1, Number(halaman || 1));
-            const idPrd = $('filter-periode-riwayat') ? $('filter-periode-riwayat').value : '';
-            const idKgt = $('filter-kegiatan-riwayat') ? $('filter-kegiatan-riwayat').value : '';
-            const cari = $('cari-riwayat-rekap') ? $('cari-riwayat-rekap').value.trim() : '';
-            const kunciFilter = [idPrd, idKgt, cari.toLowerCase()].join('|');
-
-            if (paksaMuat || cacheHalamanRiwayatRekap.kunci !== kunciFilter) {
-                cacheHalamanRiwayatRekap = { kunci: kunciFilter, halaman: {} };
-            }
-
-            if (!paksaMuat && cacheHalamanRiwayatRekap.halaman[targetHal]) {
-                const cached = cacheHalamanRiwayatRekap.halaman[targetHal];
-                dataRiwayatRekap = cached.items;
-                halamanRiwayatRekap = cached.halaman;
-                totalRiwayatRekap = cached.total;
-                totalHalamanRiwayatRekap = cached.totalHalaman;
-                renderRiwayatRekap();
+        async function muatRiwayatRekap(paksaMuat) {
+            if (!paksaMuat && sudahDimuat['riwayat-rekap'] && dataRiwayatRekapSemua.length) {
+                filterTabelRiwayatRekap(halamanRiwayatRekap || 1);
                 return;
             }
-
             const reqId = ++reqIdRiwayatRekap;
             const tbody = $('tbody-riwayat-rekap');
             if (tbody) {
-                tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Memuat data halaman ' + targetHal + '...</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Memuat data riwayat rekapitulasi...</td></tr>';
             }
-
-            const filter = {
-                id_periode: idPrd,
-                id_kegiatan: idKgt,
-                cari: cari,
-                halaman: targetHal,
-                perHalaman: PER_HALAMAN_RIWAYAT_REKAP
-            };
-            const res = await panggil('ambilRiwayatRekap', token, filter);
+            const res = await panggil('ambilRiwayatRekap', token, { semua: true, perHalaman: 100 });
             if (reqId !== reqIdRiwayatRekap) return;
-
-            terapkanHasilRiwayatRekap(res, kunciFilter);
+            terapkanHasilRiwayatRekap(res);
         }
 
-        function renderPaginasi(idWadah, halaman, totalHal, totalData, perHalaman, jmlTampil, namaFn) {
-            const wadah = $(idWadah);
-            if (!wadah) return;
-            if (totalData === 0) {
-                wadah.innerHTML = '';
-                wadah.classList.add('disembunyikan');
-                return;
-            }
-            wadah.classList.remove('disembunyikan');
-            const mulai = (halaman - 1) * perHalaman + 1;
-            const akhir = Math.min(totalData, mulai + jmlTampil - 1);
-            const daftarHal = buatDaftarHalaman(halaman, totalHal);
-
-            const tombolHal = daftarHal.map(h => {
-                if (h === '...') return '<span class="paginasi-ellipsis">...</span>';
-                const aktif = h === halaman;
-                return '<button type="button" class="tombol tombol-kecil ' + (aktif ? 'tombol-utama' : 'tombol-sekunder') + '" ' +
-                    (aktif ? 'aria-current="page" disabled' : 'onclick="' + namaFn + '(' + h + ')"') + '>' + h + '</button>';
-            }).join('');
-
-            wadah.innerHTML =
-                '<span class="paginasi-info tabular">Menampilkan ' + mulai + '–' + akhir + ' dari ' + totalData + ' data (Halaman ' + halaman + ' / ' + totalHal + ')</span>' +
-                '<div class="paginasi-kontrol">' +
-                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman <= 1 ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman - 1) + ')"') + '>Sebelumnya</button>' +
-                tombolHal +
-                '<button type="button" class="tombol tombol-sekunder tombol-kecil" ' + (halaman >= totalHal ? 'disabled' : 'onclick="' + namaFn + '(' + (halaman + 1) + ')"') + '>Berikutnya</button>' +
-                '</div>';
+        function pindahHalamanRiwayatRekap(hal) {
+            filterTabelRiwayatRekap(hal);
         }
 
-        function renderPaginasiRiwayatRekap() {
-            renderPaginasi('paginasi-riwayat-rekap', halamanRiwayatRekap, totalHalamanRiwayatRekap, totalRiwayatRekap, PER_HALAMAN_RIWAYAT_REKAP, dataRiwayatRekap.length, 'muatRiwayatRekap');
-        }
+        function filterTabelRiwayatRekap(halTarget) {
+            const idPrd = $('filter-periode-riwayat') ? $('filter-periode-riwayat').value : '';
+            const idKgt = $('filter-kegiatan-riwayat') ? $('filter-kegiatan-riwayat').value : '';
+            const q = teks($('cari-riwayat-rekap') ? $('cari-riwayat-rekap').value.trim() : '');
 
-        function renderRiwayatRekap() {
+            const filtered = dataRiwayatRekapSemua.filter(r => {
+                if (idPrd && String(r.id_periode) !== String(idPrd)) return false;
+                if (idKgt && String(r.id_kegiatan) !== String(idKgt)) return false;
+                if (q && teks(r.nama_pegawai).indexOf(q) === -1 && teks(r.nama_kegiatan).indexOf(q) === -1) return false;
+                return true;
+            });
+
             if ($('info-jumlah-riwayat-rekap')) {
-                $('info-jumlah-riwayat-rekap').textContent = totalRiwayatRekap + ' data';
+                $('info-jumlah-riwayat-rekap').textContent = filtered.length + ' data';
             }
             const tbody = $('tbody-riwayat-rekap');
-            if (!dataRiwayatRekap.length) {
+            if (!filtered.length) {
+                halamanRiwayatRekap = 1;
                 tbody.innerHTML = '<tr><td colspan="14" class="tabel-kosong">Belum ada riwayat rekapitulasi.</td></tr>';
-                renderPaginasiRiwayatRekap();
+                renderPaginasiLokal('paginasi-riwayat-rekap', 1, 1, 0, PER_HALAMAN_RIWAYAT_REKAP, 0, 'pindahHalamanRiwayatRekap');
                 return;
             }
+
+            const totalHal = Math.max(1, Math.ceil(filtered.length / PER_HALAMAN_RIWAYAT_REKAP));
+            halamanRiwayatRekap = Math.min(Math.max(1, Number(halTarget || halamanRiwayatRekap || 1)), totalHal);
+            const mulai = (halamanRiwayatRekap - 1) * PER_HALAMAN_RIWAYAT_REKAP;
+            const pageItems = filtered.slice(mulai, mulai + PER_HALAMAN_RIWAYAT_REKAP);
+
             const bolehHapus = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            tbody.innerHTML = dataRiwayatRekap.map(r =>
+            tbody.innerHTML = pageItems.map(r =>
                 '<tr>' +
                 '<td data-label="Periode" class="mono-angka">' + esc(r.bulan + '/' + r.tahun) + '</td>' +
                 '<td data-label="Pegawai"><strong>' + esc(r.nama_pegawai) + '</strong></td>' +
@@ -3930,13 +4015,14 @@
                     : '<span class="label-kecil">-</span>') + '</td>' +
                 '</tr>'
             ).join('');
-            renderPaginasiRiwayatRekap();
+            renderPaginasiLokal('paginasi-riwayat-rekap', halamanRiwayatRekap, totalHal, filtered.length, PER_HALAMAN_RIWAYAT_REKAP, pageItems.length, 'pindahHalamanRiwayatRekap');
         }
 
         async function hapusItemRekap(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusRekap', token, id);
-                await muatRiwayatRekap(halamanRiwayatRekap, true);
+                dataRiwayatRekapSemua = dataRiwayatRekapSemua.filter(r => String(r.ID) !== String(id));
+                filterTabelRiwayatRekap(halamanRiwayatRekap);
                 sudahDimuat.dashboard = false;
                 sudahDimuat['input-kehadiran'] = false;
                 sudahDimuat.penilaian = false;
