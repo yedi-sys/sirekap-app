@@ -739,6 +739,7 @@
         .pembungkus-tabel {
             width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         table.tabel-data {
@@ -962,6 +963,23 @@
         /* ===== AKHIR BLOK: KOMPONEN_UI ===== */
 
         /* ===== BLOK: RESPONSIF_TABLET ===== */
+        @media (max-width: 900px) and (min-width: 769px) {
+            .login-shell {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+                padding: 10px;
+            }
+
+            .panel-brand {
+                padding: 28px 24px;
+                gap: 20px;
+            }
+
+            .panel-form-login {
+                padding: 28px 24px 32px 24px;
+            }
+        }
+
         @media (max-width: 1023px) and (min-width: 769px) {
             .sidebar {
                 width: 210px;
@@ -969,15 +987,33 @@
 
             .area-konten {
                 margin-left: 210px;
+                width: calc(100% - 210px);
                 padding: 20px;
+            }
+
+            .kartu {
+                padding: 16px;
             }
 
             .grid-statistik {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
             }
 
             .grid-2-kolom {
                 grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .kelompok-filter .input-pendek {
+                max-width: none;
+                flex: 1 1 180px;
+            }
+
+            table.tabel-data thead th,
+            table.tabel-data tbody td {
+                padding: 10px 10px;
+                font-size: 12.5px;
             }
         }
 
@@ -1119,6 +1155,27 @@
                 max-width: none;
             }
 
+            #massal-wajib,
+            #massal-hadir {
+                width: 100% !important;
+            }
+
+            .wadah-grafik {
+                height: 220px;
+            }
+
+            .tab-strip {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 8px;
+            }
+
+            .tab-btn {
+                flex: 0 0 auto;
+                min-height: 40px;
+            }
+
             .input-teks,
             .select-input,
             .textarea-input,
@@ -1127,8 +1184,20 @@
                 font-size: 16px;
             }
 
+            .input-angka-tabel,
+            .select-tabel-mini,
+            .input-tabel-mini {
+                min-height: 40px;
+                font-size: 16px;
+            }
+
+            .input-tabel-mini {
+                min-width: 0;
+                width: 60%;
+            }
+
             .tombol-kecil {
-                min-height: 44px;
+                min-height: 42px;
                 font-size: 13px;
             }
 
@@ -1186,7 +1255,8 @@
             }
 
             .aksi-baris .tombol {
-                flex: 1;
+                flex: 1 1 calc(50% - 6px);
+                min-width: 110px;
             }
 
             /* Modal penuh di HP */
@@ -1511,7 +1581,7 @@
             </div>
             <div class="bilah-hp-kanan">
                 <button type="button" class="tombol tombol-sekunder tombol-kecil"
-                    onclick="bukaModalGantiPassword()">Sandii</button>
+                    onclick="bukaModalGantiPassword()">Sandi</button>
                 <button type="button" class="tombol tombol-bahaya tombol-kecil"
                     onclick="keluarKeLogin()">Keluar</button>
             </div>
@@ -2551,10 +2621,19 @@
             const sheet = $('bottom-sheet-hp');
             const panel = $('daftar-menu-sheet-hp');
             const items = Array.from(document.querySelectorAll('.sidebar .nav-item:not(.disembunyikan)'));
-            panel.innerHTML = items.map(btn => {
+            const headerHtml =
+                '<div style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px 4px;border-bottom:1px solid var(--border-soft);margin-bottom:4px;">' +
+                '<strong style="font-size:15px;">Menu Navigasi</strong>' +
+                '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="tutupBottomSheetHp()">Tutup</button>' +
+                '</div>';
+            panel.innerHTML = headerHtml + items.map(btn => {
                 const m = btn.getAttribute('data-menu');
                 const txt = btn.querySelector('span') ? btn.querySelector('span').textContent : btn.textContent;
-                return '<button type="button" class="nav-item ' + (m === menuAktif ? 'aktif' : '') + '" onclick="tutupBottomSheetHp();bukaMenu(\'' + esc(m) + '\')"><span>' + esc(txt) + '</span></button>';
+                const useEl = btn.querySelector('use');
+                const iconHref = useEl ? useEl.getAttribute('href') : '#icon-dashboard';
+                return '<button type="button" class="nav-item ' + (m === menuAktif ? 'aktif' : '') + '" onclick="tutupBottomSheetHp();bukaMenu(\'' + esc(m) + '\')">' +
+                    '<svg class="ikon-svg"><use href="' + esc(iconHref) + '"></use></svg>' +
+                    '<span>' + esc(txt) + '</span></button>';
             }).join('');
             sheet.classList.add('tampil');
         }
@@ -3356,12 +3435,17 @@
             e.preventDefault();
             const payload = { ID: $('bdg-id').value, nama_bidang: $('bdg-nama').value.trim() };
             await denganLoading($('btn-simpan-bidang'), 'Menyimpan...', async () => {
-                await panggil('simpanBidang', token, payload);
-                await muatDataBidang();
-                const awal = await panggil('muatAwal', token);
-                master = awal.master;
+                const tersimpan = await panggil('simpanBidang', token, payload);
+                const idx = dataBidang.findIndex(x => String(x.ID) === String(tersimpan.ID));
+                if (idx !== -1) {
+                    dataBidang[idx] = Object.assign({}, dataBidang[idx], tersimpan);
+                } else {
+                    dataBidang.push(Object.assign({}, tersimpan, { jumlah_pegawai: 0, jumlah_kegiatan: 0 }));
+                }
+                master.bidang = dataBidang.map(b => ({ ID: b.ID, nama_bidang: b.nama_bidang }));
                 isiSemuaDropdownMaster();
-                renderDashboard(awal.dashboard);
+                filterTabelBidang();
+                sudahDimuat.dashboard = false;
                 tutupModal();
                 tampilkanToast('Data bidang disimpan.', 'sukses');
             });
@@ -3376,9 +3460,10 @@
         async function eksekusiHapusBidang(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusBidang', token, id);
-                await muatDataBidang();
+                dataBidang = dataBidang.filter(b => String(b.ID) !== String(id));
                 master.bidang = dataBidang.map(b => ({ ID: b.ID, nama_bidang: b.nama_bidang }));
                 isiSemuaDropdownMaster();
+                filterTabelBidang();
                 sudahDimuat.dashboard = false;
                 tutupModal();
                 tampilkanToast('Bidang dihapus.', 'sukses');
@@ -3460,12 +3545,22 @@
                 id_bidang: $('kgt-bidang').value
             };
             await denganLoading($('btn-simpan-kegiatan'), 'Menyimpan...', async () => {
-                await panggil('simpanKegiatan', token, payload);
-                await muatDataKegiatan();
-                const awal = await panggil('muatAwal', token);
-                master = awal.master;
+                const tersimpan = await panggil('simpanKegiatan', token, payload);
+                const idx = dataKegiatan.findIndex(x => String(x.ID) === String(tersimpan.ID));
+                if (idx !== -1) {
+                    dataKegiatan[idx] = Object.assign({}, dataKegiatan[idx], tersimpan);
+                } else {
+                    dataKegiatan.push(Object.assign({}, tersimpan, { jumlah_penugasan_aktif: 0 }));
+                }
+                master.kegiatan = dataKegiatan.map(k => ({
+                    ID: k.ID,
+                    id_bidang: k.id_bidang,
+                    nama_bidang: k.nama_bidang,
+                    nama_kegiatan: k.nama_kegiatan
+                }));
                 isiSemuaDropdownMaster();
-                renderDashboard(awal.dashboard);
+                filterTabelKegiatan();
+                sudahDimuat.dashboard = false;
                 tutupModal();
                 tampilkanToast('Data kegiatan disimpan.', 'sukses');
             });
@@ -3480,10 +3575,16 @@
         async function eksekusiHapusKegiatan(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusKegiatan', token, id);
-                await muatDataKegiatan();
-                const awal = await panggil('muatAwal', token);
-                master = awal.master;
+                dataKegiatan = dataKegiatan.filter(k => String(k.ID) !== String(id));
+                master.kegiatan = dataKegiatan.map(k => ({
+                    ID: k.ID,
+                    id_bidang: k.id_bidang,
+                    nama_bidang: k.nama_bidang,
+                    nama_kegiatan: k.nama_kegiatan
+                }));
                 isiSemuaDropdownMaster();
+                filterTabelKegiatan();
+                sudahDimuat.dashboard = false;
                 tutupModal();
                 tampilkanToast('Kegiatan dihapus.', 'sukses');
             });
@@ -3545,6 +3646,15 @@
             bukaModal(p ? 'Ubah Periode' : 'Tambah Periode', bodyHtml, footHtml, false);
         }
 
+        function sinkronMasterPeriodeLokal_() {
+            dataPeriode.sort((a, b) => (Number(b.tahun) * 100 + Number(b.bulan)) - (Number(a.tahun) * 100 + Number(a.bulan)));
+            master.periode = dataPeriode.slice();
+            periodeAktifServer = dataPeriode.find(p => p.status === 'Dibuka') || dataPeriode[0] || null;
+            isiSemuaDropdownMaster();
+            renderTabelPeriode();
+            sudahDimuat.dashboard = false;
+        }
+
         async function submitPeriode(e) {
             e.preventDefault();
             const payload = {
@@ -3554,13 +3664,11 @@
                 status: $('prd-status').value
             };
             await denganLoading($('btn-simpan-periode'), 'Menyimpan...', async () => {
-                await panggil('simpanPeriode', token, payload);
-                await muatDataPeriode();
-                const awal = await panggil('muatAwal', token);
-                periodeAktifServer = awal.periodeAktif;
-                master = awal.master;
-                isiSemuaDropdownMaster();
-                renderDashboard(awal.dashboard);
+                const tersimpan = await panggil('simpanPeriode', token, payload);
+                const idx = dataPeriode.findIndex(x => String(x.ID) === String(tersimpan.ID));
+                if (idx !== -1) dataPeriode[idx] = tersimpan;
+                else dataPeriode.push(tersimpan);
+                sinkronMasterPeriodeLokal_();
                 tutupModal();
                 tampilkanToast('Periode berhasil disimpan.', 'sukses');
             });
@@ -3575,10 +3683,8 @@
         async function eksekusiHapusPeriode(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusPeriode', token, id);
-                await muatDataPeriode();
-                const awal = await panggil('muatAwal', token);
-                master = awal.master;
-                isiSemuaDropdownMaster();
+                dataPeriode = dataPeriode.filter(p => String(p.ID) !== String(id));
+                sinkronMasterPeriodeLokal_();
                 tutupModal();
                 tampilkanToast('Periode dihapus.', 'sukses');
             });
@@ -3770,8 +3876,13 @@
 
         async function batalkanPenugasanItem(id, btn) {
             await denganLoading(btn, 'Membatalkan...', async () => {
-                await panggil('ubahStatusPenugasan', token, id, 'batalkan', { tanggal_selesai: hariIniServer || '' });
-                await muatDataPenugasan(true);
+                const ubah = await panggil('ubahStatusPenugasan', token, id, 'batalkan', { tanggal_selesai: hariIniServer || '' });
+                const idx = dataPenugasanSemua.findIndex(x => String(x.ID) === String(id));
+                if (idx !== -1) {
+                    dataPenugasanSemua[idx].status = 'Dibatalkan';
+                    dataPenugasanSemua[idx].tanggal_selesai = String((ubah && ubah.tanggal_selesai) || hariIniServer || '').slice(0, 10);
+                }
+                filterTabelPenugasan(false);
                 sudahDimuat.dashboard = false;
                 sudahDimuat['input-kehadiran'] = false;
                 tampilkanToast('Penugasan dibatalkan. Riwayat kehadiran sebelumnya tetap tersimpan.', 'sukses');
@@ -3781,7 +3892,8 @@
         async function hapusPenugasanItem(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('ubahStatusPenugasan', token, id, 'hapus', {});
-                await muatDataPenugasan(true);
+                dataPenugasanSemua = dataPenugasanSemua.filter(x => String(x.ID) !== String(id));
+                filterTabelPenugasan(false);
                 sudahDimuat.dashboard = false;
                 sudahDimuat['input-kehadiran'] = false;
                 tampilkanToast('Penugasan dihapus.', 'sukses');
@@ -3901,6 +4013,14 @@
             }
             await denganLoading(btn, 'Menyimpan...', async () => {
                 const res = await panggil('simpanRekapKegiatan', token, idPrd, idKgt, dataFormRekap);
+                if (res && Array.isArray(res.items)) {
+                    const mapHasil = {};
+                    res.items.forEach(it => { mapHasil[String(it.id_penugasan)] = it; });
+                    dataFormRekap.forEach(row => {
+                        const h = mapHasil[String(row.id_penugasan)];
+                        if (h) row.id_rekap = h.id_rekap;
+                    });
+                }
                 sudahDimuat['riwayat-rekap'] = false;
                 sudahDimuat.dashboard = false;
                 sudahDimuat.penilaian = false;
@@ -4174,7 +4294,7 @@
             }
             await denganLoading(btn, 'Menyimpan masal...', async () => {
                 const res = await panggil('simpanPenilaianMassal', token, idPrd, items);
-                await muatDaftarPenilaian();
+                renderDaftarPenilaian(batasLazyPenilaian, true);
                 sudahDimuat.dashboard = false;
                 sudahDimuat.laporan = false;
                 tampilkanToast('Berhasil menyimpan ' + res.tersimpan + ' data penilaian secara masal.', 'sukses');
@@ -4185,9 +4305,9 @@
             const p = dataPenilaian[idx];
             if (!p) return;
             const rincianHtml = (p.kegiatan || []).length
-                ? '<table class="tabel-data" style="margin-bottom:14px;"><thead><tr><th>Kegiatan</th><th>Bidang Penyelenggara</th><th>Wajib</th><th>Efektif</th><th>Alpha</th><th>Persentase</th></tr></thead><tbody>' +
-                p.kegiatan.map(k => '<tr><td>' + esc(k.nama_kegiatan) + '</td><td>' + esc(k.nama_bidang) + '</td><td class="mono-angka">' + esc(k.wajib_hadir) + '</td><td class="mono-angka">' + esc(k.total_hadir_efektif) + '</td><td class="mono-angka">' + esc(k.alpha) + '</td><td class="mono-angka">' + esc(k.persentase_hadir) + '%</td></tr>').join('') +
-                '</tbody></table>'
+                ? '<div class="pembungkus-tabel" style="margin-bottom:14px;"><table class="tabel-data"><thead><tr><th>Kegiatan</th><th>Bidang Penyelenggara</th><th>Wajib</th><th>Efektif</th><th>Alpha</th><th>Persentase</th></tr></thead><tbody>' +
+                p.kegiatan.map(k => '<tr><td data-label="Kegiatan">' + esc(k.nama_kegiatan) + '</td><td data-label="Bidang Penyelenggara">' + esc(k.nama_bidang) + '</td><td data-label="Wajib" class="mono-angka">' + esc(k.wajib_hadir) + '</td><td data-label="Efektif" class="mono-angka">' + esc(k.total_hadir_efektif) + '</td><td data-label="Alpha" class="mono-angka">' + esc(k.alpha) + '</td><td data-label="Persentase" class="mono-angka">' + esc(k.persentase_hadir) + '%</td></tr>').join('') +
+                '</tbody></table></div>'
                 : '<p class="label-kecil" style="margin-bottom:14px;">Belum ada rincian kehadiran lintas bidang pada periode ini.</p>';
 
             const disAttr = bisaNilaiPeriode ? '' : 'disabled';
@@ -4220,8 +4340,14 @@
                 catatan: $('pnl-catatan').value.trim()
             };
             await denganLoading($('btn-simpan-penilaian'), 'Menyimpan...', async () => {
-                await panggil('simpanPenilaian', token, payload);
-                await muatDaftarPenilaian();
+                const tersimpan = await panggil('simpanPenilaian', token, payload);
+                const item = dataPenilaian.find(x => String(x.id_pegawai) === String(payload.id_pegawai));
+                if (item) {
+                    item.id_penilaian = String((tersimpan && tersimpan.ID) || item.id_penilaian || '');
+                    item.predikat = String(payload.predikat || '').toUpperCase();
+                    item.catatan = payload.catatan;
+                }
+                renderDaftarPenilaian(batasLazyPenilaian, true);
                 sudahDimuat.dashboard = false;
                 sudahDimuat.laporan = false;
                 tutupModal();
@@ -4330,7 +4456,7 @@
             const p = (dataLaporan.perPegawai || [])[idx];
             if (!p) return;
             const rows = (p.detail_kegiatan || []).map(d =>
-                '<tr><td>' + esc(d.periode_label) + '</td><td>' + esc(d.nama_kegiatan) + '</td><td>' + esc(d.nama_bidang_penyelenggara) + '</td><td class="mono-angka">' + esc(d.wajib_hadir) + '</td><td class="mono-angka">' + esc(d.total_hadir_efektif) + '</td><td class="mono-angka">' + esc(d.alpha) + '</td><td class="mono-angka">' + esc(d.persentase_hadir) + '%</td></tr>'
+                '<tr><td data-label="Periode" class="mono-angka">' + esc(d.periode_label) + '</td><td data-label="Kegiatan">' + esc(d.nama_kegiatan) + '</td><td data-label="Bidang Penyelenggara">' + esc(d.nama_bidang_penyelenggara) + '</td><td data-label="Wajib" class="mono-angka">' + esc(d.wajib_hadir) + '</td><td data-label="Efektif" class="mono-angka">' + esc(d.total_hadir_efektif) + '</td><td data-label="Alpha" class="mono-angka">' + esc(d.alpha) + '</td><td data-label="Persentase" class="mono-angka">' + esc(d.persentase_hadir) + '%</td></tr>'
             ).join('');
             const bodyHtml =
                 '<p><strong>Nama:</strong> ' + esc(p.nama_pegawai) + ' • <strong>Bidang Induk:</strong> ' + esc(p.nama_bidang_induk) + ' • <strong>Predikat:</strong> ' + esc(p.predikat) + '</p>' +
@@ -4512,8 +4638,17 @@
                 payload.Password = pw1;
             }
             await denganLoading($('btn-simpan-pengguna'), 'Menyimpan...', async () => {
-                await panggil('simpanPengguna', token, payload);
-                await muatDataPengguna();
+                const tersimpan = await panggil('simpanPengguna', token, payload);
+                const bObj = master.bidang.find(b => String(b.ID) === String(tersimpan.id_bidang));
+                const pObj = master.pegawai.find(p => String(p.ID) === String(tersimpan.id_pegawai));
+                const enriched = Object.assign({}, tersimpan, {
+                    nama_bidang: bObj ? bObj.nama_bidang : '-',
+                    nama_pegawai: pObj ? pObj.nama_pegawai : '-'
+                });
+                const idx = dataPengguna.findIndex(x => String(x.ID) === String(enriched.ID));
+                if (idx !== -1) dataPengguna[idx] = enriched;
+                else dataPengguna.push(enriched);
+                renderTabelPengguna();
                 tutupModal();
                 tampilkanToast('Akun pengguna berhasil disimpan.', 'sukses');
             });
@@ -4552,7 +4687,9 @@
         async function gantiStatusAkun(id, statusBaru, btn) {
             await denganLoading(btn, 'Memproses...', async () => {
                 await panggil('ubahStatusPengguna', token, id, statusBaru);
-                await muatDataPengguna();
+                const u = dataPengguna.find(x => String(x.ID) === String(id));
+                if (u) u.Status = statusBaru;
+                renderTabelPengguna();
                 tampilkanToast('Status akun diperbarui menjadi ' + statusBaru + '.', 'sukses');
             });
         }
@@ -4560,7 +4697,8 @@
         async function hapusAkunPengguna(id, btn) {
             await denganLoading(btn, 'Menghapus...', async () => {
                 await panggil('hapusPengguna', token, id);
-                await muatDataPengguna();
+                dataPengguna = dataPengguna.filter(x => String(x.ID) !== String(id));
+                renderTabelPengguna();
                 tampilkanToast('Akun pengguna dihapus.', 'sukses');
             });
         }
