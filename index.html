@@ -96,7 +96,33 @@
             height: 16px;
         }
 
-        /* Login Layout */
+        .logo-alkahfi {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: var(--surface);
+            padding: 3px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .logo-alkahfi-login {
+            display: block;
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 12px auto;
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .logo-alkahfi-sidebar {
+            width: 40px;
+            height: 40px;
+            padding: 2px;
+        }
+
+        /* Login Layout — selaras warna dashboard */
         .halaman-login {
             min-height: 100vh;
             display: flex;
@@ -104,24 +130,25 @@
             justify-content: center;
             padding: 28px 20px;
             background:
-                radial-gradient(circle at 72% 16%, rgba(22, 163, 74, 0.42) 0%, rgba(16, 185, 129, 0.14) 30%, rgba(2, 14, 7, 0.96) 72%),
-                linear-gradient(135deg, #020b05 0%, #052e16 55%, #020b05 100%);
+                radial-gradient(circle at 80% 15%, rgba(22, 163, 74, 0.14) 0%, transparent 45%),
+                linear-gradient(160deg, var(--bg) 0%, var(--surface-mid) 100%);
         }
 
         .login-shell {
             width: 100%;
             max-width: 920px;
             background-color: var(--surface);
-            border-radius: 18px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
             padding: 12px;
             display: grid;
             grid-template-columns: 1.02fr 1fr;
-            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+            box-shadow: var(--shadow-card);
             overflow: hidden;
         }
 
         .panel-brand {
-            background: radial-gradient(circle at 90% 15%, #22c55e 0%, #15803d 42%, #064e3b 82%, #042f2e 100%);
+            background: linear-gradient(155deg, var(--primary) 0%, var(--secondary) 65%, var(--text-main) 100%);
             color: #FFFFFF;
             border-radius: 12px;
             padding: 40px 34px;
@@ -139,8 +166,8 @@
             bottom: -28px;
             width: 240px;
             height: 240px;
-            color: #BBF7D0;
-            opacity: 0.12;
+            color: var(--success-bg);
+            opacity: 0.16;
             pointer-events: none;
         }
 
@@ -157,7 +184,7 @@
             height: 40px;
             border-radius: var(--radius);
             background-color: var(--primary);
-            color: #002109;
+            color: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -167,9 +194,9 @@
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background-color: rgba(255, 255, 255, 0.94);
-            color: #064e3b;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background-color: var(--surface);
+            color: var(--secondary);
+            box-shadow: var(--shadow-card);
         }
 
         .brand-judul-utama {
@@ -184,7 +211,7 @@
             font-size: 13px;
             line-height: 20px;
             margin: 0 0 26px 0;
-            color: rgba(255, 255, 255, 0.88);
+            color: var(--success-bg);
         }
 
         .daftar-keunggulan {
@@ -208,8 +235,8 @@
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background-color: rgba(255, 255, 255, 0.92);
-            color: #064e3b;
+            background-color: var(--surface);
+            color: var(--secondary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -229,7 +256,7 @@
             font-size: 12px;
             line-height: 17px;
             display: block;
-            color: rgba(255, 255, 255, 0.82);
+            color: var(--success-bg);
         }
 
         .panel-form-login {
@@ -255,33 +282,33 @@
             line-height: 30px;
             font-weight: 700;
             text-align: center;
-            color: #0f291e;
+            color: var(--text-main);
         }
 
         .kartu-login .login-sub {
             margin: 0 0 26px 0;
             font-size: 13px;
-            color: var(--text-muted);
+            color: var(--text-sub);
             text-align: center;
         }
 
         .kartu-login .form-label {
             font-size: 12px;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--text-main);
         }
 
         .kartu-login .input-teks {
-            background-color: #F1F5F2;
-            border: 1px solid #E2EBE4;
-            border-radius: 8px;
+            background-color: var(--surface-low);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
             min-height: 42px;
             font-size: 13px;
             transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
         }
 
         .kartu-login .input-teks:focus {
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             border-color: var(--primary);
         }
 
@@ -290,14 +317,14 @@
             margin-top: 10px;
             min-height: 44px;
             border-radius: 9999px;
-            background-color: #113829;
+            background-color: var(--secondary);
             color: #FFFFFF;
             font-weight: 600;
             font-size: 14px;
         }
 
         .btn-login-pill:hover:not(:disabled) {
-            background-color: #0b261c;
+            background-color: var(--primary-hover);
         }
 
         .login-catatan {
@@ -1529,12 +1556,13 @@
                     </ul>
                 </div>
 
-                <div style="font-size:12px;color:rgba(255,255,255,0.75);position:relative;z-index:1;">Portal
+                <div style="font-size:12px;color:var(--success-bg);position:relative;z-index:1;">Portal
                     Administrasi Kepegawaian</div>
             </div>
 
             <div class="panel-form-login">
                 <div class="kartu-login">
+                    <img id="logo-alkahfi-login" class="logo-alkahfi logo-alkahfi-login disembunyikan" alt="Logo Al Kahfi">
                     <h2>Masuk ke<br>SIREKAP</h2>
                     <p class="login-sub">Masukkan username dan password akun terdaftar.</p>
                     <form id="form-login" novalidate>
@@ -1572,7 +1600,7 @@
     </section>
     <!-- ===== AKHIR BLOK: HALAMAN_LOGIN ===== -->
 
-    <!-- ===== BLOK: HALAMAN_UTAMA ===== -->
+   <!-- ===== BLOK: HALAMAN_UTAMA ===== -->
     <div id="halaman-utama" class="halaman-utama disembunyikan">
         <header class="bilah-atas-hp">
             <div class="bilah-hp-kiri">
@@ -1590,6 +1618,7 @@
         <aside class="sidebar">
             <div class="sidebar-atas">
                 <div class="sidebar-brand">
+                    <img id="logo-alkahfi-sidebar" class="logo-alkahfi logo-alkahfi-sidebar disembunyikan" alt="Logo Al Kahfi">
                     <div class="brand-kotak-ikon">
                         <svg class="ikon-svg">
                             <use href="#icon-check-circle"></use>
@@ -2468,6 +2497,8 @@
     <script>
         // GANTI URL DI BAWAH INI DENGAN URL WEB APP APPS SCRIPT (/exec) ANDA
         const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby5UJvkYe2NHOjyGmP-MNWVxM__V3xFakLEtIurRMT2wR0YsiAAOWJ_PAR4iNLX-7Bt/exec';
+        // Isi dengan URL atau data:image/png;base64,... logo Al Kahfi kamu
+        const LOGO_AL_KAHFI_URL = '';
         const KUNCI_TOKEN = 'SIREKAP_SESSION_TOKEN';
         let token = '';
         let sesiUser = null;
@@ -2521,6 +2552,21 @@
 
         const $ = id => document.getElementById(id);
         const teks = v => String(v === null || v === undefined ? '' : v).toLowerCase();
+
+        function terapkanLogoAlKahfi() {
+            const url = String(LOGO_AL_KAHFI_URL || '').trim();
+            ['logo-alkahfi-login', 'logo-alkahfi-sidebar'].forEach(id => {
+                const img = $(id);
+                if (!img) return;
+                if (url) {
+                    img.src = url;
+                    img.classList.remove('disembunyikan');
+                } else {
+                    img.removeAttribute('src');
+                    img.classList.add('disembunyikan');
+                }
+            });
+        }
 
         function esc(s) {
             return String(s === null || s === undefined ? '' : s)
@@ -2879,6 +2925,7 @@
             $('halaman-login').classList.add('disembunyikan');
             $('halaman-utama').classList.remove('disembunyikan');
             $('tab-bar-hp').classList.remove('disembunyikan');
+            terapkanLogoAlKahfi();
             await bukaMenu('dashboard');
             renderDashboard(dataAwal.dashboard);
             preloadSemuaMenu();
@@ -2939,6 +2986,7 @@
             $('tab-bar-hp').classList.add('disembunyikan');
             $('halaman-utama').classList.add('disembunyikan');
             $('halaman-login').classList.remove('disembunyikan');
+            terapkanLogoAlKahfi();
             $('input-password').value = '';
             if (pesan) tampilkanToast(pesan, 'error');
         }
@@ -3000,6 +3048,7 @@
         });
 
         document.addEventListener('DOMContentLoaded', async function () {
+            terapkanLogoAlKahfi();
             let tersimpan = '';
             try { tersimpan = sessionStorage.getItem(KUNCI_TOKEN) || ''; } catch (e) { }
             if (!tersimpan) return;
