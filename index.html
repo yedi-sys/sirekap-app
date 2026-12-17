@@ -2548,6 +2548,20 @@
 
         function terapkanLogoAlKahfi() {
             const url = String(LOGO_AL_KAHFI_URL || '').trim();
+            let favicon = $('favicon-alkahfi');
+            if (!favicon) {
+                favicon = document.createElement('link');
+                favicon.id = 'favicon-alkahfi';
+                favicon.rel = 'icon';
+                document.head.appendChild(favicon);
+            }
+            if (url) {
+                favicon.type = url.indexOf('image/jpeg') !== -1 || url.indexOf('.jpg') !== -1 ? 'image/jpeg' : 'image/png';
+                favicon.href = url;
+            } else {
+                favicon.removeAttribute('href');
+            }
+
             ['logo-alkahfi-login', 'logo-alkahfi-sidebar'].forEach(id => {
                 const img = $(id);
                 if (!img) return;
