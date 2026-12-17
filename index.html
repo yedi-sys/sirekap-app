@@ -43,7 +43,7 @@
 
         /* ===== AKHIR BLOK: VARIABEL_TEMA ===== */
 
-       /* ===== BLOK: KOMPONEN_UI ===== */
+        /* ===== BLOK: KOMPONEN_UI ===== */
         *,
         *::before,
         *::after {
@@ -1552,12 +1552,14 @@
                     </ul>
                 </div>
 
-                <div style="font-size:12px;color:var(--success-bg);position:relative;z-index:1;">© 2026 Yedi. Built with Agentic AI</div>
+                <div style="font-size:12px;color:var(--success-bg);position:relative;z-index:1;">© 2026 Yedi. Built with
+                    Agentic AI</div>
             </div>
 
             <div class="panel-form-login">
                 <div class="kartu-login">
-                    <img id="logo-alkahfi-login" class="logo-alkahfi logo-alkahfi-login disembunyikan" alt="Logo Al Kahfi">
+                    <img id="logo-alkahfi-login" class="logo-alkahfi logo-alkahfi-login disembunyikan"
+                        alt="Logo Al Kahfi">
                     <h2>Masuk ke<br>SIREKAP</h2>
                     <p class="login-sub">Masukkan username dan password akun terdaftar.</p>
                     <form id="form-login" novalidate>
@@ -1595,7 +1597,7 @@
     </section>
     <!-- ===== AKHIR BLOK: HALAMAN_LOGIN ===== -->
 
-   <!-- ===== BLOK: HALAMAN_UTAMA ===== -->
+    <!-- ===== BLOK: HALAMAN_UTAMA ===== -->
     <div id="halaman-utama" class="halaman-utama disembunyikan">
         <header class="bilah-atas-hp">
             <div class="bilah-hp-kiri">
@@ -1613,7 +1615,8 @@
         <aside class="sidebar">
             <div class="sidebar-atas">
                 <div class="sidebar-brand">
-                    <img id="logo-alkahfi-sidebar" class="logo-alkahfi logo-alkahfi-sidebar disembunyikan" alt="Logo Al Kahfi">
+                    <img id="logo-alkahfi-sidebar" class="logo-alkahfi logo-alkahfi-sidebar disembunyikan"
+                        alt="Logo Al Kahfi">
                     <div>
                         <span class="sidebar-nama">SIREKAP AL KAHFI</span>
                         <span id="sidebar-role-label" class="sidebar-role"></span>
@@ -3104,32 +3107,60 @@
             renderGrafikKegiatanAdmin();
         }
 
+        function hitungPersenSkala100_(val, totWajib) {
+            const w = Number(totWajib || 0);
+            const v = Number(val || 0);
+            if (w <= 0 || v <= 0) return 0;
+            const pct = Number(((v / w) * 100).toFixed(1));
+            return Math.min(100, Math.max(0, pct));
+        }
+
         function renderBarChartKehadiran(ctx, chartSebelumnya, dataBatang, labelFn) {
             if (!ctx || typeof Chart === 'undefined') return chartSebelumnya;
             if (chartSebelumnya) chartSebelumnya.destroy();
+
+            const dataEfektifPct = dataBatang.map(x => hitungPersenSkala100_(x.total_efektif, x.total_wajib));
+            const dataSakitIzinPct = dataBatang.map(x => hitungPersenSkala100_(x.total_sakit_izin, x.total_wajib));
+            const dataAlphaPct = dataBatang.map(x => hitungPersenSkala100_(x.total_alpha, x.total_wajib));
+
             return new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: dataBatang.map(labelFn),
                     datasets: [
-                        { label: 'Hadir Efektif', data: dataBatang.map(x => x.total_efektif), backgroundColor: '#16A34A' },
-                        { label: 'Sakit & Izin', data: dataBatang.map(x => x.total_sakit_izin), backgroundColor: '#FACC15' },
-                        { label: 'Alpha', data: dataBatang.map(x => x.total_alpha), backgroundColor: '#BA1A1A' }
+                        { label: 'Hadir Efektif (%)', data: dataEfektifPct, backgroundColor: '#16A34A' },
+                        { label: 'Sakit & Izin (%)', data: dataSakitIzinPct, backgroundColor: '#FACC15' },
+                        { label: 'Alpha (%)', data: dataAlphaPct, backgroundColor: '#BA1A1A' }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            min: 10,
+                            max: 100,
+                            ticks: {
+                                stepSize: 10,
+                                callback: function (value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
                     plugins: {
                         tooltip: {
                             callbacks: {
                                 label: function (c) {
-                                    const val = Number(c.parsed.y || 0);
+                                    const pctVal = Number(c.parsed.y || 0).toFixed(1);
                                     const item = dataBatang[c.dataIndex] || {};
                                     const totWajib = Number(item.total_wajib || 0);
                                     const jmlPeserta = Number(item.jumlah_peserta || 0);
-                                    const pct = totWajib > 0 ? ((val / totWajib) * 100).toFixed(1) : '0.0';
-                                    return c.dataset.label + ': ' + val + ' (' + pct + '% dari ' + jmlPeserta + ' pegawai)';
+                                    let rawCount = 0;
+                                    if (c.datasetIndex === 0) rawCount = Number(item.total_efektif || 0);
+                                    else if (c.datasetIndex === 1) rawCount = Number(item.total_sakit_izin || 0);
+                                    else rawCount = Number(item.total_alpha || 0);
+                                    return c.dataset.label.replace(' (%)', '') + ': ' + pctVal + '% (' + rawCount + '/' + totWajib + ' dari ' + jmlPeserta + ' pegawai)';
                                 }
                             }
                         }
