@@ -659,6 +659,72 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .grid-form-2 .form-grup {
+            margin-bottom: 0;
+        }
+
+        .toolbar-chk-penugasan {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 0.85fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .bar-pilih-semua-chk {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 9px 12px;
+            background-color: var(--surface-low);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: var(--radius) var(--radius) 0 0;
+            font-size: 13px;
+        }
+
+        .wadah-chk-pegawai {
+            height: clamp(220px, 34vh, 300px);
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 0 0 var(--radius) var(--radius);
+            padding: 4px 10px;
+            background-color: var(--surface);
+        }
+
+        .item-chk-pegawai {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 4px;
+            border-bottom: 1px solid var(--border-soft);
+            cursor: pointer;
+        }
+
+        .item-chk-pegawai:last-child {
+            border-bottom: none;
+        }
+
+        .item-chk-kiri {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .item-chk-jabatan {
+            font-size: 11px;
+            color: var(--text-sub);
+            background-color: var(--surface-mid);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .petunjuk-sandi {
@@ -903,11 +969,11 @@
         }
 
         .modal-besar {
-            max-width: 780px;
+            max-width: 760px;
         }
 
         .modal-header {
-            padding: 18px 22px;
+            padding: 16px 22px;
             border-bottom: 1px solid var(--border-soft);
             display: flex;
             align-items: center;
@@ -922,7 +988,7 @@
         }
 
         .modal-body {
-            padding: 20px 22px;
+            padding: 18px 22px;
             overflow-y: auto;
             flex: 1;
         }
@@ -1162,6 +1228,20 @@
 
             .grid-form-2 {
                 grid-template-columns: 1fr;
+            }
+
+            .toolbar-chk-penugasan {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .wadah-chk-pegawai {
+                height: clamp(240px, 42vh, 380px);
+            }
+
+            .item-chk-pegawai {
+                flex-wrap: wrap;
+                gap: 4px 10px;
             }
 
             .toolbar {
@@ -3070,7 +3150,7 @@
     </script>
     <!-- ===== AKHIR BLOK: SCRIPT_CORE ===== -->
 
-<!-- ===== BLOK: SCRIPT_DASHBOARD ===== -->
+    <!-- ===== BLOK: SCRIPT_DASHBOARD ===== -->
     <script>
         function renderDashboard(dash) {
             if (!dash) return;
@@ -3430,6 +3510,7 @@
                 master.pegawai = dataPegawai.map(p => ({
                     ID: p.ID,
                     nama_pegawai: p.nama_pegawai,
+                    jabatan: String(p.jabatan || ''),
                     id_bidang_induk: p.id_bidang_induk,
                     nama_bidang_induk: p.nama_bidang_induk
                 }));
@@ -3900,12 +3981,39 @@
             const opsiKgt = master.kegiatan.map(k =>
                 '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan) + ' (' + esc(k.nama_bidang) + ')</option>'
             ).join('');
-            const daftarChk = master.pegawai.map(p =>
-                '<label style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--border-soft);cursor:pointer;">' +
-                '  <input type="checkbox" class="chk-pegawai-tugas" value="' + esc(p.ID) + '">' +
-                '  <span><strong>' + esc(p.nama_pegawai) + '</strong> <span class="label-kecil">(' + esc(p.nama_bidang_induk) + ')</span></span>' +
-                '</label>'
-            ).join('');
+
+            const jabMapFromPegawai = {};
+            (dataPegawai || []).forEach(pg => {
+                if (pg && pg.ID) jabMapFromPegawai[String(pg.ID)] = String(pg.jabatan || '').trim();
+            });
+
+            const daftarPegawai = master.pegawai.map(p => {
+                const jab = String(p.jabatan || jabMapFromPegawai[String(p.ID)] || '').trim();
+                return Object.assign({}, p, { jabatan: jab });
+            });
+
+            const jabCount = {};
+            let adaTanpaJabatan = false;
+            daftarPegawai.forEach(p => {
+                if (p.jabatan) jabCount[p.jabatan] = (jabCount[p.jabatan] || 0) + 1;
+                else adaTanpaJabatan = true;
+            });
+            const daftarJabatan = Object.keys(jabCount).sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
+            const opsiJabatan = '<option value="">Semua Jabatan (' + daftarPegawai.length + ')</option>' +
+                daftarJabatan.map(j => '<option value="' + esc(j) + '">' + esc(j) + ' (' + jabCount[j] + ')</option>').join('') +
+                (adaTanpaJabatan ? '<option value="__KOSONG__">(Tanpa Jabatan)</option>' : '');
+
+            const daftarChk = daftarPegawai.map(p => {
+                const jabVal = p.jabatan || '';
+                const jabLabel = jabVal || 'Tanpa Jabatan';
+                return '<label class="item-chk-pegawai" data-nama="' + esc(p.nama_pegawai) + '" data-jabatan="' + esc(jabVal) + '">' +
+                    '  <span class="item-chk-kiri">' +
+                    '    <input type="checkbox" class="chk-pegawai-tugas" value="' + esc(p.ID) + '" onchange="perbaruiStatusPilihSemuaJabatan()">' +
+                    '    <span><strong>' + esc(p.nama_pegawai) + '</strong> <span class="label-kecil">(' + esc(p.nama_bidang_induk) + ')</span></span>' +
+                    '  </span>' +
+                    '  <span class="item-chk-jabatan">' + esc(jabLabel) + '</span>' +
+                    '</label>';
+            }).join('');
 
             const bodyHtml =
                 '<form id="form-penugasan" onsubmit="submitPenugasan(event)">' +
@@ -3915,23 +4023,114 @@
                 '    <div class="form-grup"><label for="png-mulai" class="form-label">Tanggal Mulai</label><input type="date" id="png-mulai" class="input-teks" required value="' + esc(tglDef) + '"></div>' +
                 '    <div class="form-grup"><label for="png-selesai" class="form-label">Tanggal Selesai (Opsional)</label><input type="date" id="png-selesai" class="input-teks"></div>' +
                 '  </div>' +
-                '  <div class="form-grup">' +
+                '  <div class="form-grup" style="margin-bottom:0;">' +
                 '    <label class="form-label">Pilih Pegawai (Dapat Memilih Lebih dari Satu)</label>' +
-                '    <input type="search" id="cari-chk-pegawai" class="input-teks" style="margin-bottom:8px;" placeholder="Cari nama pegawai..." oninput="filterChecklistPegawai()">' +
-                '    <div id="wadah-chk-pegawai" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;">' + (daftarChk || '<span class="label-kecil">Belum ada pegawai.</span>') + '</div>' +
+                '    <div class="toolbar-chk-penugasan">' +
+                '      <input type="search" id="cari-chk-pegawai" class="input-teks" placeholder="Cari nama atau jabatan..." oninput="filterChecklistPegawai()">' +
+                '      <select id="filter-jabatan-penugasan" class="select-input" onchange="filterChecklistPegawai()">' + opsiJabatan + '</select>' +
+                '      <select id="urut-chk-pegawai" class="select-input" onchange="urutkanChecklistPegawai()">' +
+                '        <option value="nama">Urut: Nama (A–Z)</option>' +
+                '        <option value="jabatan">Urut: Jabatan (A–Z)</option>' +
+                '      </select>' +
+                '    </div>' +
+                '    <div class="bar-pilih-semua-chk">' +
+                '      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;margin:0;">' +
+                '        <input type="checkbox" id="chk-pilih-semua-jabatan" onchange="togglePilihSemuaJabatan(this.checked)">' +
+                '        <span id="label-pilih-semua-jabatan">Pilih semua pegawai (' + daftarPegawai.length + ')</span>' +
+                '      </label>' +
+                '      <span id="info-terpilih-penugasan" class="badge badge-sukses tabular">0 dipilih</span>' +
+                '    </div>' +
+                '    <div id="wadah-chk-pegawai" class="wadah-chk-pegawai">' + (daftarChk || '<span class="label-kecil">Belum ada pegawai.</span>') + '<div id="chk-kosong-msg" class="tabel-kosong disembunyikan" style="padding:18px 8px;">Tidak ada pegawai yang sesuai filter.</div></div>' +
                 '  </div>' +
                 '</form>';
             const footHtml =
                 '<button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>' +
                 '<button type="submit" id="btn-simpan-penugasan" form="form-penugasan" class="tombol tombol-utama">Simpan Penugasan</button>';
             bukaModal('Tambah Penugasan Pegawai', bodyHtml, footHtml, true);
+            perbaruiStatusPilihSemuaJabatan();
+        }
+
+        function urutkanChecklistPegawai() {
+            const wadah = $('wadah-chk-pegawai');
+            if (!wadah) return;
+            const mode = $('urut-chk-pegawai') ? $('urut-chk-pegawai').value : 'nama';
+            const items = Array.from(wadah.querySelectorAll('label.item-chk-pegawai'));
+            items.sort((a, b) => {
+                const na = String(a.getAttribute('data-nama') || '');
+                const nb = String(b.getAttribute('data-nama') || '');
+                if (mode === 'jabatan') {
+                    const ja = String(a.getAttribute('data-jabatan') || 'zzz');
+                    const jb = String(b.getAttribute('data-jabatan') || 'zzz');
+                    const cmpJ = ja.localeCompare(jb, 'id', { sensitivity: 'base' });
+                    if (cmpJ !== 0) return cmpJ;
+                }
+                return na.localeCompare(nb, 'id', { sensitivity: 'base' });
+            });
+            items.forEach(el => wadah.appendChild(el));
+        }
+
+        function getChecklistPegawaiTampil_() {
+            return Array.from(document.querySelectorAll('#wadah-chk-pegawai label.item-chk-pegawai'))
+                .filter(lbl => lbl.style.display !== 'none');
+        }
+
+        function perbaruiStatusPilihSemuaJabatan() {
+            const semuaChk = Array.from(document.querySelectorAll('#wadah-chk-pegawai .chk-pegawai-tugas'));
+            const totalTerpilih = semuaChk.filter(c => c.checked).length;
+            const badgeTerpilih = $('info-terpilih-penugasan');
+            if (badgeTerpilih) badgeTerpilih.textContent = totalTerpilih + ' dipilih';
+
+            const tampilLbl = getChecklistPegawaiTampil_();
+            const chkTampil = tampilLbl.map(lbl => lbl.querySelector('.chk-pegawai-tugas')).filter(Boolean);
+            const jmlTampil = chkTampil.length;
+            const jmlCheckedTampil = chkTampil.filter(c => c.checked).length;
+
+            const masterChk = $('chk-pilih-semua-jabatan');
+            if (masterChk) {
+                masterChk.disabled = jmlTampil === 0;
+                masterChk.checked = jmlTampil > 0 && jmlCheckedTampil === jmlTampil;
+                masterChk.indeterminate = jmlCheckedTampil > 0 && jmlCheckedTampil < jmlTampil;
+            }
+
+            const labelEl = $('label-pilih-semua-jabatan');
+            if (labelEl) {
+                const jabDipilih = $('filter-jabatan-penugasan') ? $('filter-jabatan-penugasan').value : '';
+                if (jabDipilih === '__KOSONG__') {
+                    labelEl.textContent = 'Pilih semua tanpa jabatan (' + jmlTampil + ')';
+                } else if (jabDipilih) {
+                    labelEl.textContent = 'Pilih semua jabatan ' + jabDipilih + ' (' + jmlTampil + ')';
+                } else {
+                    labelEl.textContent = 'Pilih semua pegawai tampil (' + jmlTampil + ')';
+                }
+            }
+        }
+
+        function togglePilihSemuaJabatan(centang) {
+            const tampilLbl = getChecklistPegawaiTampil_();
+            tampilLbl.forEach(lbl => {
+                const chk = lbl.querySelector('.chk-pegawai-tugas');
+                if (chk) chk.checked = !!centang;
+            });
+            perbaruiStatusPilihSemuaJabatan();
         }
 
         function filterChecklistPegawai() {
-            const q = teks($('cari-chk-pegawai').value);
-            document.querySelectorAll('#wadah-chk-pegawai label').forEach(lbl => {
-                lbl.style.display = (!q || teks(lbl.textContent).indexOf(q) !== -1) ? 'flex' : 'none';
+            const q = teks($('cari-chk-pegawai') ? $('cari-chk-pegawai').value : '');
+            const jabFilter = $('filter-jabatan-penugasan') ? $('filter-jabatan-penugasan').value : '';
+            document.querySelectorAll('#wadah-chk-pegawai label.item-chk-pegawai').forEach(lbl => {
+                const jabItem = String(lbl.getAttribute('data-jabatan') || '');
+                const cocokJab = !jabFilter
+                    ? true
+                    : (jabFilter === '__KOSONG__' ? jabItem === '' : jabItem === jabFilter);
+                const cocokCari = !q || teks(lbl.textContent).indexOf(q) !== -1;
+                lbl.style.display = (cocokJab && cocokCari) ? 'flex' : 'none';
             });
+            const msgKosong = $('chk-kosong-msg');
+            if (msgKosong) {
+                const jmlSemua = document.querySelectorAll('#wadah-chk-pegawai label.item-chk-pegawai').length;
+                msgKosong.classList.toggle('disembunyikan', !(jmlSemua > 0 && getChecklistPegawaiTampil_().length === 0));
+            }
+            perbaruiStatusPilihSemuaJabatan();
         }
 
         async function submitPenugasan(e) {
