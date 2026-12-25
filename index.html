@@ -2041,6 +2041,7 @@
                                     <th>Nama Kegiatan</th>
                                     <th>Bidang Penyelenggara</th>
                                     <th>Penugasan Aktif</th>
+                                    <th>Status</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -2842,6 +2843,8 @@
         function isiSemuaDropdownMaster() {
             const opsiBidang = master.bidang.map(b => '<option value="' + esc(b.ID) + '">' + esc(b.nama_bidang) + '</option>').join('');
             const opsiKegiatan = master.kegiatan.map(k => '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan) + ' (' + esc(k.nama_bidang) + ')</option>').join('');
+            const kegiatanAktif = (master.kegiatan || []).filter(k => String(k.status || 'Aktif') === 'Aktif');
+            const opsiKegiatanAktif = kegiatanAktif.map(k => '<option value="' + esc(k.ID) + '">' + esc(k.nama_kegiatan) + ' (' + esc(k.nama_bidang) + ')</option>').join('');
             const opsiPeriode = master.periode.map(p => '<option value="' + esc(p.ID) + '">' + namaBulan(p.bulan) + ' ' + esc(p.tahun) + ' (' + esc(p.status) + ')</option>').join('');
             const opsiPegawai = master.pegawai.map(p => '<option value="' + esc(p.ID) + '">' + esc(p.nama_pegawai) + ' (' + esc(p.nama_bidang_induk) + ')</option>').join('');
 
@@ -2851,7 +2854,17 @@
             if ($('filter-kegiatan-penugasan')) $('filter-kegiatan-penugasan').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
 
             if ($('rekap-pilih-periode')) $('rekap-pilih-periode').innerHTML = opsiPeriode || '<option value="">Belum ada periode</option>';
-            if ($('rekap-pilih-kegiatan')) $('rekap-pilih-kegiatan').innerHTML = opsiKegiatan || '<option value="">Belum ada kegiatan</option>';
+            if ($('rekap-pilih-kegiatan')) {
+                const prevRekapKgt = $('rekap-pilih-kegiatan').value;
+                $('rekap-pilih-kegiatan').innerHTML = opsiKegiatanAktif || '<option value="">Belum ada kegiatan aktif</option>';
+                if (prevRekapKgt && kegiatanAktif.some(k => String(k.ID) === String(prevRekapKgt))) {
+                    $('rekap-pilih-kegiatan').value = prevRekapKgt;
+                } else if (prevRekapKgt) {
+                    dataFormRekap = [];
+                    sudahDimuat['input-kehadiran'] = false;
+                    if ($('tbody-input-rekap')) renderTabelInputRekap();
+                }
+            }
             if ($('filter-periode-riwayat')) $('filter-periode-riwayat').innerHTML = '<option value="">Semua Periode</option>' + opsiPeriode;
             if ($('filter-kegiatan-riwayat')) $('filter-kegiatan-riwayat').innerHTML = '<option value="">Semua Kegiatan</option>' + opsiKegiatan;
 
@@ -2889,7 +2902,7 @@
                 const placeholder = {
                     pegawai: ['tbody-pegawai', 8],
                     bidang: ['tbody-bidang', 5],
-                    kegiatan: ['tbody-kegiatan', 5],
+                    kegiatan: ['tbody-kegiatan', 6],
                     periode: ['tbody-periode', 5],
                     penugasan: ['tbody-penugasan', 9],
                     'riwayat-rekap': ['tbody-riwayat-rekap', 14],
@@ -3636,7 +3649,7 @@
         }
 
         async function muatDataKegiatan() {
-            $('tbody-kegiatan').innerHTML = '<tr><td colspan="5" class="tabel-kosong">Memuat data kegiatan...</td></tr>';
+            $('tbody-kegiatan').innerHTML = '<tr><td colspan="6" class="tabel-kosong">Memuat data kegiatan...</td></tr>';
             dataKegiatan = await panggil('ambilKegiatan', token);
             filterTabelKegiatan(1);
         }
@@ -3655,7 +3668,7 @@
             const tbody = $('tbody-kegiatan');
             if (!filtered.length) {
                 halamanKegiatan = 1;
-                tbody.innerHTML = '<tr><td colspan="5" class="tabel-kosong">Belum ada data kegiatan.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="tabel-kosong">Belum ada data kegiatan.</td></tr>';
                 renderPaginasiLokal('paginasi-kegiatan', 1, 1, 0, PER_HALAMAN_MASTER, 0, 'pindahHalamanKegiatan');
                 return;
             }
@@ -3665,20 +3678,26 @@
             const pageItems = filtered.slice(mulai, mulai + PER_HALAMAN_MASTER);
 
             const bolehKelola = sesiUser && (sesiUser.role === 'Admin Utama' || sesiUser.role === 'Admin Bidang');
-            tbody.innerHTML = pageItems.map(k =>
-                '<tr>' +
-                '<td data-label="ID Kegiatan" class="mono-angka">' + esc(k.ID) + '</td>' +
-                '<td data-label="Nama Kegiatan"><strong>' + esc(k.nama_kegiatan) + '</strong></td>' +
-                '<td data-label="Bidang Penyelenggara"><span class="badge badge-sukses">' + esc(k.nama_bidang) + '</span></td>' +
-                '<td data-label="Penugasan Aktif" class="mono-angka">' + esc(k.jumlah_penugasan_aktif) + '</td>' +
-                '<td data-label="Aksi" class="td-aksi">' + (bolehKelola
-                    ? '<div class="aksi-baris">' +
-                    '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormKegiatan(\'' + esc(k.ID) + '\')">Ubah</button>' +
-                    '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="konfirmasiHapusKegiatan(\'' + esc(k.ID) + '\')">Hapus</button>' +
-                    '</div>'
-                    : '<span class="label-kecil">Baca saja</span>') + '</td>' +
-                '</tr>'
-            ).join('');
+            tbody.innerHTML = pageItems.map(k => {
+                const st = String(k.status || 'Aktif') === 'Nonaktif' ? 'Nonaktif' : 'Aktif';
+                const stBadge = st === 'Aktif' ? 'badge-sukses' : 'badge-bahaya';
+                const aksiStatusLabel = st === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan';
+                const statusBaru = st === 'Aktif' ? 'Nonaktif' : 'Aktif';
+                return '<tr>' +
+                    '<td data-label="ID Kegiatan" class="mono-angka">' + esc(k.ID) + '</td>' +
+                    '<td data-label="Nama Kegiatan"><strong>' + esc(k.nama_kegiatan) + '</strong></td>' +
+                    '<td data-label="Bidang Penyelenggara"><span class="badge badge-sukses">' + esc(k.nama_bidang) + '</span></td>' +
+                    '<td data-label="Penugasan Aktif" class="mono-angka">' + esc(k.jumlah_penugasan_aktif) + '</td>' +
+                    '<td data-label="Status"><span class="badge ' + stBadge + '">' + esc(st) + '</span></td>' +
+                    '<td data-label="Aksi" class="td-aksi">' + (bolehKelola
+                        ? '<div class="aksi-baris">' +
+                        '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="bukaFormKegiatan(\'' + esc(k.ID) + '\')">Ubah</button>' +
+                        '<button type="button" class="tombol tombol-sekunder tombol-kecil" onclick="gantiStatusKegiatan(\'' + esc(k.ID) + '\',\'' + statusBaru + '\', this)">' + aksiStatusLabel + '</button>' +
+                        '<button type="button" class="tombol tombol-bahaya tombol-kecil" onclick="konfirmasiHapusKegiatan(\'' + esc(k.ID) + '\')">Hapus</button>' +
+                        '</div>'
+                        : '<span class="label-kecil">Baca saja</span>') + '</td>' +
+                    '</tr>';
+            }).join('');
             renderPaginasiLokal('paginasi-kegiatan', halamanKegiatan, totalHal, filtered.length, PER_HALAMAN_MASTER, pageItems.length, 'pindahHalamanKegiatan');
         }
 
@@ -3721,13 +3740,35 @@
                     ID: k.ID,
                     id_bidang: k.id_bidang,
                     nama_bidang: k.nama_bidang,
-                    nama_kegiatan: k.nama_kegiatan
+                    nama_kegiatan: k.nama_kegiatan,
+                    status: String(k.status || 'Aktif')
                 }));
                 isiSemuaDropdownMaster();
                 filterTabelKegiatan();
                 sudahDimuat.dashboard = false;
                 tutupModal();
                 tampilkanToast('Data kegiatan disimpan.', 'sukses');
+            });
+        }
+
+        async function gantiStatusKegiatan(id, statusBaru, btn) {
+            await denganLoading(btn, 'Memproses...', async () => {
+                await panggil('ubahStatusKegiatan', token, id, statusBaru);
+                const k = dataKegiatan.find(x => String(x.ID) === String(id));
+                if (k) k.status = statusBaru;
+                master.kegiatan = dataKegiatan.map(x => ({
+                    ID: x.ID,
+                    id_bidang: x.id_bidang,
+                    nama_bidang: x.nama_bidang,
+                    nama_kegiatan: x.nama_kegiatan,
+                    status: String(x.status || 'Aktif')
+                }));
+                isiSemuaDropdownMaster();
+                filterTabelKegiatan();
+                if (statusBaru === 'Nonaktif') {
+                    sudahDimuat['input-kehadiran'] = false;
+                }
+                tampilkanToast('Status kegiatan diperbarui menjadi ' + statusBaru + '.', 'sukses');
             });
         }
 
@@ -3745,7 +3786,8 @@
                     ID: k.ID,
                     id_bidang: k.id_bidang,
                     nama_bidang: k.nama_bidang,
-                    nama_kegiatan: k.nama_kegiatan
+                    nama_kegiatan: k.nama_kegiatan,
+                    status: String(k.status || 'Aktif')
                 }));
                 isiSemuaDropdownMaster();
                 filterTabelKegiatan();
@@ -4200,7 +4242,17 @@
             const idPrd = $('rekap-pilih-periode').value;
             const idKgt = $('rekap-pilih-kegiatan').value;
             if (!idPrd || !idKgt) {
-                $('tbody-input-rekap').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Pilih periode dan kegiatan terlebih dahulu.</td></tr>';
+                dataFormRekap = [];
+                bisaEditRekap = false;
+                $('tbody-input-rekap').innerHTML = '<tr><td colspan="10" class="tabel-kosong">Pilih periode dan kegiatan aktif terlebih dahulu.</td></tr>';
+                return;
+            }
+            const kegObj = (master.kegiatan || []).find(x => String(x.ID) === String(idKgt));
+            if (kegObj && String(kegObj.status || 'Aktif') !== 'Aktif') {
+                dataFormRekap = [];
+                bisaEditRekap = false;
+                renderTabelInputRekap();
+                tampilkanToast('Kegiatan "' + kegObj.nama_kegiatan + '" berstatus Nonaktif dan tidak dapat diisi kehadirannya.', 'error');
                 return;
             }
             const jalankan = async () => {
@@ -4298,6 +4350,11 @@
             const idKgt = $('rekap-pilih-kegiatan').value;
             if (!idPrd || !idKgt || !dataFormRekap.length) {
                 tampilkanToast('Tidak ada data rekap untuk disimpan.', 'error');
+                return;
+            }
+            const kegObj = (master.kegiatan || []).find(x => String(x.ID) === String(idKgt));
+            if (kegObj && String(kegObj.status || 'Aktif') !== 'Aktif') {
+                tampilkanToast('Kegiatan berstatus Nonaktif sehingga tidak dapat diinput kehadirannya.', 'error');
                 return;
             }
             for (let i = 0; i < dataFormRekap.length; i++) {
