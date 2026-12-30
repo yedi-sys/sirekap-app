@@ -1019,34 +1019,157 @@
         /* Toast */
         .toast-wadah {
             position: fixed;
+            top: 20px;
             right: 20px;
-            bottom: 20px;
-            z-index: 200;
+            z-index: 9999;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            max-width: 400px;
+            gap: 10px;
+            width: calc(100% - 40px);
+            max-width: 390px;
+            pointer-events: none;
         }
 
         .toast-item {
-            padding: 12px 16px;
-            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 14px 15px 14px;
+            border-radius: 10px;
+            background-color: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 10px 28px rgba(20, 83, 45, 0.16);
+            pointer-events: auto;
+            animation: toastMasuk 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast-item.toast-keluar {
+            opacity: 0;
+            transform: translateX(16px);
+        }
+
+        .toast-ikon {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .toast-isi {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toast-judul {
             font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 2px;
+            color: var(--text-main);
+        }
+
+        .toast-pesan {
+            font-size: 12.5px;
             font-weight: 500;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-            border: 1px solid transparent;
+            line-height: 1.45;
+            color: var(--text-sub);
+            word-break: break-word;
+        }
+
+        .toast-tutup {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            padding: 2px 4px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .toast-tutup:hover {
+            background-color: var(--surface-low);
+            color: var(--text-main);
+        }
+
+        .toast-progres {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            transform-origin: left center;
+            animation: toastProgres linear forwards;
         }
 
         .toast-sukses {
+            border-left-color: var(--primary);
+        }
+
+        .toast-sukses .toast-ikon {
             background-color: var(--success-bg);
             color: var(--success-text);
-            border-color: var(--primary);
+        }
+
+        .toast-sukses .toast-progres {
+            background-color: var(--primary);
         }
 
         .toast-error {
+            border-left-color: var(--danger);
+        }
+
+        .toast-error .toast-ikon {
             background-color: var(--danger-bg);
             color: var(--danger-text);
-            border-color: var(--danger);
+        }
+
+        .toast-error .toast-progres {
+            background-color: var(--danger);
+        }
+
+        .toast-info {
+            border-left-color: var(--secondary);
+        }
+
+        .toast-info .toast-ikon {
+            background-color: var(--surface-low);
+            color: var(--primary);
+        }
+
+        .toast-spinner {
+            animation: toastPutar 0.85s linear infinite;
+        }
+
+        @keyframes toastMasuk {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) translateX(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        @keyframes toastPutar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes toastProgres {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
         }
 
         /* Mobile Header & Tab Bar (hidden on desktop) */
@@ -1457,10 +1580,12 @@
             }
 
             .toast-wadah {
-                left: 16px;
-                right: 16px;
-                bottom: calc(76px + env(safe-area-inset-bottom));
-                max-width: calc(100% - 32px);
+                top: calc(12px + env(safe-area-inset-top));
+                left: 12px;
+                right: 12px;
+                bottom: auto;
+                width: auto;
+                max-width: calc(100% - 24px);
             }
 
             .paginasi-bar {
@@ -2690,13 +2815,91 @@
             return bln[Number(b)] || String(b);
         }
 
-        function tampilkanToast(pesan, tipe) {
+        function ikonToastSvg_(jenis) {
+            if (jenis === 'error') {
+                return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+            }
+            if (jenis === 'info') {
+                return '<svg class="toast-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+            }
+            return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+        }
+
+        function tutupToastEl_(el) {
+            if (!el || el.dataset.menutup === '1') return;
+            el.dataset.menutup = '1';
+            el.classList.add('toast-keluar');
+            setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
+        }
+
+        function tampilkanToast(pesan, tipe, opsi) {
             const wadah = $('toast-wadah');
+            if (!wadah) return { tutup: function () {} };
+
+            const jenis = tipe === 'error' ? 'error' : (tipe === 'info' ? 'info' : 'sukses');
+            const cfg = opsi || {};
+            const durasi = Number(cfg.durasi) > 0 ? Number(cfg.durasi) : (jenis === 'info' ? 30000 : 4200);
+            const judulDefault = jenis === 'error' ? 'Gagal' : (jenis === 'info' ? 'Menyimpan Data' : 'Berhasil');
+            const judul = String(cfg.judul || judulDefault);
+
+            // Saat hasil akhir muncul, tutup toast loading yang masih aktif agar tampilan tetap rapi
+            if (jenis !== 'info') {
+                Array.from(wadah.querySelectorAll('.toast-item.toast-info')).forEach(tutupToastEl_);
+            }
+
+            while (wadah.children.length >= 4) {
+                if (wadah.firstElementChild) wadah.removeChild(wadah.firstElementChild);
+            }
+
             const el = document.createElement('div');
-            el.className = 'toast-item ' + (tipe === 'error' ? 'toast-error' : 'toast-sukses');
-            el.textContent = pesan;
+            el.className = 'toast-item toast-' + jenis;
+            el.setAttribute('role', jenis === 'error' ? 'alert' : 'status');
+
+            const ikon = document.createElement('div');
+            ikon.className = 'toast-ikon';
+            ikon.innerHTML = ikonToastSvg_(jenis);
+
+            const isi = document.createElement('div');
+            isi.className = 'toast-isi';
+
+            const elJudul = document.createElement('div');
+            elJudul.className = 'toast-judul';
+            elJudul.textContent = judul;
+
+            const elPesan = document.createElement('div');
+            elPesan.className = 'toast-pesan';
+            elPesan.textContent = String(pesan || '');
+
+            isi.appendChild(elJudul);
+            isi.appendChild(elPesan);
+
+            const btnTutup = document.createElement('button');
+            btnTutup.type = 'button';
+            btnTutup.className = 'toast-tutup';
+            btnTutup.setAttribute('aria-label', 'Tutup notifikasi');
+            btnTutup.textContent = '×';
+            btnTutup.onclick = function () { tutupToastEl_(el); };
+
+            el.appendChild(ikon);
+            el.appendChild(isi);
+            el.appendChild(btnTutup);
+
+            if (jenis !== 'info') {
+                const progres = document.createElement('div');
+                progres.className = 'toast-progres';
+                progres.style.animationDuration = durasi + 'ms';
+                el.appendChild(progres);
+            }
+
             wadah.appendChild(el);
-            setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+            const timerId = setTimeout(() => { tutupToastEl_(el); }, durasi);
+
+            return {
+                tutup: function () {
+                    clearTimeout(timerId);
+                    tutupToastEl_(el);
+                }
+            };
         }
 
         async function panggilGas(nama, args) {
@@ -2721,22 +2924,41 @@
                 res = await panggilGas(nama, args);
             } catch (err) {
                 tampilkanToast((err && err.message) || 'Gagal menghubungi server.', 'error');
+                if (err && typeof err === 'object') err._sudahToast = true;
                 throw err;
             }
             if (res && res.ok) return res.data;
             if (res && res.sesiHabis) keluarKeLogin(res.pesan);
             else tampilkanToast((res && res.pesan) || 'Terjadi kesalahan.', 'error');
-            throw new Error((res && res.pesan) || 'Kesalahan server');
+            const errServer = new Error((res && res.pesan) || 'Kesalahan server');
+            errServer._sudahToast = true;
+            throw errServer;
         }
 
         async function denganLoading(btn, teksProses, kerja) {
-            if (!btn) return kerja();
-            const asli = btn.innerHTML;
-            btn.disabled = true;
-            btn.textContent = teksProses;
-            try { return await kerja(); }
-            catch (e) { return null; }
-            finally { btn.disabled = false; btn.innerHTML = asli; }
+            const sedangMenyimpan = /^menyimpan/i.test(String(teksProses || '').trim());
+            const toastProses = sedangMenyimpan
+                ? tampilkanToast('Mohon tunggu, sedang memproses penyimpanan data...', 'info', { judul: 'Menyimpan Data', durasi: 30000 })
+                : null;
+            const asli = btn ? btn.innerHTML : null;
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = teksProses;
+            }
+            try {
+                return await kerja();
+            } catch (e) {
+                if (!e || !e._sudahToast) {
+                    tampilkanToast((e && e.message) || 'Terjadi kesalahan saat memproses data.', 'error');
+                }
+                return null;
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = asli;
+                }
+                if (toastProses) toastProses.tutup();
+            }
         }
 
         function togglePassword(idInput, btn) {
